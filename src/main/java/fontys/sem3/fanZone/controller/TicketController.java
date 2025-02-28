@@ -1,0 +1,47 @@
+package fontys.sem3.fanZone.controller;
+
+import fontys.sem3.fanZone.entityLayer.ticketDTO.CreateTicketRequest;
+import fontys.sem3.fanZone.entityLayer.ticketDTO.CreateTicketResponse;
+import fontys.sem3.fanZone.entityLayer.ticketDTO.GetAllTicketsResponse;
+import fontys.sem3.fanZone.entityLayer.ticketDTO.UpdateTicketRequest;
+import fontys.sem3.fanZone.logicLayer.CreateTicketUseCase;
+import fontys.sem3.fanZone.logicLayer.DeleteTicketUseCase;
+import fontys.sem3.fanZone.logicLayer.GetTicketUseCase;
+import fontys.sem3.fanZone.logicLayer.UpdateTicketUseCase;
+import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
+
+@RestController
+@AllArgsConstructor
+@RequestMapping("/tickets")
+public class TicketController {
+    private final GetTicketUseCase getTicketUseCase;
+    private final CreateTicketUseCase createTicketUseCase;
+    private final DeleteTicketUseCase deleteTicketUseCase;
+    private final UpdateTicketUseCase updateTicketUseCase;
+
+    @GetMapping
+    public ResponseEntity<GetAllTicketsResponse> getTickets() {
+        return ResponseEntity.ok(getTicketUseCase.getTickets());
+    }
+    @PostMapping
+    public ResponseEntity<CreateTicketResponse> createTicket(@RequestBody @Valid CreateTicketRequest createTicketRequest) {
+        CreateTicketResponse createTicketResponse= createTicketUseCase.createTicket(createTicketRequest);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createTicketResponse);
+    }
+    @DeleteMapping("{id}")
+    public ResponseEntity<Void> deleteTicket(@PathVariable("id") long id) {
+        deleteTicketUseCase.deleteTicket(id);
+        return ResponseEntity.noContent().build();
+    }
+    @PutMapping("{id}")
+    public ResponseEntity<Void> updateTicket(@PathVariable("id") long id, @RequestBody @Valid UpdateTicketRequest updateTicketRequest) {
+        updateTicketRequest.setId(id);
+        updateTicketUseCase.updateTicket(updateTicketRequest);
+        return ResponseEntity.noContent().build();
+    }
+}

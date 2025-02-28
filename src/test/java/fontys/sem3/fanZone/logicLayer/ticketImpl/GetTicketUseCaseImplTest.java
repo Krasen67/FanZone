@@ -1,0 +1,65 @@
+package fontys.sem3.fanZone.logicLayer.ticketImpl;
+
+import fontys.sem3.fanZone.entityLayer.Ticket;
+import fontys.sem3.fanZone.entityLayer.ticketDTO.GetAllTicketsResponse;
+import fontys.sem3.fanZone.entityLayer.ticketDTO.TicketType;
+import fontys.sem3.fanZone.repository.TicketDBManager;
+import fontys.sem3.fanZone.repository.entities.TicketEntity;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
+class GetTicketUseCaseImplTest {
+    @Mock
+    private TicketDBManager dbManager;
+
+    @InjectMocks
+    private GetTicketUseCaseImpl getTicketUseCase;
+
+    @Test
+    void getTicket() {
+        TicketEntity ticketEntity = TicketEntity.builder()
+                .price(12.99)
+                .dateAndTime(LocalDateTime.of(2020, 1, 1, 1, 1))
+                .ticketType(TicketType.VIP)
+                .build();
+        TicketEntity ticketEntity2 = TicketEntity.builder()
+                .price(9.99)
+                .dateAndTime(LocalDateTime.of(2021, 1, 1, 1, 1))
+                .ticketType(TicketType.Student)
+                .build();
+
+        when(dbManager.getAllTickets()).thenReturn(List.of(ticketEntity, ticketEntity2));
+
+        GetAllTicketsResponse actualResult = getTicketUseCase.getTickets();
+
+        Ticket ticket = Ticket.builder()
+                .price(12.99)
+                .dateAndTime(LocalDateTime.of(2020, 1, 1, 1, 1))
+                .ticketType(TicketType.VIP)
+                .build();
+        Ticket ticket2 = Ticket.builder()
+                .price(9.99)
+                .dateAndTime(LocalDateTime.of(2021, 1, 1, 1, 1))
+                .ticketType(TicketType.Student)
+                .build();
+
+        GetAllTicketsResponse expectedResult= GetAllTicketsResponse.builder()
+                .tickets(List.of(ticket,ticket2))
+                .build();
+
+        assertEquals(expectedResult,actualResult);
+        verify(dbManager).getAllTickets();
+    }
+
+}

@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '2.7.5'  // Add the Spring Boot plugin
+    id 'io.spring.dependency-management' version '1.0.13.RELEASE'  // For dependency management
+}
+
+group = 'fontys.sem3.fanzone'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter'  // Core Spring Boot starter
+    implementation 'org.springframework.boot:spring-boot-starter-web'  // For web applications (if needed)
+    implementation 'org.springframework.boot:spring-boot-starter-validation'  // For validation (optional)
+
+    compileOnly 'org.projectlombok:lombok'  // Lombok for reducing boilerplate
+    annotationProcessor 'org.projectlombok:lombok'  // Lombok annotation processing
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'  // For testing Spring Boot applications
+    testImplementation platform('org.junit:junit-bom:5.10.0')  // JUnit BOM
+    testImplementation 'org.junit.jupiter:junit-jupiter'  // JUnit 5 for tests
+
+    testImplementation "org.mockito:mockito-core:3.+" //Mockito
+}
+
+test {
+    useJUnitPlatform()
+}
