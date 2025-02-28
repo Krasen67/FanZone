@@ -1,0 +1,92 @@
+# Block everything by default
+*
+
+# Allow .gitignore itself
+!.gitignore
+
+# ==== Essential Files ====
+!README.md
+!LICENSE
+!src/
+!pom.xml  # Maven
+!build.gradle  # Gradle
+!settings.gradle
+!gradlew
+!gradlew.bat
+!gradle/wrapper/gradle-wrapper.jar
+
+# ==== Java Specific ====
+*.class
+*.jar
+*.war
+*.ear
+
+# ==== Build Directories ====
+target/
+build/
+.gradle/
+
+# ==== IDEs ====
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+out/
+
+# Eclipse
+*.project
+*.classpath
+*.settings/
+
+# VS Code
+.vscode/
+
+# NetBeans
+nbproject/
+
+# ==== OS-Specific ====
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*.swp
+*.swo
+
+# ==== Logs and Temp Files ====
+*.log
+*.out
+*.tmp
+
+# ==== Environment and Credentials ====
+.env
+*.key
+*.pem
+*.crt
+*.p12
+*.der
+
+# ==== Node.js (If using frontend) ====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==== Docker ====
+*.dockerfile
+docker-compose.override.yml
+
+# ==== Database Files ====
+*.sqlite
+*.db
+*.sql
+dump.rdb  # Redis
+nohup.out
