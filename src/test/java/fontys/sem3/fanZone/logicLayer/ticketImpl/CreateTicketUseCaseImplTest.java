@@ -33,7 +33,7 @@ class CreateTicketUseCaseImplTest {
                 .ticketType(TicketType.VIP)
                 .build();
 
-        TicketEntity expectedTicketEntity = TicketEntity.builder()
+        icketEntity expectedTicketEntity = TicketEntity.builder()
                 .price(createTicketRequest.getPrice())
                 .dateAndTime(createTicketRequest.getDateAndTime())
                 .ticketType(createTicketRequest.getTicketType())
