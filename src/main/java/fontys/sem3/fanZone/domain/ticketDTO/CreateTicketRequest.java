@@ -1,6 +1,6 @@
-package fontys.sem3.fanZone.entityLayer.ticketDTO;
+package fontys.sem3.fanZone.domain.ticketDTO;
 
-import fontys.sem3.fanZone.entityLayer.TicketType;
+import fontys.sem3.fanZone.domain.TicketType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;

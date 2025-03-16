@@ -1,7 +1,7 @@
 package fontys.sem3.fanZone.logicLayer.ticketImpl;
 
-import fontys.sem3.fanZone.entityLayer.ticketDTO.CreateTicketRequest;
-import fontys.sem3.fanZone.entityLayer.TicketType;
+import fontys.sem3.fanZone.domain.ticketDTO.CreateTicketRequest;
+import fontys.sem3.fanZone.domain.TicketType;
 import fontys.sem3.fanZone.repository.TicketDBManager;
 import fontys.sem3.fanZone.repository.entities.TicketEntity;
 import org.junit.jupiter.api.Test;

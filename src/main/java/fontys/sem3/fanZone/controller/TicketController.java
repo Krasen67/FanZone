@@ -1,9 +1,9 @@
 package fontys.sem3.fanZone.controller;
 
-import fontys.sem3.fanZone.entityLayer.ticketDTO.CreateTicketRequest;
-import fontys.sem3.fanZone.entityLayer.ticketDTO.CreateTicketResponse;
-import fontys.sem3.fanZone.entityLayer.ticketDTO.GetAllTicketsResponse;
-import fontys.sem3.fanZone.entityLayer.ticketDTO.UpdateTicketRequest;
+import fontys.sem3.fanZone.domain.ticketDTO.CreateTicketRequest;
+import fontys.sem3.fanZone.domain.ticketDTO.CreateTicketResponse;
+import fontys.sem3.fanZone.domain.ticketDTO.GetAllTicketsResponse;
+import fontys.sem3.fanZone.domain.ticketDTO.UpdateTicketRequest;
 import fontys.sem3.fanZone.logicLayer.CreateTicketUseCase;
 import fontys.sem3.fanZone.logicLayer.DeleteTicketUseCase;
 import fontys.sem3.fanZone.logicLayer.GetTicketUseCase;
