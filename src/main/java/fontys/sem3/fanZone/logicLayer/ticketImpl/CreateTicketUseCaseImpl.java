@@ -27,7 +27,7 @@ public class CreateTicketUseCaseImpl implements CreateTicketUseCase {
         TicketEntity ticketEntity= TicketEntity.builder()
                 .price(createTicketRequest.getPrice())
                 .ticketType(createTicketRequest.getTicketType())
-                .dateAndTime(createTicketRequest.getDateAndTime())
+                .date(createTicketRequest.getDate())
                 .build();
 
         ticketDBManager.addTicket(ticketEntity);

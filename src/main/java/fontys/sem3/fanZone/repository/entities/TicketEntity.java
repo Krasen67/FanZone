@@ -4,6 +4,7 @@ import fontys.sem3.fanZone.domain.TicketType;
 import lombok.Builder;
 import lombok.Data;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Builder
@@ -11,6 +12,6 @@ import java.time.LocalDateTime;
 public class TicketEntity {
     private long id;
     private double price;
-    private LocalDateTime dateAndTime;
+    private LocalDate date;
     private TicketType ticketType;
 }

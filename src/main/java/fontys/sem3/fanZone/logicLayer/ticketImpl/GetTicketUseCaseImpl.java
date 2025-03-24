@@ -35,7 +35,7 @@ public class GetTicketUseCaseImpl implements GetTicketUseCase {
             Ticket convertedTicket = Ticket.builder()
                     .id(ticket.getId())
                     .price(ticket.getPrice())
-                    .dateAndTime(ticket.getDateAndTime())
+                    .date(ticket.getDate())
                     .ticketType(ticket.getTicketType())
                     .build();
 

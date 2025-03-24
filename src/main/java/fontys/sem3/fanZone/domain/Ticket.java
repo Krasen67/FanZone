@@ -6,6 +6,7 @@ import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Getter
@@ -15,7 +16,7 @@ import java.time.LocalDateTime;
 public class Ticket {
     private long id;
     private double price;
-    private LocalDateTime dateAndTime;
+    private LocalDate date;
     private TicketType ticketType;
 
 }

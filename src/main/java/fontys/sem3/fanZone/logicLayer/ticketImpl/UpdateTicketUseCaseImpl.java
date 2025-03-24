@@ -21,7 +21,7 @@ public class UpdateTicketUseCaseImpl implements UpdateTicketUseCase {
         TicketEntity ticketEntity = ticketDBManager.getTicketById(request.getId());
         ticketEntity.setPrice(request.getPrice());
         ticketEntity.setTicketType(request.getTicketType());
-        ticketEntity.setDateAndTime(request.getDateAndTime());
+        ticketEntity.setDate(request.getDate());
     }
 
 }

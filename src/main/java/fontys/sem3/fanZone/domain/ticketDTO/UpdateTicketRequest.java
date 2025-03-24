@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import javax.validation.constraints.NotNull;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Builder
@@ -18,7 +19,7 @@ public class UpdateTicketRequest {
     @NotNull
     private double price;
     @NotNull
-    private LocalDateTime dateAndTime;
+    private LocalDate date;
     @NotNull
     private TicketType ticketType;
 }
