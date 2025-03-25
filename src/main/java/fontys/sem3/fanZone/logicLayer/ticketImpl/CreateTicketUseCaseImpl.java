@@ -1,5 +1,6 @@
 package fontys.sem3.fanZone.logicLayer.ticketImpl;
 
+import fontys.sem3.fanZone.domain.TicketType;
 import fontys.sem3.fanZone.domain.ticketDTO.CreateTicketRequest;
 import fontys.sem3.fanZone.domain.ticketDTO.CreateTicketResponse;
 import fontys.sem3.fanZone.logicLayer.CreateTicketUseCase;

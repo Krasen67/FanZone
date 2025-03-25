@@ -17,6 +17,7 @@ import javax.validation.Valid;
 
 @RestController
 @AllArgsConstructor
+@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping("/tickets")
 public class TicketController {
     private final GetTicketUseCase getTicketUseCase;

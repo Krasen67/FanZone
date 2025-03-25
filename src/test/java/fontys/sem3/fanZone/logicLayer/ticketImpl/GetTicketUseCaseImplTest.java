@@ -28,7 +28,7 @@ class GetTicketUseCaseImplTest {
     private GetTicketUseCaseImpl getTicketUseCase;
 
     @Test
-    void getTicket() {
+    void getAllTickets() {
         TicketEntity ticketEntity = TicketEntity.builder()
                 .price(12.99)
                 .date(LocalDate.of(2020, 1, 1))
@@ -57,6 +57,21 @@ class GetTicketUseCaseImplTest {
 
         GetAllTicketsResponse expectedResult= GetAllTicketsResponse.builder()
                 .tickets(List.of(ticket,ticket2))
+                .build();
+
+        assertEquals(expectedResult,actualResult);
+        verify(dbManager).getAllTickets();
+    }
+
+    @Test
+    void getTickets_whenThereAreNoTickets() {
+        when(dbManager.getAllTickets()).thenReturn(List.of());
+
+        GetAllTicketsResponse actualResult = getTicketUseCase.getTickets();
+
+
+        GetAllTicketsResponse expectedResult= GetAllTicketsResponse.builder()
+                .tickets(List.of())
                 .build();
 
         assertEquals(expectedResult,actualResult);

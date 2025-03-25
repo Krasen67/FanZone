@@ -43,4 +43,6 @@ class DeleteTicketUseCaseImplTest {
         verify(ticketDBManager).deleteTicketById(eq(ticketEntity.getId()));
     }
 
+
+
 }
