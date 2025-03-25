@@ -11,6 +11,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -30,12 +31,12 @@ class GetTicketUseCaseImplTest {
     void getTicket() {
         TicketEntity ticketEntity = TicketEntity.builder()
                 .price(12.99)
-                .dateAndTime(LocalDateTime.of(2020, 1, 1, 1, 1))
+                .date(LocalDate.of(2020, 1, 1))
                 .ticketType(TicketType.VIP)
                 .build();
         TicketEntity ticketEntity2 = TicketEntity.builder()
                 .price(9.99)
-                .dateAndTime(LocalDateTime.of(2021, 1, 1, 1, 1))
+                .date(LocalDate.of(2020, 1, 1))
                 .ticketType(TicketType.Student)
                 .build();
 
@@ -45,12 +46,12 @@ class GetTicketUseCaseImplTest {
 
         Ticket ticket = Ticket.builder()
                 .price(12.99)
-                .dateAndTime(LocalDateTime.of(2020, 1, 1, 1, 1))
+                .date(LocalDate.of(2020, 1, 1))
                 .ticketType(TicketType.VIP)
                 .build();
         Ticket ticket2 = Ticket.builder()
                 .price(9.99)
-                .dateAndTime(LocalDateTime.of(2021, 1, 1, 1, 1))
+                .date(LocalDate.of(2020, 1, 1))
                 .ticketType(TicketType.Student)
                 .build();
 

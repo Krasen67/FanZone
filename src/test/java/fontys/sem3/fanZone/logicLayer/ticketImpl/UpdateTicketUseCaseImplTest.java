@@ -10,6 +10,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -30,14 +31,14 @@ class UpdateTicketUseCaseImplTest {
         UpdateTicketRequest updateTicketRequest = UpdateTicketRequest.builder()
                 .id(1L)
                 .price(9.99)
-                .dateAndTime(LocalDateTime.of(2020, 1, 1, 1, 0))
+                .date(LocalDate.of(2020, 1, 1))
                 .ticketType(TicketType.Student)
                 .build();
 
         TicketEntity existingTicket = TicketEntity.builder()
                 .id(1L)
                 .price(12.99)
-                .dateAndTime(LocalDateTime.of(2020, 1, 1, 1, 0))
+                .date(LocalDate.of(2020, 1, 1))
                 .ticketType(TicketType.VIP)
                 .build();
 

@@ -9,6 +9,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 
@@ -30,7 +31,7 @@ class DeleteTicketUseCaseImplTest {
         TicketEntity ticketEntity = TicketEntity.builder()
                 .id(1L)
                 .price(12.99)
-                .dateAndTime(LocalDateTime.of(2020, 1, 1, 1, 1))
+                .date(LocalDate.of(2020, 1, 1))
                 .ticketType(TicketType.VIP)
                 .build();
 

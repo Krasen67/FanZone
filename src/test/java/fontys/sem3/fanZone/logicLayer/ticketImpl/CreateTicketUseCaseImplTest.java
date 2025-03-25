@@ -10,6 +10,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -29,13 +30,13 @@ class CreateTicketUseCaseImplTest {
     public void createTicket() {
         CreateTicketRequest createTicketRequest = CreateTicketRequest.builder()
                 .price(12.99)
-                .dateAndTime(LocalDateTime.of(2020, 1, 1, 1, 1))
+                .date(LocalDate.of(2020, 1, 1))
                 .ticketType(TicketType.VIP)
                 .build();
 
         TicketEntity expectedTicketEntity = TicketEntity.builder()
                 .price(createTicketRequest.getPrice())
-                .dateAndTime(createTicketRequest.getDateAndTime())
+                .date(LocalDate.of(2020, 1, 1))
                 .ticketType(createTicketRequest.getTicketType())
                 .build();
 
