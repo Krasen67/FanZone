@@ -19,3 +19,12 @@ test:
   stage: test
   script:
     - ./gradlew test
+
+create-docker-image:
+  stage: docker
+  script:
+    - echo "Building Docker image..."
+    - docker build -t my-app:latest .
+    - docker save -o my-app.tar my-app:latest  # Optional: Save for later use
+  only:
+    - main
