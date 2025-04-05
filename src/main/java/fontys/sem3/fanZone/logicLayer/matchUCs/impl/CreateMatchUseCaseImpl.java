@@ -1,12 +1,10 @@
-package fontys.sem3.fanZone.logicLayer.matchImpl;
+package fontys.sem3.fanZone.logicLayer.matchUCs.impl;
 
 import fontys.sem3.fanZone.domain.matchDTO.CreateMatchRequest;
 import fontys.sem3.fanZone.domain.matchDTO.CreateMatchResponse;
-import fontys.sem3.fanZone.domain.ticketDTO.CreateTicketRequest;
-import fontys.sem3.fanZone.logicLayer.matchUseCase.CreateMatchUseCase;
+import fontys.sem3.fanZone.logicLayer.matchUCs.CreateMatchUseCase;
 import fontys.sem3.fanZone.repository.MatchDBManager;
 import fontys.sem3.fanZone.repository.entities.MatchEntity;
-import fontys.sem3.fanZone.repository.entities.TicketEntity;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 

@@ -2,6 +2,7 @@ package fontys.sem3.fanZone.logicLayer.ticketImpl;
 
 import fontys.sem3.fanZone.domain.ticketDTO.CreateTicketRequest;
 import fontys.sem3.fanZone.domain.TicketType;
+import fontys.sem3.fanZone.logicLayer.ticketUCs.impl.CreateTicketUseCaseImpl;
 import fontys.sem3.fanZone.repository.TicketDBManager;
 import fontys.sem3.fanZone.repository.entities.TicketEntity;
 import org.junit.jupiter.api.Test;
@@ -10,9 +11,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import javax.validation.ConstraintViolationException;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;

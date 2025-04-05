@@ -13,7 +13,7 @@ public class Team {
     private long id;
     private String name;
     private String abbreviation;
-    private String stadium;
-    private Year year;
+    private Stadium stadium;
+    private Year yearFormed;
     private String logoURL;
 }

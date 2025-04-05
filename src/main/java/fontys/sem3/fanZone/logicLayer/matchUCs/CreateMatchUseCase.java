@@ -1,4 +1,4 @@
-package fontys.sem3.fanZone.logicLayer.matchUseCase;
+package fontys.sem3.fanZone.logicLayer.matchUCs;
 
 import fontys.sem3.fanZone.domain.matchDTO.CreateMatchRequest;
 import fontys.sem3.fanZone.domain.matchDTO.CreateMatchResponse;

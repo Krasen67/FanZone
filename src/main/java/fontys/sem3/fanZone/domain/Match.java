@@ -11,8 +11,8 @@ import java.time.LocalDate;
 @AllArgsConstructor
 public class Match {
     private long id;
-    private String awayTeam; //should be class team
-    private String homeTeam; //should be class team
+    private Team awayTeam;
+    private Team homeTeam;
     private LocalDate date;
-    private String stadium; //should be class stadium
+    private Stadium stadium;
 }

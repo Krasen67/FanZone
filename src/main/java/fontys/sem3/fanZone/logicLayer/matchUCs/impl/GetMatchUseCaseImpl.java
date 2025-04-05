@@ -1,8 +1,8 @@
-package fontys.sem3.fanZone.logicLayer.matchImpl;
+package fontys.sem3.fanZone.logicLayer.matchUCs.impl;
 
 import fontys.sem3.fanZone.domain.Match;
 import fontys.sem3.fanZone.domain.matchDTO.GetAllMatchesResponse;
-import fontys.sem3.fanZone.logicLayer.matchUseCase.GetMatchUseCase;
+import fontys.sem3.fanZone.logicLayer.matchUCs.GetMatchUseCase;
 import fontys.sem3.fanZone.repository.MatchDBManager;
 import fontys.sem3.fanZone.repository.entities.MatchEntity;
 import lombok.AllArgsConstructor;

@@ -1,8 +1,8 @@
-package fontys.sem3.fanZone.logicLayer.ticketImpl;
+package fontys.sem3.fanZone.logicLayer.ticketUCs.impl;
 
 import fontys.sem3.fanZone.domain.ticketDTO.CreateTicketRequest;
 import fontys.sem3.fanZone.domain.ticketDTO.CreateTicketResponse;
-import fontys.sem3.fanZone.logicLayer.ticketUseCase.CreateTicketUseCase;
+import fontys.sem3.fanZone.logicLayer.ticketUCs.CreateTicketUseCase;
 import fontys.sem3.fanZone.repository.TicketDBManager;
 import fontys.sem3.fanZone.repository.entities.TicketEntity;
 import lombok.AllArgsConstructor;

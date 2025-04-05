@@ -1,5 +1,7 @@
 package fontys.sem3.fanZone.repository.entities;
 
+import fontys.sem3.fanZone.domain.Stadium;
+import fontys.sem3.fanZone.domain.Team;
 import lombok.Builder;
 import lombok.Data;
 
@@ -10,8 +12,8 @@ import java.time.Year;
 @Builder
 public class MatchEntity {
     private long id;
-    private String awayTeam; //should be class team
-    private String homeTeam; //should be class team
+    private Team awayTeam; //should be class team
+    private Team homeTeam; //should be class team
     private LocalDate date;
-    private String stadium;
+    private Stadium stadium;
 }

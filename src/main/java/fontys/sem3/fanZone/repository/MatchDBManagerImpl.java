@@ -1,6 +1,6 @@
-package fontys.sem3.fanZone.repository.entities;
+package fontys.sem3.fanZone.repository;
 
-import fontys.sem3.fanZone.repository.MatchDBManager;
+import fontys.sem3.fanZone.repository.entities.MatchEntity;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Repository;
 

@@ -1,4 +1,4 @@
-package fontys.sem3.fanZone.logicLayer.ticketUseCase;
+package fontys.sem3.fanZone.logicLayer.ticketUCs;
 
 import fontys.sem3.fanZone.domain.ticketDTO.GetAllTicketsResponse;
 
