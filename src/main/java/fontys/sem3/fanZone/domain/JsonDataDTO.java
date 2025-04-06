@@ -1,28 +1,35 @@
 package fontys.sem3.fanZone.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 
-import java.time.Year;
-
 @Data
-@AllArgsConstructor
-@Builder
-public class TeamDTO {
-    private long id;
+public class JsonDataDTO {
+
+    @JsonProperty("idTeam")
+    private  Long teamId;
+
     @JsonProperty("strTeam")
     private String name;
 
     @JsonProperty("strTeamShort")
     private String abbreviation;
 
-    private StadiumDTO stadium;
-
     @JsonProperty("intFormedYear")
     private String yearFormed;
 
     @JsonProperty("strBadge")
     private String logoURL;
+
+    @JsonProperty("idVenue")
+    private  Long stadiumId;
+
+    @JsonProperty("strStadium")
+    private String stadiumName;
+
+    @JsonProperty("strLocation")
+    private String location;
+
+    @JsonProperty("intStadiumCapacity")
+    private int capacity;
 }

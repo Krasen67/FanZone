@@ -3,10 +3,7 @@ package fontys.sem3.fanZone.logicLayer.sportApiUCs;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import fontys.sem3.fanZone.domain.Stadium;
-import fontys.sem3.fanZone.domain.StadiumDTO;
-import fontys.sem3.fanZone.domain.Team;
-import fontys.sem3.fanZone.domain.TeamDTO;
+import fontys.sem3.fanZone.domain.*;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -14,6 +11,7 @@ import org.springframework.web.client.RestTemplate;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.Year;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -35,8 +33,6 @@ public class SportApiService {
             // Call API and get JSON response
             String jsonResponse = restTemplate.getForObject(apiUrl, String.class);
 
-            System.out.println("API Response: " + jsonResponse);
-
             // Parse JSON and extract "teams" array
             JsonNode rootNode = objectMapper.readTree(jsonResponse);
             JsonNode teamsNode = rootNode.path("teams");
@@ -46,22 +42,19 @@ public class SportApiService {
             }
 
 
-            // Convert JSON array to List<TeamDTO>
-            List<TeamDTO> teamDTOs = objectMapper.readValue(
+
+            List<JsonDataDTO> dataDTOS = objectMapper.readValue(
                     teamsNode.toString(),
                     new TypeReference<>() {
                     }
             );
 
-            if (teamDTOs == null) {
+            if (dataDTOS == null) {
                 return List.of();
             }
 
 
-            // Convert List<TeamDTO> to List<Team> (Domain Objects)
-            return teamDTOs.stream()
-                    .map(this::mapDtoToTeam)
-                    .collect(Collectors.toList());
+            return  convertDataToTeams(dataDTOS);
 
         } catch (Exception e) {
             // Handle exceptions (you can log or rethrow as a runtime exception)
@@ -70,41 +63,30 @@ public class SportApiService {
     }
 
 
-    private Team mapDtoToTeam(TeamDTO dto) {
-        // Check if stadium is null to avoid NullPointerException
-        StadiumDTO stadiumDTO = null;
-        if (dto.getStadium() != null) {
-            stadiumDTO = StadiumDTO.builder()
-                    .name(dto.getStadium().getName())
-                    .location(dto.getStadium().getLocation())
-                    .capacity(dto.getStadium().getCapacity())
+    private List<Team> convertDataToTeams(List<JsonDataDTO> dataDTOS) {
+        List<Team> teams = new ArrayList<>();
+
+        for (JsonDataDTO dataDTO : dataDTOS) {
+            Stadium stadium = Stadium.builder()
+                    .id(dataDTO.getStadiumId())
+                    .name(dataDTO.getName())
+                    .location(dataDTO.getLocation())
+                    .capacity(dataDTO.getCapacity())
                     .build();
-        } else {
-            // Handle the case where stadium is null (e.g., set default values)
-            stadiumDTO = StadiumDTO.builder()
-                    .name("Unknown") // Set default values
-                    .location("Unknown")
-                    .capacity(0)
+
+            Team team= Team.builder()
+                    .id(dataDTO.getTeamId())
+                    .name(dataDTO.getName())
+                    .abbreviation(dataDTO.getAbbreviation())
+                    .stadium(stadium)
+                    .yearFormed(Year.of(Integer.parseInt(dataDTO.getYearFormed())))
+                    .logoURL(dataDTO.getLogoURL())
                     .build();
+
+            teams.add(team);
         }
 
-        // Log stadium details to confirm it's being populated
-        System.out.println("Stadium details: " + stadiumDTO.getName() + ", " + stadiumDTO.getLocation() + ", " + stadiumDTO.getCapacity());
-
-        Stadium stadium = Stadium.builder()
-                .name(stadiumDTO.getName())
-                .location(stadiumDTO.getLocation())
-                .capacity(stadiumDTO.getCapacity())
-                .build();
-
-        return Team.builder()
-                .id(dto.getId())
-                .name(dto.getName())
-                .abbreviation(dto.getAbbreviation())
-                .stadium(stadium)
-                .yearFormed(Year.of(Integer.parseInt(dto.getYearFormed())))
-                .logoURL(dto.getLogoURL())
-                .build();
+        return teams;
     }
 
 }
