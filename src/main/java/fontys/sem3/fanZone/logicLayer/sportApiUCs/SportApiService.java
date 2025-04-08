@@ -89,4 +89,25 @@ public class SportApiService {
         return teams;
     }
 
+    public JsonDataDTO fetchTeamByName(String teamName) {
+        try {
+            String encodedName = URLEncoder.encode(teamName.trim(), StandardCharsets.UTF_8);
+            String apiUrl = "https://www.thesportsdb.com/api/v1/json/3/searchteams.php?t=" + encodedName;
+
+            String jsonResponse = restTemplate.getForObject(apiUrl, String.class);
+            JsonNode rootNode = objectMapper.readTree(jsonResponse);
+            JsonNode teamNode = rootNode.path("teams");
+
+            if (teamNode == null || !teamNode.isArray() || teamNode.size() == 0) {
+                return null; // or throw exception depending on your use case
+            }
+
+            JsonDataDTO dto = objectMapper.readValue(teamNode.get(0).toString(), JsonDataDTO.class);
+            return dto;
+
+        } catch (Exception e) {
+            throw new RuntimeException("Error fetching team by name from the API", e);
+        }
+    }
+
 }

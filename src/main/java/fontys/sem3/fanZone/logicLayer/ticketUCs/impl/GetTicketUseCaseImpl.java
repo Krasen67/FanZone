@@ -4,7 +4,9 @@ import fontys.sem3.fanZone.domain.Ticket;
 import fontys.sem3.fanZone.domain.ticketDTO.GetAllTicketsResponse;
 import fontys.sem3.fanZone.logicLayer.ticketUCs.GetTicketUseCase;
 import fontys.sem3.fanZone.repository.TicketDBManager;
+import fontys.sem3.fanZone.repository.TicketRepository;
 import fontys.sem3.fanZone.repository.entities.TicketEntity;
+import javax.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -14,12 +16,13 @@ import java.util.List;
 @Service
 @AllArgsConstructor
 public class GetTicketUseCaseImpl implements GetTicketUseCase {
-    private final TicketDBManager ticketDB;
+    private final TicketRepository ticketRepository;
 
 
+    @Transactional
     @Override
     public GetAllTicketsResponse getTickets() {
-        List<TicketEntity> tickets = ticketDB.getAllTickets();
+        List<TicketEntity> tickets = ticketRepository.findAll();
 
         List<Ticket>allTickets= convertTickets(tickets);
 

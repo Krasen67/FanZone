@@ -4,15 +4,19 @@ import fontys.sem3.fanZone.domain.ticketDTO.CreateTicketRequest;
 import fontys.sem3.fanZone.domain.ticketDTO.CreateTicketResponse;
 import fontys.sem3.fanZone.logicLayer.ticketUCs.CreateTicketUseCase;
 import fontys.sem3.fanZone.repository.TicketDBManager;
+import fontys.sem3.fanZone.repository.TicketRepository;
 import fontys.sem3.fanZone.repository.entities.TicketEntity;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import javax.transaction.Transactional;
+
 @Service
 @AllArgsConstructor
 public class CreateTicketUseCaseImpl implements CreateTicketUseCase {
-    private final TicketDBManager ticketDBManager;
+    private final TicketRepository ticketRepository;
 
+    @Transactional
     @Override
     public CreateTicketResponse createTicket(CreateTicketRequest createTicketRequest) {
 
@@ -30,7 +34,7 @@ public class CreateTicketUseCaseImpl implements CreateTicketUseCase {
                 .date(createTicketRequest.getDate())
                 .build();
 
-        ticketDBManager.addTicket(ticketEntity);
+        ticketRepository.save(ticketEntity);
 
         return ticketEntity;
     }
