@@ -17,7 +17,7 @@ import java.time.Year;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name = "match")
+@Table(name = "`match`")
 public class MatchEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

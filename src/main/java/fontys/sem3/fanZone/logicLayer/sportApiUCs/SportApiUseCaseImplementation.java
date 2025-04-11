@@ -13,11 +13,10 @@ import java.nio.charset.StandardCharsets;
 import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @AllArgsConstructor
-public class SportApiService {
+public class SportApiUseCaseImplementation implements SportApiUseCase {
 
     private final RestTemplate restTemplate;
     private final ObjectMapper objectMapper;
@@ -69,7 +68,7 @@ public class SportApiService {
         for (JsonDataDTO dataDTO : dataDTOS) {
             Stadium stadium = Stadium.builder()
                     .id(dataDTO.getStadiumId())
-                    .name(dataDTO.getName())
+                    .name(dataDTO.getStadiumName())
                     .location(dataDTO.getLocation())
                     .capacity(dataDTO.getCapacity())
                     .build();

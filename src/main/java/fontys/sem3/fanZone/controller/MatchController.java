@@ -17,6 +17,7 @@ import javax.validation.Valid;
 
 @RestController
 @AllArgsConstructor
+@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping("matches")
 public class MatchController {
     private final CreateMatchUseCase createMatchUseCase;
