@@ -1,7 +1,6 @@
 package fontys.sem3.fanZone.logicLayer.matchUCs.impl;
 
 import fontys.sem3.fanZone.logicLayer.matchUCs.DeleteMatchUseCase;
-import fontys.sem3.fanZone.repository.MatchDBManager;
 import fontys.sem3.fanZone.repository.MatchRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;

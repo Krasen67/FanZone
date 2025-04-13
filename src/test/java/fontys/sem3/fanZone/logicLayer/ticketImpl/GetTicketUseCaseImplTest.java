@@ -4,7 +4,7 @@ import fontys.sem3.fanZone.domain.Ticket;
 import fontys.sem3.fanZone.domain.ticketDTO.GetAllTicketsResponse;
 import fontys.sem3.fanZone.domain.TicketType;
 import fontys.sem3.fanZone.logicLayer.ticketUCs.impl.GetTicketUseCaseImpl;
-import fontys.sem3.fanZone.repository.TicketDBManager;
+import fontys.sem3.fanZone.repository.TicketRepository;
 import fontys.sem3.fanZone.repository.entities.TicketEntity;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -22,7 +22,7 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 class GetTicketUseCaseImplTest {
     @Mock
-    private TicketDBManager dbManager;
+    private TicketRepository ticketRepository;
 
     @InjectMocks
     private GetTicketUseCaseImpl getTicketUseCase;
@@ -40,7 +40,7 @@ class GetTicketUseCaseImplTest {
                 .ticketType(TicketType.Student)
                 .build();
 
-        when(dbManager.getAllTickets()).thenReturn(List.of(ticketEntity, ticketEntity2));
+        when(ticketRepository.findAll()).thenReturn(List.of(ticketEntity, ticketEntity2));
 
         GetAllTicketsResponse actualResult = getTicketUseCase.getTickets();
 
@@ -60,12 +60,12 @@ class GetTicketUseCaseImplTest {
                 .build();
 
         assertEquals(expectedResult,actualResult);
-        verify(dbManager).getAllTickets();
+        verify(ticketRepository).findAll();
     }
 
     @Test
     void getTickets_whenThereAreNoTickets() {
-        when(dbManager.getAllTickets()).thenReturn(List.of());
+        when(ticketRepository.findAll()).thenReturn(List.of());
 
         GetAllTicketsResponse actualResult = getTicketUseCase.getTickets();
 
@@ -75,7 +75,7 @@ class GetTicketUseCaseImplTest {
                 .build();
 
         assertEquals(expectedResult,actualResult);
-        verify(dbManager).getAllTickets();
+        verify(ticketRepository).findAll();
     }
 
 }

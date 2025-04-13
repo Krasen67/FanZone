@@ -108,5 +108,51 @@ public class SportApiUseCaseImplementation implements SportApiUseCase {
             throw new RuntimeException("Error fetching team by name from the API", e);
         }
     }
+    public Stadium fetchStadiumById(int stadiumId) {
+        try {
+            // Dynamically build API URL with stadium ID
+            String apiUrl = "https://www.thesportsdb.com/api/v1/json/3/lookupvenue.php?id=" + stadiumId;
+            System.out.println("Requesting URL: " + apiUrl);
+
+            // Call API and get JSON response
+            String jsonResponse = restTemplate.getForObject(apiUrl, String.class);
+
+            // Parse JSON response
+            JsonNode rootNode = objectMapper.readTree(jsonResponse);
+            JsonNode venueNode = rootNode.path("venues");
+
+            // Check if venue data is available
+            if (venueNode == null || venueNode.isNull() || venueNode.size() == 0) {
+                return null;  // Return null if no venue found
+            }
+
+            // Deserialize directly into a list of StadiumDTO
+            List<StadiumDTO> stadiumDTOs = objectMapper.readValue(
+                    venueNode.toString(),
+                    new TypeReference<List<StadiumDTO>>() {}
+            );
+
+            // If no data is found, return null
+            if (stadiumDTOs.isEmpty()) {
+                return null;
+            }
+
+            // Convert the StadiumDTO to Stadium and return it
+            return convertDataToStadium(stadiumDTOs.get(0));
+
+        } catch (Exception e) {
+            // Handle any exceptions (e.g., API call failures, JSON parsing errors)
+            throw new RuntimeException("Error fetching stadium by ID from the API", e);
+        }
+    }
+
+    private Stadium convertDataToStadium(StadiumDTO venueDTO) {
+        return Stadium.builder()
+                .id(venueDTO.getStadiumId())
+                .name(venueDTO.getStadiumName())
+                .location(venueDTO.getLocation())
+                .capacity(venueDTO.getCapacity())
+                .build();
+    }
 
 }

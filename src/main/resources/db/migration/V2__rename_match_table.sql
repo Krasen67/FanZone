@@ -1,0 +1,1 @@
+ALTER TABLE `match` RENAME TO match_table;

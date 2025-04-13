@@ -3,7 +3,6 @@ package fontys.sem3.fanZone.logicLayer.matchUCs.impl;
 import fontys.sem3.fanZone.domain.matchDTO.CreateMatchRequest;
 import fontys.sem3.fanZone.domain.matchDTO.CreateMatchResponse;
 import fontys.sem3.fanZone.logicLayer.matchUCs.CreateMatchUseCase;
-import fontys.sem3.fanZone.repository.MatchDBManager;
 import fontys.sem3.fanZone.repository.MatchRepository;
 import fontys.sem3.fanZone.repository.entities.MatchEntity;
 import lombok.AllArgsConstructor;

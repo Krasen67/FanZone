@@ -3,7 +3,6 @@ package fontys.sem3.fanZone.logicLayer.ticketUCs.impl;
 import fontys.sem3.fanZone.domain.Ticket;
 import fontys.sem3.fanZone.domain.ticketDTO.GetAllTicketsResponse;
 import fontys.sem3.fanZone.logicLayer.ticketUCs.GetTicketUseCase;
-import fontys.sem3.fanZone.repository.TicketDBManager;
 import fontys.sem3.fanZone.repository.TicketRepository;
 import fontys.sem3.fanZone.repository.entities.TicketEntity;
 import javax.transaction.Transactional;

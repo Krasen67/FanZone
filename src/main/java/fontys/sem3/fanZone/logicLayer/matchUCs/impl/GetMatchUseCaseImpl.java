@@ -1,8 +1,10 @@
 package fontys.sem3.fanZone.logicLayer.matchUCs.impl;
 
+import fontys.sem3.fanZone.domain.JsonDataDTO;
 import fontys.sem3.fanZone.domain.Match;
+import fontys.sem3.fanZone.domain.Stadium;
+import fontys.sem3.fanZone.domain.Team;
 import fontys.sem3.fanZone.domain.matchDTO.GetAllMatchesResponse;
-import fontys.sem3.fanZone.logicLayer.converter.GetTeamByName;
 import fontys.sem3.fanZone.logicLayer.matchUCs.GetMatchUseCase;
 import fontys.sem3.fanZone.logicLayer.sportApiUCs.SportApiUseCaseImplementation;
 import fontys.sem3.fanZone.repository.MatchRepository;
@@ -11,6 +13,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import javax.transaction.Transactional;
+import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,7 +22,6 @@ import java.util.List;
 public class GetMatchUseCaseImpl implements GetMatchUseCase {
     private MatchRepository matchRepository;
     private SportApiUseCaseImplementation sportApiUseCaseImplementation;
-    private GetTeamByName getTeamByName;
 
 
     @Transactional
@@ -40,15 +42,36 @@ public class GetMatchUseCaseImpl implements GetMatchUseCase {
         for (MatchEntity matchEntity : matches) {
             Match match=Match.builder()
                     .id(matchEntity.getId())
-                    .awayTeam(getTeamByName.teamConverter(matchEntity.getAwayTeamName()))
-                    .homeTeam(getTeamByName.teamConverter(matchEntity.getHomeTeamName()))
+                    .awayTeam(getTeamInformation(matchEntity.getAwayTeamName()))
+                    .homeTeam(getTeamInformation(matchEntity.getHomeTeamName()))
                     .date(matchEntity.getDate())
-                    .stadium(getTeamByName.teamConverter(matchEntity.getHomeTeamName()).getStadium())
+                    .stadium(getTeamInformation(matchEntity.getHomeTeamName()).getStadium())
                     .build();
 
             convertedMatches.add(match);
         }
 
         return convertedMatches;
+    }
+
+    private Team getTeamInformation(String teamName) {
+        JsonDataDTO jsonDataDTO= sportApiUseCaseImplementation.fetchTeamByName(teamName);
+
+        Stadium stadium= Stadium.builder()
+                .id(jsonDataDTO.getStadiumId())
+                .name(jsonDataDTO.getName())
+                .location(jsonDataDTO.getLocation())
+                .capacity(jsonDataDTO.getCapacity())
+                .build();
+
+        Team team=Team.builder()
+                .name(jsonDataDTO.getName())
+                .abbreviation(jsonDataDTO.getAbbreviation())
+                .stadium(stadium)
+                .yearFormed(Year.parse(jsonDataDTO.getYearFormed()))
+                .logoURL(jsonDataDTO.getLogoURL())
+                .build();
+
+        return team;
     }
 }

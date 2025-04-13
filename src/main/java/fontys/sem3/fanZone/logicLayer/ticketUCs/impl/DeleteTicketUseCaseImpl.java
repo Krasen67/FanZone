@@ -1,7 +1,6 @@
 package fontys.sem3.fanZone.logicLayer.ticketUCs.impl;
 
 import fontys.sem3.fanZone.logicLayer.ticketUCs.DeleteTicketUseCase;
-import fontys.sem3.fanZone.repository.TicketDBManager;
 import fontys.sem3.fanZone.repository.TicketRepository;
 import javax.transaction.Transactional;
 import lombok.AllArgsConstructor;

@@ -2,7 +2,7 @@ package fontys.sem3.fanZone.logicLayer.ticketImpl;
 
 import fontys.sem3.fanZone.domain.TicketType;
 import fontys.sem3.fanZone.logicLayer.ticketUCs.impl.DeleteTicketUseCaseImpl;
-import fontys.sem3.fanZone.repository.TicketDBManager;
+import fontys.sem3.fanZone.repository.TicketRepository;
 import fontys.sem3.fanZone.repository.entities.TicketEntity;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -21,7 +21,7 @@ import static org.mockito.Mockito.verify;
 @ExtendWith({MockitoExtension.class})
 class DeleteTicketUseCaseImplTest {
     @Mock
-    private TicketDBManager ticketDBManager;
+    private TicketRepository ticketRepository;
 
     @InjectMocks
     private DeleteTicketUseCaseImpl deleteTicketUseCaseImpl;
@@ -36,11 +36,11 @@ class DeleteTicketUseCaseImplTest {
                 .build();
 
 
-        doNothing().when(ticketDBManager).deleteTicketById(any(Long.class));
+        doNothing().when(ticketRepository).deleteById(any(Long.class));
 
         deleteTicketUseCaseImpl.deleteTicket(ticketEntity.getId());
 
-        verify(ticketDBManager).deleteTicketById(eq(ticketEntity.getId()));
+        verify(ticketRepository).deleteById(eq(ticketEntity.getId()));
     }
 
 

@@ -3,7 +3,7 @@ package fontys.sem3.fanZone.logicLayer.ticketImpl;
 import fontys.sem3.fanZone.domain.ticketDTO.CreateTicketRequest;
 import fontys.sem3.fanZone.domain.TicketType;
 import fontys.sem3.fanZone.logicLayer.ticketUCs.impl.CreateTicketUseCaseImpl;
-import fontys.sem3.fanZone.repository.TicketDBManager;
+import fontys.sem3.fanZone.repository.TicketRepository;
 import fontys.sem3.fanZone.repository.entities.TicketEntity;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -17,13 +17,12 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.doNothing;
-import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class CreateTicketUseCaseImplTest {
     @Mock
-    private TicketDBManager ticketDBManager;
+    private TicketRepository ticketRepository;
 
     @InjectMocks
     private CreateTicketUseCaseImpl createTicketUseCase;
@@ -42,10 +41,10 @@ class CreateTicketUseCaseImplTest {
                 .ticketType(createTicketRequest.getTicketType())
                 .build();
 
-        doNothing().when(ticketDBManager).addTicket(any(TicketEntity.class));
+        when(ticketRepository.save(any(TicketEntity.class))).thenReturn(expectedTicketEntity);
 
         createTicketUseCase.createTicket(createTicketRequest);
 
-        verify(ticketDBManager).addTicket(eq(expectedTicketEntity));
+        verify(ticketRepository).save(eq(expectedTicketEntity));
     }
 }

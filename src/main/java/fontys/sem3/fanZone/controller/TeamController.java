@@ -1,14 +1,14 @@
 package fontys.sem3.fanZone.controller;
 
 import fontys.sem3.fanZone.domain.JsonDataDTO;
+import fontys.sem3.fanZone.domain.Stadium;
 import fontys.sem3.fanZone.domain.Team;
-import fontys.sem3.fanZone.logicLayer.converter.GetTeamByName;
 import fontys.sem3.fanZone.logicLayer.sportApiUCs.SportApiUseCase;
-import fontys.sem3.fanZone.logicLayer.sportApiUCs.SportApiUseCaseImplementation;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.Year;
 import java.util.List;
 
 @RestController
@@ -17,7 +17,6 @@ import java.util.List;
 @AllArgsConstructor
 public class TeamController {
     private final SportApiUseCase sportApiUseCase;
-    private final GetTeamByName getTeamByName;
 
     @GetMapping
     public ResponseEntity<List<Team>> getTeams(@RequestParam String league) {
@@ -26,7 +25,29 @@ public class TeamController {
     }
     @GetMapping("/byname")
     public ResponseEntity<Team> getTeamByName(@RequestParam String name) {
-        Team team = getTeamByName.teamConverter(name);
+        JsonDataDTO teamInformation = sportApiUseCase.fetchTeamByName(name);
+
+        Stadium stadium= Stadium.builder()
+                .id(teamInformation.getStadiumId())
+                .name(teamInformation.getName())
+                .location(teamInformation.getLocation())
+                .capacity(teamInformation.getCapacity())
+                .build();
+
+        Team team= Team.builder()
+                .name(teamInformation.getName())
+                .abbreviation(teamInformation.getAbbreviation())
+                .stadium(stadium)
+                .yearFormed(Year.parse(teamInformation.getYearFormed()))
+                .logoURL(teamInformation.getLogoURL())
+                .build();
+
+
         return ResponseEntity.ok(team);
+    }
+    @GetMapping("/byId")
+    public ResponseEntity<Stadium> getStadiumById(@RequestParam int id) {
+        Stadium stadium=sportApiUseCase.fetchStadiumById(id);
+        return ResponseEntity.ok(stadium);
     }
 }
