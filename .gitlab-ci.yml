@@ -9,6 +9,8 @@ variables:
 stages:
   - build
   - test
+  - create-docker-image
+  - sonar
 
 build:
   stage: build
