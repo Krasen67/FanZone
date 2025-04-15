@@ -27,4 +27,11 @@ create-docker-image:
     - docker build -t my-app:latest .
     - docker save -o my-app.tar my-app:latest  # Optional: Save for later use
   only:
-    - main
+    - branches
+
+sonar:
+  stage: sonar
+  script:
+    - ./gradlew sonarqube -Dsonar.login=squ_f63d9c8bf8a71aee588c0b0a37b3f6280c91cf1b  # Replace SONAR_TOKEN with your token or environment variable
+  only:
+    - branches  # Ensure it runs for all branches, not just main

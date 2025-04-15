@@ -2,6 +2,8 @@ plugins {
     id 'java'
     id 'org.springframework.boot' version '2.7.5'  // Add the Spring Boot plugin
     id 'io.spring.dependency-management' version '1.0.13.RELEASE'  // For dependency management
+    id "org.sonarqube" version "4.4.1.3373" //sonarqube
+    id 'jacoco'
 }
 
 group = 'fontys.sem3.fanzone'
@@ -9,6 +11,38 @@ version = '1.0-SNAPSHOT'
 
 repositories {
     mavenCentral()
+}
+
+sonarqube {
+    properties {
+        property "sonar.projectKey", "fanzone"
+        property "sonar.projectName", "FanZone"
+        property "sonar.host.url", "http://localhost:9000"
+        property "sonar.token", "squ_f63d9c8bf8a71aee588c0b0a37b3f6280c91cf1b"
+        property "sonar.gradle.skipCompile", "true"
+
+        // 👇 Tell SonarQube where your Java source files are
+        property "sonar.sources", "src/main/java"
+
+        // 👇 Tell SonarQube where your tests are
+        property "sonar.tests", "src/test/java"
+        property "sonar.java.binaries", "build/classes"
+        property "sonar.junit.reportPaths", "build/test-results/test"
+        property "sonar.coverage.jacoco.xmlReportPaths", "build/reports/jacoco/test/jacocoTestReport.xml"
+    }
+}
+
+jacoco {
+    toolVersion = "0.8.10" // You can check for the latest version if needed
+}
+
+jacocoTestReport {
+    dependsOn test // run tests before generating report
+    reports {
+        xml.required = true
+        csv.required = false
+        html.outputLocation = layout.buildDirectory.dir('jacocoHtml')
+    }
 }
 
 dependencies {
