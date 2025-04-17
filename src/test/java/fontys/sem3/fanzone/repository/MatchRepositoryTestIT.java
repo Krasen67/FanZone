@@ -3,15 +3,25 @@ package fontys.sem3.fanzone.repository;
 import fontys.sem3.fanzone.repository.entities.MatchEntity;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.util.Assert;
 
+import javax.persistence.EntityManager;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+@ExtendWith(SpringExtension.class)
 @DataJpaTest
 class MatchRepositoryTestIT {
+
+    @Autowired
+    private EntityManager entityManager;
 
     @Autowired
     private MatchRepository matchRepository;
@@ -27,12 +37,12 @@ class MatchRepositoryTestIT {
 
         MatchEntity savedMatch = matchRepository.save(match);
 
-        Optional<MatchEntity> found = matchRepository.findById(savedMatch.getId());
+        MatchEntity found = entityManager.find(MatchEntity.class,savedMatch.getId());
 
-        Assertions.assertTrue(found.isPresent());
-        Assertions.assertEquals(savedMatch.getId(), found.get().getId());
-        Assertions.assertEquals(match.getHomeTeamName(), found.get().getHomeTeamName());
-        Assertions.assertEquals(match.getAwayTeamName(), found.get().getAwayTeamName());
+        assertNotNull(found);
+        Assertions.assertEquals(savedMatch.getId(), found.getId());
+        Assertions.assertEquals(match.getHomeTeamName(), found.getHomeTeamName());
+        Assertions.assertEquals(match.getAwayTeamName(), found.getAwayTeamName());
     }
 
     @Test
@@ -49,14 +59,14 @@ class MatchRepositoryTestIT {
         match2.setStadiumId(2L);
         match2.setDate(LocalDate.of(2020, 1, 1));
 
-        MatchEntity savedMatch1 = matchRepository.save(match1);
-        MatchEntity savedMatch2 = matchRepository.save(match2);
+        entityManager.persist(match1);
+        entityManager.persist(match2);
 
         List<MatchEntity> matches = matchRepository.findAll();
 
         Assertions.assertEquals(2, matches.size());
-        Assertions.assertEquals(savedMatch1.getId(), matches.get(0).getId());
-        Assertions.assertEquals(savedMatch2.getId(), matches.get(1).getId());
+        Assertions.assertEquals(match1.getId(), matches.get(0).getId());
+        Assertions.assertEquals(match2.getId(), matches.get(1).getId());
     }
     @Test
     public void testFindAllMatchesWhenEmpty() {
@@ -86,13 +96,13 @@ class MatchRepositoryTestIT {
         match.setDate(LocalDate.of(2020, 1, 1));
 
 
-        MatchEntity savedMatch = matchRepository.save(match);
+        entityManager.persist(match);
 
-        matchRepository.deleteById(savedMatch.getId());
+        matchRepository.deleteById(match.getId());
 
-        Optional<MatchEntity> found = matchRepository.findById(savedMatch.getId());
+        MatchEntity found = entityManager.find(MatchEntity.class,match.getId());
 
-        Assertions.assertFalse(found.isPresent());
+        Assertions.assertNull(found);
     }
 
 //    @Test
