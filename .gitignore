@@ -25,6 +25,10 @@ Desktop.ini
 *.tmp
 *.swp
 
+# === SonarQube ===
+.sonar/
+
+
 # === Security and Credentials ===
 .env
 *.key
