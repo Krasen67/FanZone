@@ -37,7 +37,7 @@ class GetTicketUseCaseImplTest {
         TicketEntity ticketEntity2 = TicketEntity.builder()
                 .price(9.99)
                 .date(LocalDate.of(2020, 1, 1))
-                .ticketType(TicketType.Student)
+                .ticketType(TicketType.STUDENT)
                 .build();
 
         when(ticketRepository.findAll()).thenReturn(List.of(ticketEntity, ticketEntity2));
@@ -52,7 +52,7 @@ class GetTicketUseCaseImplTest {
         Ticket ticket2 = Ticket.builder()
                 .price(9.99)
                 .date(LocalDate.of(2020, 1, 1))
-                .ticketType(TicketType.Student)
+                .ticketType(TicketType.STUDENT)
                 .build();
 
         GetAllTicketsResponse expectedResult= GetAllTicketsResponse.builder()

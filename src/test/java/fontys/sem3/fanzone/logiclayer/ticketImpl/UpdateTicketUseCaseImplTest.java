@@ -33,7 +33,7 @@ class UpdateTicketUseCaseImplTest {
                 .id(1L)
                 .price(9.99)
                 .date(LocalDate.of(2020, 1, 1))
-                .ticketType(TicketType.Student)
+                .ticketType(TicketType.STUDENT)
                 .build();
 
         TicketEntity existingTicket = TicketEntity.builder()
