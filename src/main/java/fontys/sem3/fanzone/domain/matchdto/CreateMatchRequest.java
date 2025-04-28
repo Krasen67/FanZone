@@ -1,7 +1,5 @@
 package fontys.sem3.fanzone.domain.matchdto;
 
-import fontys.sem3.fanzone.domain.Stadium;
-import fontys.sem3.fanzone.domain.Team;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,11 +12,11 @@ import java.time.LocalDate;
 @Builder
 public class CreateMatchRequest {
     @NotNull
-    private Team awayTeam;
+    private Long awayTeamId;
     @NotNull
-    private Team homeTeam;
+    private Long homeTeamId;
     @Future
     private LocalDate date;
     @NotNull
-    private Stadium stadium;
+    private Long stadiumId;
 }

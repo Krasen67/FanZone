@@ -4,17 +4,24 @@ import fontys.sem3.fanzone.domain.matchdto.CreateMatchRequest;
 import fontys.sem3.fanzone.domain.matchdto.CreateMatchResponse;
 import fontys.sem3.fanzone.logiclayer.matchucs.CreateMatchUseCase;
 import fontys.sem3.fanzone.repository.MatchRepository;
+import fontys.sem3.fanzone.repository.StadiumRepository;
+import fontys.sem3.fanzone.repository.TeamRepository;
 import fontys.sem3.fanzone.repository.entities.MatchEntity;
+import fontys.sem3.fanzone.repository.entities.StadiumEntity;
+import fontys.sem3.fanzone.repository.entities.TeamEntity;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import javax.transaction.Transactional;
+import java.util.Optional;
 
 @Service
 @AllArgsConstructor
 public class CreateMatchUseCaseImpl implements CreateMatchUseCase {
 
     private MatchRepository matchRepository;
+    private TeamRepository teamRepository;
+    private StadiumRepository stadiumRepository;
 
     @Transactional
     @Override
@@ -28,11 +35,15 @@ public class CreateMatchUseCaseImpl implements CreateMatchUseCase {
 
 
     private MatchEntity saveMatch(CreateMatchRequest request) {
+        Optional<TeamEntity> homeTeam=teamRepository.findById(request.getHomeTeamId());
+        Optional<TeamEntity> awayTeam=teamRepository.findById(request.getAwayTeamId());
+        Optional<StadiumEntity> stadium=stadiumRepository.findById(request.getStadiumId());
+
         MatchEntity matchEntity=MatchEntity.builder()
-                .awayTeamName(request.getAwayTeam().getName())
-                .homeTeamName(request.getHomeTeam().getName())
+                .awayTeam(awayTeam.get())
+                .homeTeam(homeTeam.get())
                 .date(request.getDate())
-                .stadiumId(request.getStadium().getId())
+                .stadium(stadium.get())
                 .build();
 
         matchRepository.save(matchEntity);

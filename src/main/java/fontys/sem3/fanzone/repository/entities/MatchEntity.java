@@ -21,19 +21,22 @@ public class MatchEntity {
     @Column(name = "id")
     private long id;
 
+    @ManyToOne(fetch = FetchType.EAGER)
     @NotNull
-    @Column(name = "away_team_name")
-    private String awayTeamName;
+    @JoinColumn(name = "away_team_id")
+    private TeamEntity awayTeam;
 
+    @ManyToOne(fetch = FetchType.EAGER)
     @NotNull
-    @Column(name = "home_team_name")
-    private String homeTeamName;
+    @JoinColumn(name = "home_team_id")
+    private TeamEntity homeTeam;
 
     @NotNull
     @Column(name = "date")
     private LocalDate date;
 
     @NotNull
-    @Column(name = "stadium_id")
-    private long stadiumId;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "stadium_id")
+    private StadiumEntity stadium;
 }

@@ -1,6 +1,6 @@
 package fontys.sem3.fanzone.logiclayer.ticketucs.impl;
 
-import fontys.sem3.fanzone.domain.Ticket;
+import fontys.sem3.fanzone.domain.domainclasses.Ticket;
 import fontys.sem3.fanzone.domain.ticketdto.GetAllTicketsResponse;
 import fontys.sem3.fanzone.logiclayer.ticketucs.GetTicketUseCase;
 import fontys.sem3.fanzone.repository.TicketRepository;

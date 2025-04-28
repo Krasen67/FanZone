@@ -1,19 +1,19 @@
 package fontys.sem3.fanzone.logiclayer.matchucs.impl;
 
-import fontys.sem3.fanzone.domain.JsonDataDTO;
-import fontys.sem3.fanzone.domain.Match;
-import fontys.sem3.fanzone.domain.Stadium;
-import fontys.sem3.fanzone.domain.Team;
+import fontys.sem3.fanzone.domain.domainclasses.Match;
+import fontys.sem3.fanzone.domain.domainclasses.Stadium;
+import fontys.sem3.fanzone.domain.domainclasses.Team;
 import fontys.sem3.fanzone.domain.matchdto.GetAllMatchesResponse;
 import fontys.sem3.fanzone.logiclayer.matchucs.GetMatchUseCase;
-import fontys.sem3.fanzone.logiclayer.sportapiucs.SportApiUseCaseImplementation;
 import fontys.sem3.fanzone.repository.MatchRepository;
+import fontys.sem3.fanzone.repository.StadiumRepository;
+import fontys.sem3.fanzone.repository.TeamRepository;
 import fontys.sem3.fanzone.repository.entities.MatchEntity;
+import fontys.sem3.fanzone.repository.entities.TeamEntity;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import javax.transaction.Transactional;
-import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,8 +21,8 @@ import java.util.List;
 @AllArgsConstructor
 public class GetMatchUseCaseImpl implements GetMatchUseCase {
     private MatchRepository matchRepository;
-    private SportApiUseCaseImplementation sportApiUseCaseImplementation;
-
+    private TeamRepository teamRepository;
+    private StadiumRepository stadiumRepository;
 
     @Transactional
     @Override
@@ -40,12 +40,19 @@ public class GetMatchUseCaseImpl implements GetMatchUseCase {
         List<Match> convertedMatches = new ArrayList<>();
 
         for (MatchEntity matchEntity : matches) {
+            Stadium stadium=Stadium.builder()
+                    .id(matchEntity.getStadium().getId())
+                    .name(matchEntity.getStadium().getName())
+                    .location(matchEntity.getStadium().getLocation())
+                    .capacity(matchEntity.getStadium().getCapacity())
+                    .build();
+
             Match match=Match.builder()
                     .id(matchEntity.getId())
-                    .awayTeam(getTeamInformation(matchEntity.getAwayTeamName()))
-                    .homeTeam(getTeamInformation(matchEntity.getHomeTeamName()))
+                    .awayTeam(convertTeam(matchEntity.getAwayTeam()))
+                    .homeTeam(convertTeam(matchEntity.getHomeTeam()))
                     .date(matchEntity.getDate())
-                    .stadium(getTeamInformation(matchEntity.getHomeTeamName()).getStadium())
+                    .stadium(convertTeam(matchEntity.getHomeTeam()).getStadium())
                     .build();
 
             convertedMatches.add(match);
@@ -54,22 +61,22 @@ public class GetMatchUseCaseImpl implements GetMatchUseCase {
         return convertedMatches;
     }
 
-    private Team getTeamInformation(String teamName) {
-        JsonDataDTO jsonDataDTO= sportApiUseCaseImplementation.fetchTeamByName(teamName);
+    private Team convertTeam(TeamEntity teamEntity) {
 
         Stadium stadium= Stadium.builder()
-                .id(jsonDataDTO.getStadiumId())
-                .name(jsonDataDTO.getName())
-                .location(jsonDataDTO.getLocation())
-                .capacity(jsonDataDTO.getCapacity())
+                .id(teamEntity.getStadium().getId())
+                .name(teamEntity.getStadium().getName())
+                .location(teamEntity.getStadium().getLocation())
+                .capacity(teamEntity.getStadium().getCapacity())
                 .build();
 
-        Team team=Team.builder()
-                .name(jsonDataDTO.getName())
-                .abbreviation(jsonDataDTO.getAbbreviation())
+        Team team =Team.builder()
+                .id(teamEntity.getId())
+                .name(teamEntity.getName())
+                .abbreviation(teamEntity.getAbbreviation())
                 .stadium(stadium)
-                .yearFormed(Year.parse(jsonDataDTO.getYearFormed()))
-                .logoURL(jsonDataDTO.getLogoURL())
+                .yearFormed((teamEntity.getYearFormed()))
+                .logoURL(teamEntity.getLogoURL())
                 .build();
 
         return team;

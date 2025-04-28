@@ -1,4 +1,4 @@
-package fontys.sem3.fanzone.domain;
+package fontys.sem3.fanzone.domain.apidatadtos;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Builder;
@@ -6,7 +6,7 @@ import lombok.Data;
 
 @Data
 @Builder
-public class JsonDataDTO {
+public class TeamDTO {
 
     @JsonProperty("idTeam")
     private  Long teamId;

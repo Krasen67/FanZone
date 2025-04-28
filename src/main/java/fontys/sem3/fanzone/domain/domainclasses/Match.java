@@ -1,4 +1,4 @@
-package fontys.sem3.fanzone.domain;
+package fontys.sem3.fanzone.domain.domainclasses;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

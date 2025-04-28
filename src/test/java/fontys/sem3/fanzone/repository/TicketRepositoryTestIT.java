@@ -1,6 +1,6 @@
 package fontys.sem3.fanzone.repository;
 
-import fontys.sem3.fanzone.domain.TicketType;
+import fontys.sem3.fanzone.domain.domainclasses.TicketType;
 import fontys.sem3.fanzone.repository.entities.TicketEntity;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -12,9 +12,6 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import javax.persistence.EntityManager;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 @ExtendWith(SpringExtension.class)
 @DataJpaTest

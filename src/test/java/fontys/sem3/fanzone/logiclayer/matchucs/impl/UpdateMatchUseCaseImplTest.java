@@ -1,7 +1,7 @@
 package fontys.sem3.fanzone.logiclayer.matchucs.impl;
 
-import fontys.sem3.fanzone.domain.Stadium;
-import fontys.sem3.fanzone.domain.Team;
+import fontys.sem3.fanzone.domain.domainclasses.Stadium;
+import fontys.sem3.fanzone.domain.domainclasses.Team;
 import fontys.sem3.fanzone.domain.matchdto.UpdateMatchRequest;
 import fontys.sem3.fanzone.repository.MatchRepository;
 import fontys.sem3.fanzone.repository.entities.MatchEntity;
@@ -15,7 +15,6 @@ import java.time.LocalDate;
 import java.time.Year;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;

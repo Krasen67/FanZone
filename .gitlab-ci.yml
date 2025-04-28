@@ -9,8 +9,8 @@ variables:
 stages:
   - build
   - test
-  - docker
   - sonar
+  - docker
 
 build:
   stage: build
@@ -25,6 +25,13 @@ test:
   script:
     - ./gradlew test
 
+sonar:
+  stage: sonar
+  script:
+    - ./gradlew sonarqube -Dsonar.login=squ_f63d9c8bf8a71aee588c0b0a37b3f6280c91cf1b  # Replace SONAR_TOKEN with your token or environment variable
+  only:
+    - branches  # Ensure it runs for all branches, not just main
+
 create-docker-image:
   stage: docker
   script:
@@ -34,9 +41,3 @@ create-docker-image:
   only:
     - branches
 
-sonar:
-  stage: sonar
-  script:
-    - ./gradlew sonarqube -Dsonar.login=squ_f63d9c8bf8a71aee588c0b0a37b3f6280c91cf1b  # Replace SONAR_TOKEN with your token or environment variable
-  only:
-    - branches  # Ensure it runs for all branches, not just main

@@ -1,7 +1,7 @@
 package fontys.sem3.fanzone.domain.matchdto;
 
-import fontys.sem3.fanzone.domain.Stadium;
-import fontys.sem3.fanzone.domain.Team;
+import fontys.sem3.fanzone.domain.domainclasses.Stadium;
+import fontys.sem3.fanzone.domain.domainclasses.Team;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

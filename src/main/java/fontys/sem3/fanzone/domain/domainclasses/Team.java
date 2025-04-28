@@ -1,10 +1,8 @@
-package fontys.sem3.fanzone.domain;
+package fontys.sem3.fanzone.domain.domainclasses;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
-
-import java.time.Year;
 
 @AllArgsConstructor
 @Builder
@@ -14,6 +12,6 @@ public class Team {
     private String name;
     private String abbreviation;
     private Stadium stadium;
-    private Year yearFormed;
+    private int yearFormed;
     private String logoURL;
 }

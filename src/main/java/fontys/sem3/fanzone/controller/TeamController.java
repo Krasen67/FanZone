@@ -1,53 +1,33 @@
 package fontys.sem3.fanzone.controller;
 
-import fontys.sem3.fanzone.domain.JsonDataDTO;
-import fontys.sem3.fanzone.domain.Stadium;
-import fontys.sem3.fanzone.domain.Team;
-import fontys.sem3.fanzone.logiclayer.sportapiucs.SportApiUseCase;
+import fontys.sem3.fanzone.domain.teamdto.GetTeamByIdResponse;
+import fontys.sem3.fanzone.domain.teamdto.GetTeamByLeagueResponse;
+import fontys.sem3.fanzone.domain.ticketdto.UpdateTicketRequest;
+import fontys.sem3.fanzone.logiclayer.teamucs.GetTeamByIdUseCase;
+import fontys.sem3.fanzone.logiclayer.teamucs.GetTeamsByLeagueUseCase;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.Year;
-import java.util.List;
+import javax.validation.Valid;
 
 @RestController
-@RequestMapping("teams")
-@CrossOrigin(origins = "http://localhost:5173")
 @AllArgsConstructor
+@CrossOrigin(origins = "http://localhost:5173")
+@RequestMapping("teams")
 public class TeamController {
-    private final SportApiUseCase sportApiUseCase;
+    private GetTeamsByLeagueUseCase getTeamsByLeague;
+    private GetTeamByIdUseCase getTeamById;
 
-    @GetMapping
-    public ResponseEntity<List<Team>> getTeams(@RequestParam String league) {
-        List<Team> teams = sportApiUseCase.fetchTeams(league);
-        return ResponseEntity.ok(teams);
+    @GetMapping("/league/{id}")
+    public ResponseEntity<GetTeamByLeagueResponse> GetTeamsByLeague(@PathVariable("id") Long leagueId) {
+        GetTeamByLeagueResponse response = getTeamsByLeague.getTeamsByLeague(leagueId);
+        return ResponseEntity.ok(response);
     }
-    @GetMapping("/byname")
-    public ResponseEntity<Team> getTeamByName(@RequestParam String name) {
-        JsonDataDTO teamInformation = sportApiUseCase.fetchTeamByName(name);
 
-        Stadium stadium= Stadium.builder()
-                .id(teamInformation.getStadiumId())
-                .name(teamInformation.getName())
-                .location(teamInformation.getLocation())
-                .capacity(teamInformation.getCapacity())
-                .build();
-
-        Team team= Team.builder()
-                .name(teamInformation.getName())
-                .abbreviation(teamInformation.getAbbreviation())
-                .stadium(stadium)
-                .yearFormed(Year.parse(teamInformation.getYearFormed()))
-                .logoURL(teamInformation.getLogoURL())
-                .build();
-
-
-        return ResponseEntity.ok(team);
-    }
-    @GetMapping("/byId")
-    public ResponseEntity<Stadium> getStadiumById(@RequestParam int id) {
-        Stadium stadium=sportApiUseCase.fetchStadiumById(id);
-        return ResponseEntity.ok(stadium);
+    @GetMapping("{id}")
+    public ResponseEntity<GetTeamByIdResponse> GetTeamsById(@PathVariable("id") Long teamId) {
+        GetTeamByIdResponse response = getTeamById.getTeamById(teamId);
+        return ResponseEntity.ok(response);
     }
 }

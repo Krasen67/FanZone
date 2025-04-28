@@ -1,4 +1,4 @@
-package fontys.sem3.fanzone.domain;
+package fontys.sem3.fanzone.domain.apidatadtos;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;

@@ -1,6 +1,6 @@
 package fontys.sem3.fanzone.domain.ticketdto;
 
-import fontys.sem3.fanzone.domain.Ticket;
+import fontys.sem3.fanzone.domain.domainclasses.Ticket;
 import lombok.Builder;
 import lombok.Data;
 

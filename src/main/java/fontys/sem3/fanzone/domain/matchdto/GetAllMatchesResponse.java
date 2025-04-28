@@ -1,6 +1,6 @@
 package fontys.sem3.fanzone.domain.matchdto;
 
-import fontys.sem3.fanzone.domain.Match;
+import fontys.sem3.fanzone.domain.domainclasses.Match;
 import lombok.Builder;
 import lombok.Data;
 
