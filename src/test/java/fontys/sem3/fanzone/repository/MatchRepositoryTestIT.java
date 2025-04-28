@@ -1,6 +1,8 @@
 package fontys.sem3.fanzone.repository;
 
 import fontys.sem3.fanzone.repository.entities.MatchEntity;
+import fontys.sem3.fanzone.repository.entities.StadiumEntity;
+import fontys.sem3.fanzone.repository.entities.TeamEntity;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -28,10 +30,40 @@ class MatchRepositoryTestIT {
 
     @Test
     public void testSavingMatch() {
+        StadiumEntity homeStadiumEntity = StadiumEntity.builder()
+                .id(1L)
+                .name("Stadium")
+                .location("London")
+                .capacity(1234)
+                .build();
+
+        StadiumEntity awayStadiumEntity = StadiumEntity.builder()
+                .id(1L)
+                .name("Stadium")
+                .location("London")
+                .capacity(1234)
+                .build();
+
+        TeamEntity homeTeamEntity=TeamEntity.builder()
+                .name("Barcelona")
+                .abbreviation("BAR")
+                .stadium(homeStadiumEntity)
+                .yearFormed(1234)
+                .logoURL("http/asd")
+                .build();
+
+        TeamEntity awayTeamEntity=TeamEntity.builder()
+                .name("PSV")
+                .abbreviation("PSV")
+                .stadium(awayStadiumEntity)
+                .yearFormed(1234)
+                .logoURL("http/asd")
+                .build();
+
         MatchEntity match = new MatchEntity();
-        match.setHomeTeamName("Barcelona");
-        match.setAwayTeamName("PSV");
-        match.setStadiumId(1L);
+        match.setHomeTeam(homeTeamEntity);
+        match.setAwayTeam(awayTeamEntity);
+        match.setStadium(homeStadiumEntity);
         match.setDate(LocalDate.of(2020, 1, 1));
 
 
@@ -41,22 +73,53 @@ class MatchRepositoryTestIT {
 
         assertNotNull(found);
         Assertions.assertEquals(savedMatch.getId(), found.getId());
-        Assertions.assertEquals(match.getHomeTeamName(), found.getHomeTeamName());
-        Assertions.assertEquals(match.getAwayTeamName(), found.getAwayTeamName());
+        Assertions.assertEquals(match.getHomeTeam(), found.getHomeTeam());
+        Assertions.assertEquals(match.getAwayTeam(), found.getAwayTeam());
     }
 
     @Test
     public void testFindAllMatches() {
+        StadiumEntity homeStadiumEntity = StadiumEntity.builder()
+                .id(1L)
+                .name("Stadium")
+                .location("London")
+                .capacity(1234)
+                .build();
+
+        StadiumEntity awayStadiumEntity = StadiumEntity.builder()
+                .id(1L)
+                .name("Stadium")
+                .location("London")
+                .capacity(1234)
+                .build();
+
+        TeamEntity homeTeamEntity=TeamEntity.builder()
+                .name("Barcelona")
+                .abbreviation("BAR")
+                .stadium(homeStadiumEntity)
+                .yearFormed(1234)
+                .logoURL("http/asd")
+                .build();
+
+        TeamEntity awayTeamEntity=TeamEntity.builder()
+                .name("PSV")
+                .abbreviation("PSV")
+                .stadium(awayStadiumEntity)
+                .yearFormed(1234)
+                .logoURL("http/asd")
+                .build();
+
         MatchEntity match1 = new MatchEntity();
-        match1.setHomeTeamName("Barcelona");
-        match1.setAwayTeamName("PSV");
-        match1.setStadiumId(1L);
+        match1.setHomeTeam(homeTeamEntity);
+        match1.setAwayTeam(awayTeamEntity);
+        match1.setStadium(homeStadiumEntity);
         match1.setDate(LocalDate.of(2020, 1, 1));
 
+
         MatchEntity match2 = new MatchEntity();
-        match2.setHomeTeamName("Real Madrid");
-        match2.setAwayTeamName("Ajax");
-        match2.setStadiumId(2L);
+        match2.setHomeTeam(homeTeamEntity);
+        match2.setAwayTeam(awayTeamEntity);
+        match2.setStadium(homeStadiumEntity);
         match2.setDate(LocalDate.of(2020, 1, 1));
 
         entityManager.persist(match1);
@@ -70,16 +133,47 @@ class MatchRepositoryTestIT {
     }
     @Test
     public void testFindAllMatchesWhenEmpty() {
+        StadiumEntity homeStadiumEntity = StadiumEntity.builder()
+                .id(1L)
+                .name("Stadium")
+                .location("London")
+                .capacity(1234)
+                .build();
+
+        StadiumEntity awayStadiumEntity = StadiumEntity.builder()
+                .id(1L)
+                .name("Stadium")
+                .location("London")
+                .capacity(1234)
+                .build();
+
+        TeamEntity homeTeamEntity=TeamEntity.builder()
+                .name("Barcelona")
+                .abbreviation("BAR")
+                .stadium(homeStadiumEntity)
+                .yearFormed(1234)
+                .logoURL("http/asd")
+                .build();
+
+        TeamEntity awayTeamEntity=TeamEntity.builder()
+                .name("PSV")
+                .abbreviation("PSV")
+                .stadium(awayStadiumEntity)
+                .yearFormed(1234)
+                .logoURL("http/asd")
+                .build();
+
         MatchEntity match1 = new MatchEntity();
-        match1.setHomeTeamName("Barcelona");
-        match1.setAwayTeamName("PSV");
-        match1.setStadiumId(1L);
+        match1.setHomeTeam(homeTeamEntity);
+        match1.setAwayTeam(awayTeamEntity);
+        match1.setStadium(homeStadiumEntity);
         match1.setDate(LocalDate.of(2020, 1, 1));
 
+
         MatchEntity match2 = new MatchEntity();
-        match2.setHomeTeamName("Real Madrid");
-        match2.setAwayTeamName("Ajax");
-        match2.setStadiumId(2L);
+        match2.setHomeTeam(homeTeamEntity);
+        match2.setAwayTeam(awayTeamEntity);
+        match2.setStadium(homeStadiumEntity);
         match2.setDate(LocalDate.of(2020, 1, 1));
 
         List<MatchEntity> matches = matchRepository.findAll();
@@ -89,11 +183,42 @@ class MatchRepositoryTestIT {
     }
     @Test
     public void testDeleteMatchById(){
+        StadiumEntity homeStadiumEntity = StadiumEntity.builder()
+                .id(1L)
+                .name("Stadium")
+                .location("London")
+                .capacity(1234)
+                .build();
+
+        StadiumEntity awayStadiumEntity = StadiumEntity.builder()
+                .id(1L)
+                .name("Stadium")
+                .location("London")
+                .capacity(1234)
+                .build();
+
+        TeamEntity homeTeamEntity=TeamEntity.builder()
+                .name("Barcelona")
+                .abbreviation("BAR")
+                .stadium(homeStadiumEntity)
+                .yearFormed(1234)
+                .logoURL("http/asd")
+                .build();
+
+        TeamEntity awayTeamEntity=TeamEntity.builder()
+                .name("PSV")
+                .abbreviation("PSV")
+                .stadium(awayStadiumEntity)
+                .yearFormed(1234)
+                .logoURL("http/asd")
+                .build();
+
         MatchEntity match = new MatchEntity();
-        match.setHomeTeamName("Barcelona");
-        match.setAwayTeamName("PSV");
-        match.setStadiumId(1L);
+        match.setHomeTeam(homeTeamEntity);
+        match.setAwayTeam(awayTeamEntity);
+        match.setStadium(homeStadiumEntity);
         match.setDate(LocalDate.of(2020, 1, 1));
+
 
 
         entityManager.persist(match);

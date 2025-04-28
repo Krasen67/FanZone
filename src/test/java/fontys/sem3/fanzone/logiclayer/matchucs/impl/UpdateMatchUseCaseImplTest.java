@@ -5,6 +5,8 @@ import fontys.sem3.fanzone.domain.domainclasses.Team;
 import fontys.sem3.fanzone.domain.matchdto.UpdateMatchRequest;
 import fontys.sem3.fanzone.repository.MatchRepository;
 import fontys.sem3.fanzone.repository.entities.MatchEntity;
+import fontys.sem3.fanzone.repository.entities.StadiumEntity;
+import fontys.sem3.fanzone.repository.entities.TeamEntity;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -15,6 +17,7 @@ import java.time.LocalDate;
 import java.time.Year;
 import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
@@ -37,7 +40,7 @@ class UpdateMatchUseCaseImplTest {
                 .capacity(1234)
                 .build();
 
-        Stadium awatStadium = Stadium.builder()
+        Stadium awayStadium = Stadium.builder()
                 .id(2L)
                 .name("Stadium")
                 .location("London")
@@ -48,32 +51,61 @@ class UpdateMatchUseCaseImplTest {
                 .name("Barcelona")
                 .abbreviation("BAR")
                 .stadium(homeStadium)
-                .yearFormed(Year.of(1234))
+                .yearFormed(1234)
                 .logoURL("http/asd")
                 .build();
 
         Team awayTeam=Team.builder()
                 .name("PSV")
                 .abbreviation("PSV")
-                .stadium(awatStadium)
-                .yearFormed(Year.of(1234))
+                .stadium(awayStadium)
+                .yearFormed(1234)
                 .logoURL("http/asd")
                 .build();
 
+        StadiumEntity homeStadiumEntity = StadiumEntity.builder()
+                .id(1L)
+                .name("Stadium")
+                .location("London")
+                .capacity(1234)
+                .build();
+
+        StadiumEntity awayStadiumEntity = StadiumEntity.builder()
+                .id(1L)
+                .name("Stadium")
+                .location("London")
+                .capacity(1234)
+                .build();
+
+        TeamEntity homeTeamEntity=TeamEntity.builder()
+                .name("Barcelona")
+                .abbreviation("BAR")
+                .stadium(homeStadiumEntity)
+                .yearFormed(1234)
+                .logoURL("http/asd")
+                .build();
+
+        TeamEntity awayTeamEntity=TeamEntity.builder()
+                .name("PSV")
+                .abbreviation("PSV")
+                .stadium(awayStadiumEntity)
+                .yearFormed(1234)
+                .logoURL("http/asd")
+                .build();
 
         MatchEntity expectedMatchEntity = MatchEntity.builder()
                 .id(1L)
-                .awayTeamName(awayTeam.getName())
-                .homeTeamName(homeTeam.getName())
+                .awayTeam(awayTeamEntity)
+                .homeTeam(homeTeamEntity)
                 .date(LocalDate.of(2020, 1, 1))
-                .stadiumId(1)
+                .stadium(homeStadiumEntity)
                 .build();
 
         Team updatedhomeTeam=Team.builder()
                 .name("Ajax")
                 .abbreviation("AJ")
                 .stadium(homeStadium)
-                .yearFormed(Year.of(1234))
+                .yearFormed(1234)
                 .logoURL("http/asd")
                 .build();
 
@@ -89,7 +121,7 @@ class UpdateMatchUseCaseImplTest {
 
         updateMatchUseCase.updateMatch(updateMatchRequest);
 
-        assertEquals(updateMatchRequest.getHomeTeam().getName(), expectedMatchEntity.getHomeTeamName());
+        assertEquals(updateMatchRequest.getHomeTeam(), expectedMatchEntity.getHomeTeam());
 
         verify(matchRepository).findById(eq(updateMatchRequest.getId()));
     }

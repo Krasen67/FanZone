@@ -4,6 +4,8 @@ import fontys.sem3.fanzone.domain.domainclasses.Stadium;
 import fontys.sem3.fanzone.domain.domainclasses.Team;
 import fontys.sem3.fanzone.repository.MatchRepository;
 import fontys.sem3.fanzone.repository.entities.MatchEntity;
+import fontys.sem3.fanzone.repository.entities.StadiumEntity;
+import fontys.sem3.fanzone.repository.entities.TeamEntity;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -29,41 +31,41 @@ class DeleteMatchUseCaseImplTest {
 
     @Test
     public void DeleteMatch(){
-        Stadium homeStadium = Stadium.builder()
+        StadiumEntity homeStadium = StadiumEntity.builder()
                 .id(1L)
                 .name("Stadium")
                 .location("London")
                 .capacity(1234)
                 .build();
 
-        Stadium awatStadium = Stadium.builder()
-                .id(2L)
+        StadiumEntity awayStadium = StadiumEntity.builder()
+                .id(1L)
                 .name("Stadium")
                 .location("London")
                 .capacity(1234)
                 .build();
 
-        Team homeTeam=Team.builder()
+        TeamEntity homeTeamEntity=TeamEntity.builder()
                 .name("Barcelona")
                 .abbreviation("BAR")
                 .stadium(homeStadium)
-                .yearFormed(Year.of(1234))
+                .yearFormed(1234)
                 .logoURL("http/asd")
                 .build();
 
-        Team awayTeam=Team.builder()
+        TeamEntity awayTeamEntity=TeamEntity.builder()
                 .name("PSV")
                 .abbreviation("PSV")
-                .stadium(awatStadium)
-                .yearFormed(Year.of(1234))
+                .stadium(awayStadium)
+                .yearFormed(1234)
                 .logoURL("http/asd")
                 .build();
 
         MatchEntity expectedMatchEntity = MatchEntity.builder()
-                .awayTeamName(awayTeam.getName())
-                .homeTeamName(homeTeam.getName())
+                .awayTeam(awayTeamEntity)
+                .homeTeam(homeTeamEntity)
                 .date(LocalDate.of(2020, 1, 1))
-                .stadiumId(1)
+                .stadium(homeStadium)
                 .build();
 
         doNothing().when(matchRepository).deleteById(any(Long.class));
