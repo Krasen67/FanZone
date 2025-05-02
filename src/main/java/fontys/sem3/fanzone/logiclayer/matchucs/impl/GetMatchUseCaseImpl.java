@@ -40,13 +40,6 @@ public class GetMatchUseCaseImpl implements GetMatchUseCase {
         List<Match> convertedMatches = new ArrayList<>();
 
         for (MatchEntity matchEntity : matches) {
-            Stadium stadium=Stadium.builder()
-                    .id(matchEntity.getStadium().getId())
-                    .name(matchEntity.getStadium().getName())
-                    .location(matchEntity.getStadium().getLocation())
-                    .capacity(matchEntity.getStadium().getCapacity())
-                    .build();
-
             Match match=Match.builder()
                     .id(matchEntity.getId())
                     .awayTeam(convertTeam(matchEntity.getAwayTeam()))
@@ -70,7 +63,7 @@ public class GetMatchUseCaseImpl implements GetMatchUseCase {
                 .capacity(teamEntity.getStadium().getCapacity())
                 .build();
 
-        Team team =Team.builder()
+        return Team.builder()
                 .id(teamEntity.getId())
                 .name(teamEntity.getName())
                 .abbreviation(teamEntity.getAbbreviation())
@@ -78,7 +71,5 @@ public class GetMatchUseCaseImpl implements GetMatchUseCase {
                 .yearFormed((teamEntity.getYearFormed()))
                 .logoURL(teamEntity.getLogoURL())
                 .build();
-
-        return team;
     }
 }

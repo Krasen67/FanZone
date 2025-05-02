@@ -10,7 +10,7 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
-import java.util.stream.Collectors;
+
 
 @Service
 @AllArgsConstructor
@@ -36,7 +36,7 @@ public class LeagueServiceImpl implements LeagueService {
                                         league.getName().equals("French Ligue 1") ||
                                         league.getName().equals("Spanish La Liga")
                         ))
-                        .collect(Collectors.toList());
+                        .toList();
 
                 for (LeagueDTO league : filteredLeagues) {
                    if(!leagueRepository.existsByLeagueName(league.getName())){

@@ -21,7 +21,7 @@ public class GetLeagueUseCaseImpl implements GetLeagueUseCase {
     @Transactional
     @Override
     public GetAllLeaguesResponse getAllLeagues() {
-        List<League> leagues = new ArrayList<>();
+        List<League> leagues;
 
         List<LeagueEntity> leagueEntities = leagueRepository.findAll();
 
