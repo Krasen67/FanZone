@@ -6,12 +6,15 @@ import fontys.sem3.fanzone.repository.entities.UserEntity;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import javax.transaction.Transactional;
+
 @Service
 @AllArgsConstructor
 public class DeleteUserUseCaseImpl implements DeleteUserUseCase {
 
     private UserRepository userRepository;
 
+    @Transactional
     @Override
     public void deleteUser(Long id) {
         UserEntity userEntity=userRepository.findById(id).orElse(null);

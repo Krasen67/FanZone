@@ -11,10 +11,7 @@ import fontys.sem3.fanzone.logiclayer.authenticationucs.RegisterUseCase;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.security.RolesAllowed;
 import javax.validation.Valid;
@@ -22,13 +19,13 @@ import javax.validation.Valid;
 @RestController
 @RequestMapping("auth")
 @AllArgsConstructor
-@RolesAllowed({"ADMIN","CUSTOMER"})
+@CrossOrigin(origins = "http://localhost:5173")
 public class AuthenticationController {
     private RegisterUseCase registerUseCase;
     private LoginUseCase loginUseCase;
 
-    @PostMapping
-    public ResponseEntity<RegisterResponseDTO> createTicket(@RequestBody @Valid RegisterRequestDTO requestDTO) {
+    @PostMapping("/register")
+    public ResponseEntity<RegisterResponseDTO> registerUser(@RequestBody @Valid RegisterRequestDTO requestDTO) {
         RegisterResponseDTO registerResponseDTO = registerUseCase.registerUser(requestDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(registerResponseDTO);
     }

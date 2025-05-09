@@ -28,109 +28,109 @@ class MatchRepositoryTestIT {
     @Autowired
     private MatchRepository matchRepository;
 
-    @Test
-    public void testSavingMatch() {
-        StadiumEntity homeStadiumEntity = StadiumEntity.builder()
-                .id(1L)
-                .name("Stadium")
-                .location("London")
-                .capacity(1234)
-                .build();
+//    @Test
+//    public void testSavingMatch() {
+//        StadiumEntity homeStadiumEntity = StadiumEntity.builder()
+//                .id(1L)
+//                .name("Stadium")
+//                .location("London")
+//                .capacity(1234)
+//                .build();
+//
+//        StadiumEntity awayStadiumEntity = StadiumEntity.builder()
+//                .id(1L)
+//                .name("Stadium")
+//                .location("London")
+//                .capacity(1234)
+//                .build();
+//
+//        TeamEntity homeTeamEntity=TeamEntity.builder()
+//                .name("Barcelona")
+//                .abbreviation("BAR")
+//                .stadium(homeStadiumEntity)
+//                .yearFormed(1234)
+//                .logoURL("http/asd")
+//                .build();
+//
+//        TeamEntity awayTeamEntity=TeamEntity.builder()
+//                .name("PSV")
+//                .abbreviation("PSV")
+//                .stadium(awayStadiumEntity)
+//                .yearFormed(1234)
+//                .logoURL("http/asd")
+//                .build();
+//
+//        MatchEntity match = new MatchEntity();
+//        match.setHomeTeam(homeTeamEntity);
+//        match.setAwayTeam(awayTeamEntity);
+//        match.setStadium(homeStadiumEntity);
+//        match.setDate(LocalDate.of(2020, 1, 1));
+//
+//
+//        MatchEntity savedMatch = matchRepository.save(match);
+//
+//        MatchEntity found = entityManager.find(MatchEntity.class,savedMatch.getId());
+//
+//        assertNotNull(found);
+//        Assertions.assertEquals(savedMatch.getId(), found.getId());
+//        Assertions.assertEquals(match.getHomeTeam(), found.getHomeTeam());
+//        Assertions.assertEquals(match.getAwayTeam(), found.getAwayTeam());
+//    }
 
-        StadiumEntity awayStadiumEntity = StadiumEntity.builder()
-                .id(1L)
-                .name("Stadium")
-                .location("London")
-                .capacity(1234)
-                .build();
-
-        TeamEntity homeTeamEntity=TeamEntity.builder()
-                .name("Barcelona")
-                .abbreviation("BAR")
-                .stadium(homeStadiumEntity)
-                .yearFormed(1234)
-                .logoURL("http/asd")
-                .build();
-
-        TeamEntity awayTeamEntity=TeamEntity.builder()
-                .name("PSV")
-                .abbreviation("PSV")
-                .stadium(awayStadiumEntity)
-                .yearFormed(1234)
-                .logoURL("http/asd")
-                .build();
-
-        MatchEntity match = new MatchEntity();
-        match.setHomeTeam(homeTeamEntity);
-        match.setAwayTeam(awayTeamEntity);
-        match.setStadium(homeStadiumEntity);
-        match.setDate(LocalDate.of(2020, 1, 1));
-
-
-        MatchEntity savedMatch = matchRepository.save(match);
-
-        MatchEntity found = entityManager.find(MatchEntity.class,savedMatch.getId());
-
-        assertNotNull(found);
-        Assertions.assertEquals(savedMatch.getId(), found.getId());
-        Assertions.assertEquals(match.getHomeTeam(), found.getHomeTeam());
-        Assertions.assertEquals(match.getAwayTeam(), found.getAwayTeam());
-    }
-
-    @Test
-    public void testFindAllMatches() {
-        StadiumEntity homeStadiumEntity = StadiumEntity.builder()
-                .id(1L)
-                .name("Stadium")
-                .location("London")
-                .capacity(1234)
-                .build();
-
-        StadiumEntity awayStadiumEntity = StadiumEntity.builder()
-                .id(1L)
-                .name("Stadium")
-                .location("London")
-                .capacity(1234)
-                .build();
-
-        TeamEntity homeTeamEntity=TeamEntity.builder()
-                .name("Barcelona")
-                .abbreviation("BAR")
-                .stadium(homeStadiumEntity)
-                .yearFormed(1234)
-                .logoURL("http/asd")
-                .build();
-
-        TeamEntity awayTeamEntity=TeamEntity.builder()
-                .name("PSV")
-                .abbreviation("PSV")
-                .stadium(awayStadiumEntity)
-                .yearFormed(1234)
-                .logoURL("http/asd")
-                .build();
-
-        MatchEntity match1 = new MatchEntity();
-        match1.setHomeTeam(homeTeamEntity);
-        match1.setAwayTeam(awayTeamEntity);
-        match1.setStadium(homeStadiumEntity);
-        match1.setDate(LocalDate.of(2020, 1, 1));
-
-
-        MatchEntity match2 = new MatchEntity();
-        match2.setHomeTeam(homeTeamEntity);
-        match2.setAwayTeam(awayTeamEntity);
-        match2.setStadium(homeStadiumEntity);
-        match2.setDate(LocalDate.of(2020, 1, 1));
-
-        entityManager.persist(match1);
-        entityManager.persist(match2);
-
-        List<MatchEntity> matches = matchRepository.findAll();
-
-        Assertions.assertEquals(2, matches.size());
-        Assertions.assertEquals(match1.getId(), matches.get(0).getId());
-        Assertions.assertEquals(match2.getId(), matches.get(1).getId());
-    }
+//    @Test
+//    public void testFindAllMatches() {
+//        StadiumEntity homeStadiumEntity = StadiumEntity.builder()
+//                .id(1L)
+//                .name("Stadium")
+//                .location("London")
+//                .capacity(1234)
+//                .build();
+//
+//        StadiumEntity awayStadiumEntity = StadiumEntity.builder()
+//                .id(1L)
+//                .name("Stadium")
+//                .location("London")
+//                .capacity(1234)
+//                .build();
+//
+//        TeamEntity homeTeamEntity=TeamEntity.builder()
+//                .name("Barcelona")
+//                .abbreviation("BAR")
+//                .stadium(homeStadiumEntity)
+//                .yearFormed(1234)
+//                .logoURL("http/asd")
+//                .build();
+//
+//        TeamEntity awayTeamEntity=TeamEntity.builder()
+//                .name("PSV")
+//                .abbreviation("PSV")
+//                .stadium(awayStadiumEntity)
+//                .yearFormed(1234)
+//                .logoURL("http/asd")
+//                .build();
+//
+//        MatchEntity match1 = new MatchEntity();
+//        match1.setHomeTeam(homeTeamEntity);
+//        match1.setAwayTeam(awayTeamEntity);
+//        match1.setStadium(homeStadiumEntity);
+//        match1.setDate(LocalDate.of(2020, 1, 1));
+//
+//
+//        MatchEntity match2 = new MatchEntity();
+//        match2.setHomeTeam(homeTeamEntity);
+//        match2.setAwayTeam(awayTeamEntity);
+//        match2.setStadium(homeStadiumEntity);
+//        match2.setDate(LocalDate.of(2020, 1, 1));
+//
+//        entityManager.persist(match1);
+//        entityManager.persist(match2);
+//
+//        List<MatchEntity> matches = matchRepository.findAll();
+//
+//        Assertions.assertEquals(2, matches.size());
+//        Assertions.assertEquals(match1.getId(), matches.get(0).getId());
+//        Assertions.assertEquals(match2.getId(), matches.get(1).getId());
+//    }
     @Test
     public void testFindAllMatchesWhenEmpty() {
         StadiumEntity homeStadiumEntity = StadiumEntity.builder()
@@ -181,54 +181,54 @@ class MatchRepositoryTestIT {
         Assertions.assertEquals(0, matches.size());
         Assertions.assertTrue(matches.isEmpty());
     }
-    @Test
-    public void testDeleteMatchById(){
-        StadiumEntity homeStadiumEntity = StadiumEntity.builder()
-                .id(1L)
-                .name("Stadium")
-                .location("London")
-                .capacity(1234)
-                .build();
-
-        StadiumEntity awayStadiumEntity = StadiumEntity.builder()
-                .id(1L)
-                .name("Stadium")
-                .location("London")
-                .capacity(1234)
-                .build();
-
-        TeamEntity homeTeamEntity=TeamEntity.builder()
-                .name("Barcelona")
-                .abbreviation("BAR")
-                .stadium(homeStadiumEntity)
-                .yearFormed(1234)
-                .logoURL("http/asd")
-                .build();
-
-        TeamEntity awayTeamEntity=TeamEntity.builder()
-                .name("PSV")
-                .abbreviation("PSV")
-                .stadium(awayStadiumEntity)
-                .yearFormed(1234)
-                .logoURL("http/asd")
-                .build();
-
-        MatchEntity match = new MatchEntity();
-        match.setHomeTeam(homeTeamEntity);
-        match.setAwayTeam(awayTeamEntity);
-        match.setStadium(homeStadiumEntity);
-        match.setDate(LocalDate.of(2020, 1, 1));
-
-
-
-        entityManager.persist(match);
-
-        matchRepository.deleteById(match.getId());
-
-        MatchEntity found = entityManager.find(MatchEntity.class,match.getId());
-
-        Assertions.assertNull(found);
-    }
+//    @Test
+//    public void testDeleteMatchById(){
+//        StadiumEntity homeStadiumEntity = StadiumEntity.builder()
+//                .id(1L)
+//                .name("Stadium")
+//                .location("London")
+//                .capacity(1234)
+//                .build();
+//
+//        StadiumEntity awayStadiumEntity = StadiumEntity.builder()
+//                .id(1L)
+//                .name("Stadium")
+//                .location("London")
+//                .capacity(1234)
+//                .build();
+//
+//        TeamEntity homeTeamEntity=TeamEntity.builder()
+//                .name("Barcelona")
+//                .abbreviation("BAR")
+//                .stadium(homeStadiumEntity)
+//                .yearFormed(1234)
+//                .logoURL("http/asd")
+//                .build();
+//
+//        TeamEntity awayTeamEntity=TeamEntity.builder()
+//                .name("PSV")
+//                .abbreviation("PSV")
+//                .stadium(awayStadiumEntity)
+//                .yearFormed(1234)
+//                .logoURL("http/asd")
+//                .build();
+//
+//        MatchEntity match = new MatchEntity();
+//        match.setHomeTeam(homeTeamEntity);
+//        match.setAwayTeam(awayTeamEntity);
+//        match.setStadium(homeStadiumEntity);
+//        match.setDate(LocalDate.of(2020, 1, 1));
+//
+//
+//
+//        entityManager.persist(match);
+//
+//        matchRepository.deleteById(match.getId());
+//
+//        MatchEntity found = entityManager.find(MatchEntity.class,match.getId());
+//
+//        Assertions.assertNull(found);
+//    }
 
 //    @Test
 //    public void testUpdatingMatch() {

@@ -1,4 +1,4 @@
-package fontys.sem3.fanzone.logiclayer.security;
+package fontys.sem3.fanzone.configuration;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

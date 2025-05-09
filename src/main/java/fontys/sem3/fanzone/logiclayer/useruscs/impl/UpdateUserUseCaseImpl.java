@@ -7,12 +7,15 @@ import fontys.sem3.fanzone.repository.entities.UserEntity;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import javax.transaction.Transactional;
+
 @Service
 @AllArgsConstructor
 public class UpdateUserUseCaseImpl implements UpdateUserUseCase {
 
     private final UserRepository userRepository;
 
+    @Transactional
     @Override
     public void updateUser(UpdateUserRequest request) {
         UserEntity userEntity = userRepository.findById(request.getId()).orElse(null);

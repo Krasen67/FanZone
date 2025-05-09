@@ -11,12 +11,16 @@ import java.time.LocalDate;
 @Data
 @Builder
 public class CreateMatchRequest {
-    @NotNull
+    @NotNull(message = "Away team ID cannot be null")
     private Long awayTeamId;
-    @NotNull
+
+    @NotNull(message = "Home team ID cannot be null")
     private Long homeTeamId;
-    @Future
+
+    @Future(message = "Date must be in the future")
+    @NotNull(message = "Date is required")
     private LocalDate date;
-    @NotNull
+
+    @NotNull(message = "Stadium ID cannot be null")
     private Long stadiumId;
 }

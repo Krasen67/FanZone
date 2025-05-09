@@ -1,5 +1,7 @@
-package fontys.sem3.fanzone.logiclayer.security;
+package fontys.sem3.fanzone.configuration;
 
+import fontys.sem3.fanzone.configuration.security.JwtAuthenticationFilter;
+import fontys.sem3.fanzone.configuration.security.JwtTokenService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
@@ -28,7 +30,7 @@ public class SecurityConfig  extends WebSecurityConfigurerAdapter {
                 .authorizeRequests()
                 .antMatchers("/**").permitAll() // Allow all requests (for now)
                 .anyRequest().permitAll() // Allow all other requests
-//                .antMatchers("/auth/login", "/autj/register").permitAll() // Permit public access to login and registration
+//                .antMatchers("/auth/login", "/auth/register").permitAll() // Permit public access to login and registration
 //                .anyRequest().authenticated() // Require authentication for all other requests
                 .and()
                 .formLogin().disable()

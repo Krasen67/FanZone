@@ -8,6 +8,7 @@ import fontys.sem3.fanzone.repository.entities.UserEntity;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import javax.transaction.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,6 +19,7 @@ public class GetAllUsersUseCaseImpl implements GetAllUsersUseCase {
     private UserRepository userRepository;
 
     @Override
+    @Transactional
     public GetAllUsersResponse getAllUsers() {
         List<UserEntity> allUsers = userRepository.findAll();
 

@@ -17,6 +17,4 @@ public class FootballDataSyncAdapter {
         leagueService.syncLeagues();
         teamService.syncTeams();
     }
-
-
 }

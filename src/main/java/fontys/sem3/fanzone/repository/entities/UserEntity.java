@@ -1,8 +1,10 @@
 package fontys.sem3.fanzone.repository.entities;
 
 import fontys.sem3.fanzone.domain.domainclasses.UserRole;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
@@ -10,6 +12,8 @@ import javax.validation.constraints.NotNull;
 @Entity
 @Data
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "user_table")
 public class UserEntity {
     @Id

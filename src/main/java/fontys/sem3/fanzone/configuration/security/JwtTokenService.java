@@ -1,9 +1,6 @@
-package fontys.sem3.fanzone.logiclayer.security;
+package fontys.sem3.fanzone.configuration.security;
 
 import io.jsonwebtoken.*;
-import lombok.Value;
-import org.hibernate.cfg.Environment;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Date;
@@ -11,7 +8,7 @@ import java.util.Date;
 @Component
 public class JwtTokenService {
 
-    private String secret;
+    private String secret="88264023eeed61f8c45db7df029b2973d2b68c3337040639df609b8b78a9ce89eb19cb9285de8fa1f1c6bf01b850aba31d40baa9137bb7981a2ab09c1c808f1e2c435c4f74924dc2056721f9b70a943f17bc43df17a7550cecfd35589de1a986f8d5ce25598add323d547b557c179eb25833270366edab844f1373a8425873355d6e7d9147c4e7229f2990796b9d5b3e3129f2328660646b22c98871f0f92b44c352e4d5cfb401274f14e7fd449af42fea83ac593f484cbea12641383c2e98276f839372ec28b711cdc9a5b3d6dfbb952479cc8effb6bcee79c86085fb11ede0a2fd82566c42da89800cfd173f426935bf7dc20e8db02a2022fd40ab3d9117aa";
     private final long expirationMs = 3600000; // 1 hour expiration time
 
     // Method to generate JWT token for the user using userId instead of username
