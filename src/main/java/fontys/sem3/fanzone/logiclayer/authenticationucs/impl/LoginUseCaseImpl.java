@@ -13,6 +13,8 @@ import lombok.AllArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 @AllArgsConstructor
 public class LoginUseCaseImpl implements LoginUseCase {
@@ -26,8 +28,14 @@ public class LoginUseCaseImpl implements LoginUseCase {
     public LoginResponseDTO loginUser(LoginRequestDTO loginRequestDTO) {
         System.out.println("Starting login for username: " + loginRequestDTO.getUsername());
 
-        UserEntity user = userRepository.findByUsername(loginRequestDTO.getUsername())
-                .orElseThrow(() -> new UserNotFoundException("User not found"));
+        UserEntity user;
+
+        if(userRepository.findByUsername(loginRequestDTO.getUsername()) == null) {
+            throw new UserNotFoundException("User not found");
+        }else{
+            user = userRepository.findByUsername(loginRequestDTO.getUsername());
+        }
+
 
         System.out.println("User found: " + user.getUsername() + ", isActive: " + user.isActive());
 

@@ -6,10 +6,10 @@ import fontys.sem3.fanzone.domain.teamdto.GetTeamByIdResponse;
 import fontys.sem3.fanzone.logiclayer.teamucs.GetTeamByIdUseCase;
 import fontys.sem3.fanzone.repository.TeamRepository;
 import fontys.sem3.fanzone.repository.entities.TeamEntity;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import javax.transaction.Transactional;
 import java.util.Optional;
 
 @Service

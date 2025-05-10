@@ -5,10 +5,10 @@ import fontys.sem3.fanzone.domain.ticketdto.CreateTicketResponse;
 import fontys.sem3.fanzone.logiclayer.ticketucs.CreateTicketUseCase;
 import fontys.sem3.fanzone.repository.TicketRepository;
 import fontys.sem3.fanzone.repository.entities.TicketEntity;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import javax.transaction.Transactional;
 
 @Service
 @AllArgsConstructor

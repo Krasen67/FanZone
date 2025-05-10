@@ -4,7 +4,7 @@ import fontys.sem3.fanzone.domain.ticketdto.UpdateTicketRequest;
 import fontys.sem3.fanzone.logiclayer.ticketucs.UpdateTicketUseCase;
 import fontys.sem3.fanzone.repository.TicketRepository;
 import fontys.sem3.fanzone.repository.entities.TicketEntity;
-import javax.transaction.Transactional;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 

@@ -1,6 +1,7 @@
 package fontys.sem3.fanzone.repository;
 
 import fontys.sem3.fanzone.repository.entities.StadiumEntity;
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -8,8 +9,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import javax.persistence.Entity;
-import javax.persistence.EntityManager;
 
 @ExtendWith(SpringExtension.class)
 @DataJpaTest

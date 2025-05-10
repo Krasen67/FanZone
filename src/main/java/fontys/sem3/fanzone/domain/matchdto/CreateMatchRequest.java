@@ -1,11 +1,12 @@
 package fontys.sem3.fanzone.domain.matchdto;
 
+import jakarta.validation.constraints.Future;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 
-import javax.validation.constraints.Future;
-import javax.validation.constraints.NotNull;
+
 import java.time.LocalDate;
 @AllArgsConstructor
 @Data

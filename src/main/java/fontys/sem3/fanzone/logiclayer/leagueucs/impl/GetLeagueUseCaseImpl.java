@@ -5,10 +5,10 @@ import fontys.sem3.fanzone.domain.leaguedto.GetAllLeaguesResponse;
 import fontys.sem3.fanzone.logiclayer.leagueucs.GetLeagueUseCase;
 import fontys.sem3.fanzone.repository.LeagueRepository;
 import fontys.sem3.fanzone.repository.entities.LeagueEntity;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import javax.transaction.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 

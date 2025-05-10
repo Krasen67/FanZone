@@ -2,6 +2,7 @@ package fontys.sem3.fanzone.controller;
 
 import fontys.sem3.fanzone.domain.leaguedto.GetAllLeaguesResponse;
 import fontys.sem3.fanzone.logiclayer.leagueucs.GetLeagueUseCase;
+import jakarta.annotation.security.RolesAllowed;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -11,7 +12,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @AllArgsConstructor
-@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping("leagues")
 public class LeagueController {
     private GetLeagueUseCase getLeagueUseCase;

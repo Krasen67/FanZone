@@ -4,10 +4,10 @@ import fontys.sem3.fanzone.domain.userdto.UpdateUserRequest;
 import fontys.sem3.fanzone.logiclayer.useruscs.UpdateUserUseCase;
 import fontys.sem3.fanzone.repository.UserRepository;
 import fontys.sem3.fanzone.repository.entities.UserEntity;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import javax.transaction.Transactional;
 
 @Service
 @AllArgsConstructor
@@ -21,19 +21,11 @@ public class UpdateUserUseCaseImpl implements UpdateUserUseCase {
         UserEntity userEntity = userRepository.findById(request.getId()).orElse(null);
 
         if (userEntity != null) {
-            updateFields(request);
+            userEntity.setUsername(request.getUsername());
+            userEntity.setPassword(request.getPassword());
+            userEntity.setRole(request.getRole());
+            userEntity.setActive(request.isActive());
+            userRepository.save(userEntity);
         }
-    }
-
-    private void updateFields(UpdateUserRequest request) {
-        UserEntity userEntity=UserEntity.builder()
-                .id(request.getId())
-                .username(request.getUsername())
-                .password(request.getPassword())
-                .role(request.getRole())
-                .isActive(request.isActive())
-                .build();
-
-        userRepository.save(userEntity);
     }
 }

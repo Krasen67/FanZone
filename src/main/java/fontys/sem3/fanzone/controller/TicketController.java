@@ -8,16 +8,16 @@ import fontys.sem3.fanzone.logiclayer.ticketucs.CreateTicketUseCase;
 import fontys.sem3.fanzone.logiclayer.ticketucs.DeleteTicketUseCase;
 import fontys.sem3.fanzone.logiclayer.ticketucs.GetTicketUseCase;
 import fontys.sem3.fanzone.logiclayer.ticketucs.UpdateTicketUseCase;
+import jakarta.annotation.security.RolesAllowed;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Valid;
 
 @RestController
 @AllArgsConstructor
-@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping("/tickets")
 public class TicketController {
     private final GetTicketUseCase getTicketUseCase;
@@ -29,6 +29,7 @@ public class TicketController {
     public ResponseEntity<GetAllTicketsResponse> getTickets() {
         return ResponseEntity.ok(getTicketUseCase.getTickets());
     }
+    @RolesAllowed("ADMIN")
     @PostMapping
     public ResponseEntity<CreateTicketResponse> createTicket(@RequestBody @Valid CreateTicketRequest createTicketRequest) {
         CreateTicketResponse createTicketResponse= createTicketUseCase.createTicket(createTicketRequest);

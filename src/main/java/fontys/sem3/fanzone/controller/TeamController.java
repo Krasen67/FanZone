@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @AllArgsConstructor
-@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping("teams")
 public class TeamController {
     private GetTeamsByLeagueUseCase getTeamsByLeague;

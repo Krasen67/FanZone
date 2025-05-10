@@ -35,13 +35,16 @@ public class JwtTokenService {
     // Validate if the JWT token is still valid (i.e., not expired)
     public boolean validateToken(String token) {
         try {
-            getClaims(token);
+            Claims claims = getClaims(token);
+            System.out.println("Token claims: " + claims);
             return true;
         } catch (ExpiredJwtException | UnsupportedJwtException |
                  MalformedJwtException | SignatureException | IllegalArgumentException e) {
+            System.out.println("Token validation failed: " + e.getMessage());
             return false;
         }
     }
+
 
     // Helper method to retrieve claims from the JWT token
     private Claims getClaims(String token) {

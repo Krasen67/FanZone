@@ -8,17 +8,17 @@ import fontys.sem3.fanzone.logiclayer.matchucs.CreateMatchUseCase;
 import fontys.sem3.fanzone.logiclayer.matchucs.DeleteMatchUseCase;
 import fontys.sem3.fanzone.logiclayer.matchucs.GetMatchUseCase;
 import fontys.sem3.fanzone.logiclayer.matchucs.UpdateMatchUseCase;
+import jakarta.annotation.security.RolesAllowed;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import javax.annotation.security.RolesAllowed;
-import javax.validation.Valid;
+
 
 @RestController
 @AllArgsConstructor
-@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping("matches")
 public class MatchController {
     private final CreateMatchUseCase createMatchUseCase;

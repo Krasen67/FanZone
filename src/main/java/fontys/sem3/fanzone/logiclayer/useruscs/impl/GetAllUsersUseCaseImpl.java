@@ -5,10 +5,10 @@ import fontys.sem3.fanzone.domain.userdto.GetAllUsersResponse;
 import fontys.sem3.fanzone.logiclayer.useruscs.GetAllUsersUseCase;
 import fontys.sem3.fanzone.repository.UserRepository;
 import fontys.sem3.fanzone.repository.entities.UserEntity;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import javax.transaction.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 

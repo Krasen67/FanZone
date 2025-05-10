@@ -2,6 +2,7 @@ package fontys.sem3.fanzone.repository;
 
 import fontys.sem3.fanzone.domain.domainclasses.UserRole;
 import fontys.sem3.fanzone.repository.entities.UserEntity;
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -9,8 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import javax.persistence.EntityManager;
-import javax.transaction.Transactional;
+
 
 import java.util.List;
 import java.util.Optional;
@@ -67,14 +67,14 @@ public class UserRepositoryIT {
         entityManager.persist(user);
         entityManager.persist(user2);
 
-        Optional<UserEntity> foundUser = userRepository.findByUsername(user.getUsername());
+        UserEntity foundUser = userRepository.findByUsername(user.getUsername());
 
-        Assertions.assertTrue(foundUser.isPresent());
-        Assertions.assertEquals(user.getId(), foundUser.get().getId());
-        Assertions.assertEquals(user.getUsername(), foundUser.get().getUsername());
-        Assertions.assertEquals(user.getPassword(), foundUser.get().getPassword());
-        Assertions.assertEquals(user.getRole(), foundUser.get().getRole());
-        Assertions.assertEquals(user.isActive(), foundUser.get().isActive());
+        Assertions.assertNotNull(foundUser);
+        Assertions.assertEquals(user.getId(), foundUser.getId());
+        Assertions.assertEquals(user.getUsername(), foundUser.getUsername());
+        Assertions.assertEquals(user.getPassword(), foundUser.getPassword());
+        Assertions.assertEquals(user.getRole(), foundUser.getRole());
+        Assertions.assertEquals(user.isActive(), foundUser.isActive());
     }
 
     @Test
