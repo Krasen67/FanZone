@@ -2,7 +2,7 @@ plugins {
     id 'java'
     id 'org.springframework.boot' version '3.2.5'
     id 'io.spring.dependency-management' version '1.1.4'
-    id "org.sonarqube" version "4.4.1.3373" //sonarqube
+    id "org.sonarqube" version "4.4.1.3373" // SonarQube plugin
     id 'jacoco'
 }
 
@@ -21,12 +21,10 @@ sonarqube {
         property "sonar.token", "squ_f63d9c8bf8a71aee588c0b0a37b3f6280c91cf1b"
         property "sonar.gradle.skipCompile", "true"
 
-
-
-        // 👇 Tell SonarQube where your Java source files are
+        // Tell SonarQube where your Java source files are
         property "sonar.sources", "src/main/java"
 
-        // 👇 Tell SonarQube where your tests are
+        // Tell SonarQube where your tests are
         property "sonar.tests", "src/test/java"
         property "sonar.java.binaries", "build/classes"
         property "sonar.junit.reportPaths", "build/test-results/test"
@@ -51,10 +49,10 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter'  // Core Spring Boot starter
     implementation 'org.springframework.boot:spring-boot-starter-web'  // For web applications (if needed)
     implementation 'org.springframework.boot:spring-boot-starter-validation'  // For validation (optional)
-    implementation 'com.fasterxml.jackson.core:jackson-databind'//Jackson
-    implementation 'org.flywaydb:flyway-core' //Flyway
-    implementation 'org.flywaydb:flyway-mysql' //database
-    implementation 'mysql:mysql-connector-java:8.0.33' //database
+    implementation 'com.fasterxml.jackson.core:jackson-databind' // Jackson
+    implementation 'org.flywaydb:flyway-core' // Flyway
+    implementation 'org.flywaydb:flyway-mysql' // Database support
+    implementation 'mysql:mysql-connector-java:8.0.33' // MySQL database
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'javax.xml.bind:jaxb-api:2.3.1'
     implementation 'org.glassfish.jaxb:jaxb-runtime:2.3.3'
@@ -65,7 +63,6 @@ dependencies {
     // JWT support
     implementation 'io.jsonwebtoken:jjwt:0.9.1'
 
-
     compileOnly 'org.projectlombok:lombok'  // Lombok for reducing boilerplate
     annotationProcessor 'org.projectlombok:lombok'  // Lombok annotation processing
 
@@ -74,9 +71,13 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter'  // JUnit 5 for tests
 
     testRuntimeOnly 'com.h2database:h2'
-    testImplementation "org.mockito:mockito-core:3.+" //Mockito
+    testImplementation "org.mockito:mockito-core:3.+" // Mockito
 }
 
 test {
-    useJUnitPlatform()
+    useJUnitPlatform() // Use JUnit 5 explicitly
+    testLogging {
+        events "passed", "skipped", "failed"
+        showStandardStreams = true
+    }
 }
