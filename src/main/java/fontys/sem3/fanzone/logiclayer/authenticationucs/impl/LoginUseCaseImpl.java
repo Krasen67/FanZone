@@ -28,12 +28,10 @@ public class LoginUseCaseImpl implements LoginUseCase {
     public LoginResponseDTO loginUser(LoginRequestDTO loginRequestDTO) {
         System.out.println("Starting login for username: " + loginRequestDTO.getUsername());
 
-        UserEntity user;
+        UserEntity user = userRepository.findByUsername(loginRequestDTO.getUsername());
 
-        if(userRepository.findByUsername(loginRequestDTO.getUsername()) == null) {
+        if(user == null) {
             throw new UserNotFoundException("User not found");
-        }else{
-            user = userRepository.findByUsername(loginRequestDTO.getUsername());
         }
 
 

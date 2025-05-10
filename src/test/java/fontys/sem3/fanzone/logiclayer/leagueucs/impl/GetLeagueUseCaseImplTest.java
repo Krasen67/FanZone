@@ -58,9 +58,6 @@ class GetLeagueUseCaseImplTest {
 
         assertEquals(expectedResult, actualResult);
         verify(leagueRepository).findAll();
-
-
-
     }
 
 }

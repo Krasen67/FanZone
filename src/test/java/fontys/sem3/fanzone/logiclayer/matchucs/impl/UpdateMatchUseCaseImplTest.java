@@ -4,6 +4,8 @@ import fontys.sem3.fanzone.domain.domainclasses.Stadium;
 import fontys.sem3.fanzone.domain.domainclasses.Team;
 import fontys.sem3.fanzone.domain.matchdto.UpdateMatchRequest;
 import fontys.sem3.fanzone.repository.MatchRepository;
+import fontys.sem3.fanzone.repository.StadiumRepository;
+import fontys.sem3.fanzone.repository.TeamRepository;
 import fontys.sem3.fanzone.repository.entities.MatchEntity;
 import fontys.sem3.fanzone.repository.entities.StadiumEntity;
 import fontys.sem3.fanzone.repository.entities.TeamEntity;
@@ -25,12 +27,18 @@ import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class UpdateMatchUseCaseImplTest {
-    @Mock
-    private MatchRepository matchRepository;
-
-    @InjectMocks
-    private UpdateMatchUseCaseImpl updateMatchUseCase;
-
+//    @Mock
+//    private MatchRepository matchRepository;
+//
+//    @Mock
+//    private TeamRepository teamRepository;
+//
+//    @Mock
+//    private StadiumRepository stadiumRepository;
+//
+//    @InjectMocks
+//    private UpdateMatchUseCaseImpl updateMatchUseCase;
+//
 //    @Test
 //    public void testUpdateMatchUseCase() {
 //        Stadium homeStadium = Stadium.builder()

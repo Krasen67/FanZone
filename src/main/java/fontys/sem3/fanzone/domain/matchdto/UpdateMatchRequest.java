@@ -17,13 +17,18 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UpdateMatchRequest {
-    private long id;
-    @NotNull
-    private Team awayTeam;
-    @NotNull
-    private Team homeTeam;
-    @Future
+    private Long id;
+
+    @NotNull(message = "Away team ID cannot be null")
+    private Long awayTeamId;
+
+    @NotNull(message = "Home team ID cannot be null")
+    private Long homeTeamId;
+
+    @Future(message = "Date must be in the future")
+    @NotNull(message = "Date is required")
     private LocalDate date;
-    @NotNull
-    private Stadium stadium;
+
+    @NotNull(message = "Stadium ID cannot be null")
+    private Long stadiumId;
 }
