@@ -81,7 +81,7 @@ class RegisterUseCaseImplTest {
             registerUseCase.registerUser(userDTO);
         });
 
-        verify(userRepository.findAll());
+        verify(userRepository).findAll();
         verify(userRepository, never()).save(any(UserEntity.class)); // Should not try to save
     }
 }
