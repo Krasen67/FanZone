@@ -1,7 +1,6 @@
 package fontys.sem3.fanzone.domain.matchdto;
 
-import fontys.sem3.fanzone.domain.domainclasses.Stadium;
-import fontys.sem3.fanzone.domain.domainclasses.Team;
+
 import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;

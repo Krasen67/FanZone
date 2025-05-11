@@ -6,8 +6,6 @@ import fontys.sem3.fanzone.domain.matchdto.CreateMatchRequest;
 import fontys.sem3.fanzone.domain.matchdto.CreateMatchResponse;
 import fontys.sem3.fanzone.domain.matchdto.GetAllMatchesResponse;
 import fontys.sem3.fanzone.domain.matchdto.UpdateMatchRequest;
-import fontys.sem3.fanzone.domain.ticketdto.CreateTicketRequest;
-import fontys.sem3.fanzone.domain.ticketdto.CreateTicketResponse;
 import fontys.sem3.fanzone.logiclayer.matchucs.CreateMatchUseCase;
 import fontys.sem3.fanzone.logiclayer.matchucs.DeleteMatchUseCase;
 import fontys.sem3.fanzone.logiclayer.matchucs.GetMatchUseCase;
@@ -24,7 +22,6 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.time.LocalDate;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -164,7 +161,7 @@ class MatchControllerTest {
                 }
             """));
 
-        verify(createMatchUseCase).createMatch(eq(match));
+        verify(createMatchUseCase).createMatch(match);
         verifyNoInteractions(deleteMatchUseCase);
         verifyNoInteractions(updateMatchUseCase);
         verifyNoInteractions(getMatchUseCase);
@@ -181,7 +178,7 @@ class MatchControllerTest {
                 .andExpect(status().isNoContent()); // Expecting a 204 No Content status
 
         // Verify that deleteTicketUseCase.deleteTicket was called with the correct ticketId
-        verify(deleteMatchUseCase).deleteMatch(eq(matchId));
+        verify(deleteMatchUseCase).deleteMatch(matchId);
         verifyNoInteractions(createMatchUseCase);
         verifyNoInteractions(updateMatchUseCase);
         verifyNoInteractions(getMatchUseCase);
@@ -217,6 +214,6 @@ class MatchControllerTest {
                 .andExpect(content().string(""));  // Expecting an empty body
 
         // Assert: Verify no interaction with any mocked service
-        verify(updateMatchUseCase).updateMatch(eq(match));
+        verify(updateMatchUseCase).updateMatch(match);
     }
 }

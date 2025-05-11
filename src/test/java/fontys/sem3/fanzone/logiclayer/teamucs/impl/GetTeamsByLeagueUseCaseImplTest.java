@@ -31,7 +31,7 @@ class GetTeamsByLeagueUseCaseImplTest {
 
 
     @Test
-    public void getTeamByLeague_ReturnsMappedResponse_WhenTeamExists() {
+    void getTeamByLeague_ReturnsMappedResponse_WhenTeamExists() {
         LeagueEntity league = LeagueEntity.builder()
                 .id(1L)
                 .leagueName("League")

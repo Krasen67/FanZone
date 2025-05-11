@@ -26,16 +26,12 @@ public class LoginUseCaseImpl implements LoginUseCase {
 
     @Override
     public LoginResponseDTO loginUser(LoginRequestDTO loginRequestDTO) {
-        System.out.println("Starting login for username: " + loginRequestDTO.getUsername());
-
         UserEntity user = userRepository.findByUsername(loginRequestDTO.getUsername());
 
         if(user == null) {
             throw new UserNotFoundException("User not found");
         }
 
-
-        System.out.println("User found: " + user.getUsername() + ", isActive: " + user.isActive());
 
         if (!user.isActive()) {
             throw new UserNotActiveException("User is not active");
@@ -44,8 +40,6 @@ public class LoginUseCaseImpl implements LoginUseCase {
         if (!passwordEncoder.matches(loginRequestDTO.getPassword(), user.getPassword())) {
             throw new InvalidCredentialsException("Invalid credentials");
         }
-
-        System.out.println("Generating token for user ID: " + user.getId() + ", role: " + user.getRole());
 
         String token = jwtTokenService.generateToken(user.getId(), user.getRole().toString());
 

@@ -28,7 +28,7 @@ class GetTeamByIdUseCaseImplTest {
     private GetTeamByIdUseCaseImpl getTeamByIdUseCase;
 
     @Test
-    public void getTeamById_ReturnsMappedResponse_WhenTeamExists() {
+    void getTeamById_ReturnsMappedResponse_WhenTeamExists() {
         StadiumEntity homeStadium = StadiumEntity.builder()
                 .id(1L)
                 .name("Stadium")

@@ -23,7 +23,7 @@ public class LeagueRepositoryIT {
     private EntityManager entityManager;
 
     @Test
-    public void getAllLeagues() {
+    void getAllLeagues() {
 
         LeagueEntity leagueEntity1 = LeagueEntity.builder()
                 .leagueName("La Liga")

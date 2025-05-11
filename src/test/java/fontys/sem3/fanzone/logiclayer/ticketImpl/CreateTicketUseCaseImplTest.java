@@ -13,8 +13,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
@@ -28,7 +26,7 @@ class CreateTicketUseCaseImplTest {
     private CreateTicketUseCaseImpl createTicketUseCase;
 
     @Test
-    public void createTicket() {
+    void createTicket() {
         CreateTicketRequest createTicketRequest = CreateTicketRequest.builder()
                 .price(12.99)
                 .date(LocalDate.of(2020, 1, 1))

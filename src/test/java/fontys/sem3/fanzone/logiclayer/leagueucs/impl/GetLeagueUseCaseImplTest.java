@@ -2,10 +2,8 @@ package fontys.sem3.fanzone.logiclayer.leagueucs.impl;
 
 import fontys.sem3.fanzone.domain.domainclasses.League;
 import fontys.sem3.fanzone.domain.leaguedto.GetAllLeaguesResponse;
-import fontys.sem3.fanzone.logiclayer.leagueucs.GetLeagueUseCase;
 import fontys.sem3.fanzone.repository.LeagueRepository;
 import fontys.sem3.fanzone.repository.entities.LeagueEntity;
-import fontys.sem3.fanzone.repository.entities.TicketEntity;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -29,7 +27,7 @@ class GetLeagueUseCaseImplTest {
     private GetLeagueUseCaseImpl getLeagueUseCase;
 
     @Test
-    public void getAllLeagues(){
+    void getAllLeagues(){
         LeagueEntity leagueEntity = LeagueEntity.builder()
                 .leagueName("League 1")
                 .build();

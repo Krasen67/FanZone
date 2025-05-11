@@ -28,7 +28,7 @@ class UpdateUserUseCaseImplTest {
     private UpdateUserUseCaseImpl updateUserUseCase;
 
     @Test
-    public void updateUser() {
+    void updateUser() {
         UpdateUserRequest updateUserRequest=UpdateUserRequest.builder()
                 .id(1L)
                 .username("new_username")

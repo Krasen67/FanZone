@@ -32,7 +32,7 @@ class RegisterUseCaseImplTest {
     private RegisterUseCaseImpl registerUseCase;
 
     @Test
-    public void registerUser() {
+    void registerUser() {
         RegisterRequestDTO userDTO = RegisterRequestDTO.builder()
                 .username("username")
                 .password("password")
@@ -58,7 +58,7 @@ class RegisterUseCaseImplTest {
         verify(userRepository).save(any(UserEntity.class));
     }
     @Test
-    public void registerUser_shouldThrowException_whenUsernameAlreadyExists() {
+    void registerUser_shouldThrowException_whenUsernameAlreadyExists() {
         // Arrange
         RegisterRequestDTO userDTO = RegisterRequestDTO.builder()
                 .username("existingUser")

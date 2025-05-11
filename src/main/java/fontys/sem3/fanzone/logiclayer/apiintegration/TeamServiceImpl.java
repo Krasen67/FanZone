@@ -38,7 +38,6 @@ public class TeamServiceImpl implements TeamService {
                 String encodedLeague = URLEncoder.encode(league.getLeagueName(), StandardCharsets.UTF_8);
                 String apiUrl = "https://www.thesportsdb.com/api/v1/json/3/search_all_teams.php?l=" + encodedLeague;
 
-                System.out.println("Requesting URL: " + apiUrl);
 
                 // Call API and get JSON response
                 String jsonResponse = restTemplate.getForObject(apiUrl, String.class);
@@ -66,8 +65,6 @@ public class TeamServiceImpl implements TeamService {
                     }
                 }
             } catch (Exception e) {
-                System.err.println("Failed to sync teams for league: " + league.getLeagueName());
-                e.printStackTrace();
             }
         }
     }

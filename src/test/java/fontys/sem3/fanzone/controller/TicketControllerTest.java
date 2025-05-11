@@ -4,10 +4,6 @@ package fontys.sem3.fanzone.controller;
 import fontys.sem3.fanzone.configuration.security.JwtTokenService;
 import fontys.sem3.fanzone.domain.domainclasses.Ticket;
 import fontys.sem3.fanzone.domain.domainclasses.TicketType;
-import fontys.sem3.fanzone.domain.matchdto.CreateMatchRequest;
-import fontys.sem3.fanzone.domain.matchdto.CreateMatchResponse;
-import fontys.sem3.fanzone.domain.ticketdto.CreateTicketRequest;
-import fontys.sem3.fanzone.domain.ticketdto.CreateTicketResponse;
 import fontys.sem3.fanzone.domain.ticketdto.GetAllTicketsResponse;
 import fontys.sem3.fanzone.domain.ticketdto.UpdateTicketRequest;
 import fontys.sem3.fanzone.logiclayer.ticketucs.CreateTicketUseCase;
@@ -26,7 +22,6 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.time.LocalDate;
 import java.util.List;
 
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
@@ -105,7 +100,7 @@ class TicketControllerTest {
                 .id(1L)
                 .price(12.99)
                 .date(LocalDate.parse("2026-02-24"))
-                .ticketType(TicketType.General)
+                .ticketType(TicketType.GENERAL)
                 .build();
 
         GetAllTicketsResponse response = GetAllTicketsResponse.builder()
@@ -123,7 +118,7 @@ class TicketControllerTest {
                 .andExpect(content().json("""
                 {
                    "tickets": [
-                              {"id": 1, "price": 12.99, "date": "2026-02-24", "ticketType": "General"}
+                              {"id": 1, "price": 12.99, "date": "2026-02-24", "ticketType": "GENERAL"}
                    ]
                  }
             """));
@@ -146,7 +141,7 @@ class TicketControllerTest {
                 .andExpect(status().isNoContent()); // Expecting a 204 No Content status
 
         // Verify that deleteTicketUseCase.deleteTicket was called with the correct ticketId
-        verify(deleteTicketUseCase).deleteTicket(eq(ticketId));
+        verify(deleteTicketUseCase).deleteTicket(ticketId);
         verifyNoInteractions(createTicketUseCase);
         verifyNoInteractions(updateTicketUseCase);
         verifyNoInteractions(getTicketUseCase);

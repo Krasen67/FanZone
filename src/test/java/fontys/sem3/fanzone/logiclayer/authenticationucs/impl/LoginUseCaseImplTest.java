@@ -85,7 +85,7 @@ class LoginUseCaseImplTest {
     }
 
     @Test
-    public void testLoginUser_UserNotActive() {
+     void testLoginUser_UserNotActive() {
         LoginRequestDTO userRequest = LoginRequestDTO.builder()
                 .username("nonexistent_user")
                 .password("password")
@@ -109,7 +109,7 @@ class LoginUseCaseImplTest {
     }
 
     @Test
-    public void testLoginUser_InvalidCredentials() {
+    void testLoginUser_InvalidCredentials() {
         LoginRequestDTO userRequest = LoginRequestDTO.builder()
                 .username("username")
                 .password("passwor")

@@ -16,13 +16,13 @@ public class TeamController {
     private GetTeamByIdUseCase getTeamById;
 
     @GetMapping("/league/{id}")
-    public ResponseEntity<GetTeamByLeagueResponse> GetTeamsByLeague(@PathVariable("id") Long leagueId) {
+    public ResponseEntity<GetTeamByLeagueResponse> getTeamsByLeague(@PathVariable("id") Long leagueId) {
         GetTeamByLeagueResponse response = getTeamsByLeague.getTeamsByLeague(leagueId);
         return ResponseEntity.ok(response);
     }
 
     @GetMapping("{id}")
-    public ResponseEntity<GetTeamByIdResponse> GetTeamsById(@PathVariable("id") Long teamId) {
+    public ResponseEntity<GetTeamByIdResponse> getTeamsById(@PathVariable("id") Long teamId) {
         GetTeamByIdResponse response = getTeamById.getTeamById(teamId);
         return ResponseEntity.ok(response);
     }

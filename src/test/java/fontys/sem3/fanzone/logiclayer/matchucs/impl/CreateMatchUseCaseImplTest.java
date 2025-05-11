@@ -4,7 +4,6 @@ import fontys.sem3.fanzone.domain.matchdto.CreateMatchRequest;
 import fontys.sem3.fanzone.repository.MatchRepository;
 import fontys.sem3.fanzone.repository.StadiumRepository;
 import fontys.sem3.fanzone.repository.TeamRepository;
-import fontys.sem3.fanzone.repository.TeamRepositoryIT;
 import fontys.sem3.fanzone.repository.entities.MatchEntity;
 import fontys.sem3.fanzone.repository.entities.StadiumEntity;
 import fontys.sem3.fanzone.repository.entities.TeamEntity;
@@ -37,7 +36,7 @@ class CreateMatchUseCaseImplTest {
     private CreateMatchUseCaseImpl createMatchUseCase;
 
     @Test
-    public void CreateMatch(){
+    void CreateMatch(){
         StadiumEntity homeStadium = StadiumEntity.builder()
                 .id(1L)
                 .name("Stadium")

@@ -18,7 +18,6 @@ import org.springframework.test.web.servlet.MockMvc;
 
 
 
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
@@ -75,7 +74,7 @@ class AuthenticationControllerTest {
             """));
 
         // Verify
-        verify(registerUseCase).registerUser(eq(request));
+        verify(registerUseCase).registerUser(request);
         verifyNoInteractions(loginUseCase);
     }
 
@@ -114,7 +113,7 @@ class AuthenticationControllerTest {
             """));
 
         // Verify
-        verify(loginUseCase).loginUser(eq(request));
+        verify(loginUseCase).loginUser(request);
         verifyNoInteractions(registerUseCase);
     }
 

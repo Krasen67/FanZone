@@ -27,7 +27,7 @@ class GetAllUsersUseCaseImplTest {
 
 
     @Test
-    public void shouldReturnAllUsersWhenRepositoryHasUsers(){
+    void shouldReturnAllUsersWhenRepositoryHasUsers(){
         UserEntity userEntity = UserEntity.builder()
                 .id(1L)
                 .username("username")
@@ -49,7 +49,7 @@ class GetAllUsersUseCaseImplTest {
         GetAllUsersResponse result=getAllUsersUseCase.getAllUsers();
 
         assertNotNull(result);
-        assertEquals(result.getUsers().size(), 2);
+        assertEquals(2, result.getUsers().size());
         assertEquals(1L, result.getUsers().get(0).getId());
         assertEquals(2L, result.getUsers().get(1).getId());
         verify(userRepository).findAll();

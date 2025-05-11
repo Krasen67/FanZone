@@ -31,7 +31,7 @@ class GetMatchUseCaseImplTest {
 
 
     @Test
-    public void getAllMatches() {
+    void getAllMatches() {
         LeagueEntity league=LeagueEntity.builder()
                 .id(1L)
                 .leagueName("League")

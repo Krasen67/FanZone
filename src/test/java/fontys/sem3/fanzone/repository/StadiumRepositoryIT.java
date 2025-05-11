@@ -21,7 +21,7 @@ public class StadiumRepositoryIT {
     private EntityManager entityManager;
 
     @Test
-    public void findById(){
+    void findById(){
         StadiumEntity stadium = StadiumEntity.builder()
                 .name("Stadium")
                 .location("London")

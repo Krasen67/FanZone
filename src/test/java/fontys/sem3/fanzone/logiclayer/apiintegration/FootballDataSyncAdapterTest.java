@@ -22,7 +22,7 @@ class FootballDataSyncAdapterTest {
     private FootballDataSyncAdapter footballDataSyncAdapter;
 
     @Test
-    public void testSyncData() {
+    void testSyncData() {
         // Call the method
         footballDataSyncAdapter.syncData();
 

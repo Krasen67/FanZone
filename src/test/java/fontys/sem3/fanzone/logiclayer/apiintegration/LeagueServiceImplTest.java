@@ -26,7 +26,7 @@ class LeagueServiceImplTest {
     private LeagueServiceImpl leagueServiceImpl;
 
     @Test
-    public void testSyncLeagues() {
+     void testSyncLeagues() {
         // Arrange
         String apiUrl = "https://www.thesportsdb.com/api/v1/json/3/all_leagues.php";
         LeagueResponseDTO mockResponse = mock(LeagueResponseDTO.class);

@@ -30,7 +30,7 @@ class DeleteMatchUseCaseImplTest {
     private DeleteMatchUseCaseImpl deleteMatchUseCase;
 
     @Test
-    public void DeleteMatch(){
+    void DeleteMatch(){
         StadiumEntity homeStadium = StadiumEntity.builder()
                 .id(1L)
                 .name("Stadium")

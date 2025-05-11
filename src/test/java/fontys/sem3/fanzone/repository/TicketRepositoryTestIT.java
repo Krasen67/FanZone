@@ -24,11 +24,11 @@ class TicketRepositoryTestIT {
     private TicketRepository ticketRepository;
 
     @Test
-    public void saveTicket(){
+    void saveTicket(){
         TicketEntity ticket = new TicketEntity();
         ticket.setPrice(12.99);
         ticket.setDate(LocalDate.of(2020, 1, 1));
-        ticket.setTicketType(TicketType.General);
+        ticket.setTicketType(TicketType.GENERAL);
 
         TicketEntity savedTicket=ticketRepository.save(ticket);
 
@@ -38,15 +38,15 @@ class TicketRepositoryTestIT {
         Assertions.assertEquals(savedTicket.getId(), found.getId());
         Assertions.assertEquals(12.99, found.getPrice());
         Assertions.assertEquals(LocalDate.of(2020, 1, 1), found.getDate());
-        Assertions.assertEquals(TicketType.General, found.getTicketType());
+        Assertions.assertEquals(TicketType.GENERAL, found.getTicketType());
     }
 
     @Test
-    public void deleteTicketById(){
+    void deleteTicketById(){
         TicketEntity ticket = new TicketEntity();
         ticket.setPrice(12.99);
         ticket.setDate(LocalDate.of(2020, 1, 1));
-        ticket.setTicketType(TicketType.General);
+        ticket.setTicketType(TicketType.GENERAL);
 
         entityManager.persist(ticket);
         entityManager.flush();
@@ -61,11 +61,11 @@ class TicketRepositoryTestIT {
         Assertions.assertNull(found);
     }
     @Test
-    public void findAllTickets(){
+    void findAllTickets(){
         TicketEntity ticket1 = new TicketEntity();
         ticket1.setPrice(12.99);
         ticket1.setDate(LocalDate.of(2020, 1, 1));
-        ticket1.setTicketType(TicketType.General);
+        ticket1.setTicketType(TicketType.GENERAL);
 
         TicketEntity ticket2 = new TicketEntity();
         ticket2.setPrice(15.99);
@@ -83,11 +83,11 @@ class TicketRepositoryTestIT {
     }
 
     @Test
-    public void findAllTicketsWhenEmpty(){
+    void findAllTicketsWhenEmpty(){
         TicketEntity ticket1 = new TicketEntity();
         ticket1.setPrice(12.99);
         ticket1.setDate(LocalDate.of(2020, 1, 1));
-        ticket1.setTicketType(TicketType.General);
+        ticket1.setTicketType(TicketType.GENERAL);
 
         TicketEntity ticket2 = new TicketEntity();
         ticket2.setPrice(15.99);

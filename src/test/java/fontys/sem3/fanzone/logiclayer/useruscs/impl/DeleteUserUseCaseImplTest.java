@@ -13,7 +13,6 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -26,7 +25,7 @@ class DeleteUserUseCaseImplTest {
     private DeleteUserUseCaseImpl deleteUserUseCase;
 
     @Test
-    public void deleteUser() {
+    void deleteUser() {
 
         UserEntity userEntity = UserEntity.builder()
                 .id(1L)

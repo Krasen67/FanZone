@@ -49,8 +49,6 @@ public class LeagueServiceImpl implements LeagueService {
                 }
             }
         } catch (HttpClientErrorException e) {
-            // Handle any errors, e.g., 404 or 500
-            System.err.println("Error fetching leagues: " + e.getMessage());
         }
     }
 }

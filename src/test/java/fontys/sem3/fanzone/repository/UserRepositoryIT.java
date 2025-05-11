@@ -13,7 +13,6 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 
 import java.util.List;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -28,7 +27,7 @@ public class UserRepositoryIT {
     private UserRepository userRepository;
 
     @Test
-    public void saveUser(){
+    void saveUser(){
         UserEntity user = UserEntity.builder()
                 .username("test")
                 .password("test123")
@@ -49,7 +48,7 @@ public class UserRepositoryIT {
     }
 
     @Test
-    public void findUserByUsername(){
+    void findUserByUsername(){
         UserEntity user = UserEntity.builder()
                 .username("test")
                 .password("test123")
@@ -78,7 +77,7 @@ public class UserRepositoryIT {
     }
 
     @Test
-    public void getAllUsers(){
+    void getAllUsers(){
         UserEntity user = UserEntity.builder()
                 .username("test")
                 .password("test123")
@@ -104,7 +103,7 @@ public class UserRepositoryIT {
     }
 
     @Test
-    public void getAllUsersWhenEmpty(){
+    void getAllUsersWhenEmpty(){
         UserEntity user = UserEntity.builder()
                 .username("test")
                 .password("test123")
@@ -127,7 +126,7 @@ public class UserRepositoryIT {
     }
 
     @Test
-    public void deleteUser(){
+    void deleteUser(){
         UserEntity user = UserEntity.builder()
                 .username("test")
                 .password("test123")

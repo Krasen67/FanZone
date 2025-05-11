@@ -23,7 +23,7 @@ public class TeamRepositoryIT {
     private EntityManager entityManager;
 
     @Test
-    public void getAllTeams(){
+    void getAllTeams(){
         StadiumEntity homeStadium = StadiumEntity.builder()
                 .name("Stadium")
                 .location("London")
@@ -85,7 +85,7 @@ public class TeamRepositoryIT {
     }
 
     @Test
-    public void getTeamByName(){
+    void getTeamByName(){
         StadiumEntity homeStadium = StadiumEntity.builder()
                 .name("Stadium")
                 .location("London")
@@ -142,7 +142,7 @@ public class TeamRepositoryIT {
     }
 
     @Test
-    public void getTeamByLeagueId(){
+    void getTeamByLeagueId(){
         StadiumEntity homeStadium = StadiumEntity.builder()
                 .name("Stadium")
                 .location("London")
@@ -201,7 +201,7 @@ public class TeamRepositoryIT {
     }
 
     @Test
-    public void getTeamById(){
+    void getTeamById(){
         StadiumEntity homeStadium = StadiumEntity.builder()
                 .name("Stadium")
                 .location("London")
