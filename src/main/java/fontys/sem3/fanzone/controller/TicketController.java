@@ -12,6 +12,7 @@ import jakarta.annotation.security.RolesAllowed;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -33,7 +34,9 @@ public class TicketController {
     @PostMapping
     public ResponseEntity<CreateTicketResponse> createTicket(@RequestBody @Valid CreateTicketRequest createTicketRequest) {
         CreateTicketResponse createTicketResponse= createTicketUseCase.createTicket(createTicketRequest);
-        return ResponseEntity.status(HttpStatus.CREATED).body(createTicketResponse);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(createTicketResponse);
     }
     @DeleteMapping("{id}")
     public ResponseEntity<Void> deleteTicket(@PathVariable("id") long id) {

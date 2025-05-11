@@ -1,8 +1,11 @@
 package fontys.sem3.fanzone.controller;
 
 
+import fontys.sem3.fanzone.configuration.security.JwtTokenService;
 import fontys.sem3.fanzone.domain.domainclasses.Ticket;
 import fontys.sem3.fanzone.domain.domainclasses.TicketType;
+import fontys.sem3.fanzone.domain.matchdto.CreateMatchRequest;
+import fontys.sem3.fanzone.domain.matchdto.CreateMatchResponse;
 import fontys.sem3.fanzone.domain.ticketdto.CreateTicketRequest;
 import fontys.sem3.fanzone.domain.ticketdto.CreateTicketResponse;
 import fontys.sem3.fanzone.domain.ticketdto.GetAllTicketsResponse;
@@ -37,6 +40,9 @@ class TicketControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
+    @Autowired
+    private JwtTokenService jwtTokenService;
+
     @MockBean
     private CreateTicketUseCase createTicketUseCase;
 
@@ -49,28 +55,34 @@ class TicketControllerTest {
     @MockBean
     private GetTicketUseCase getTicketUseCase;
 
+
 //    @Test
-//    public void createTicket() throws Exception {
+//    void createTicket() throws Exception {
 //        CreateTicketRequest ticket = CreateTicketRequest.builder()
 //                .price(12.99)
 //                .date(LocalDate.parse("2026-02-24"))
-//                .ticketType(TicketType.General)
+//                .ticketType(TicketType.VIP)
 //                .build();
 //
-//        CreateTicketResponse createTicketResponse = CreateTicketResponse.builder()
+//        CreateTicketResponse response = CreateTicketResponse.builder()
 //                .ticketId(1L)
 //                .build();
 //
-//        when(createTicketUseCase.createTicket(ticket)).thenReturn(createTicketResponse);
+//
+//        String token = jwtTokenService.generateToken(1L, "ADMIN");
+//
+//
+//        when(createTicketUseCase.createTicket(ticket)).thenReturn(response);
 //
 //        mockMvc.perform(post("/tickets")
+//                        .header("Authorization", "Bearer " + token)
 //                        .contentType(APPLICATION_JSON_VALUE)
 //                        .content("""
-//                        {
-//                          "price": 12.99,
-//                          "date": "2026-02-24",
-//                          "ticketType": "General"
-//                        }
+//                                {
+//                                                             "price": 12.99,
+//                                                             "date": "2026-02-24",
+//                                                             "ticketType": "VIP"
+//                                }
 //                    """))
 //                .andDo(print())
 //                .andExpect(status().isCreated())
