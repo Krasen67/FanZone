@@ -41,10 +41,13 @@ public class LoginUseCaseImpl implements LoginUseCase {
             throw new InvalidCredentialsException("Invalid credentials");
         }
 
-        String token = jwtTokenService.generateToken(user.getId(), user.getRole().toString());
+        String accessToken = jwtTokenService.generateAccessToken(user.getId(), user.getRole().toString());
+        String refreshToken = jwtTokenService.generateRefreshToken(user.getId(), user.getRole().toString());
+
 
         return LoginResponseDTO.builder()
-                .token(token)
+                .accessToken(accessToken)
+                .refreshToken(refreshToken)
                 .role(user.getRole().toString())
                 .build();
     }

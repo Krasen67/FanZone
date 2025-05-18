@@ -8,18 +8,27 @@ import java.util.Date;
 @Component
 public class JwtTokenService {
 
-    private String secret="88264023eeed61f8c45db7df029b2973d2b68c3337040639df609b8b78a9ce89eb19cb9285de8fa1f1c6bf01b850aba31d40baa9137bb7981a2ab09c1c808f1e2c435c4f74924dc2056721f9b70a943f17bc43df17a7550cecfd35589de1a986f8d5ce25598add323d547b557c179eb25833270366edab844f1373a8425873355d6e7d9147c4e7229f2990796b9d5b3e3129f2328660646b22c98871f0f92b44c352e4d5cfb401274f14e7fd449af42fea83ac593f484cbea12641383c2e98276f839372ec28b711cdc9a5b3d6dfbb952479cc8effb6bcee79c86085fb11ede0a2fd82566c42da89800cfd173f426935bf7dc20e8db02a2022fd40ab3d9117aa";
-    private final static long EXPIRATION_MS = 3600000; // 1 hour expiration time
+    private final String secret="88264023eeed61f8c45db7df029b2973d2b68c3337040639df609b8b78a9ce89eb19cb9285de8fa1f1c6bf01b850aba31d40baa9137bb7981a2ab09c1c808f1e2c435c4f74924dc2056721f9b70a943f17bc43df17a7550cecfd35589de1a986f8d5ce25598add323d547b557c179eb25833270366edab844f1373a8425873355d6e7d9147c4e7229f2990796b9d5b3e3129f2328660646b22c98871f0f92b44c352e4d5cfb401274f14e7fd449af42fea83ac593f484cbea12641383c2e98276f839372ec28b711cdc9a5b3d6dfbb952479cc8effb6bcee79c86085fb11ede0a2fd82566c42da89800cfd173f426935bf7dc20e8db02a2022fd40ab3d9117aa";
+    private final long accessTokenValidity = 1000 * 60 * 15; // 15 minutes
+    private final long refreshTokenValidity = 1000L * 60 * 60 * 24 * 7; // 7 days
+
+    public String generateAccessToken(Long userId, String role) {
+        return createToken(userId, role, accessTokenValidity);
+    }
+
+    public String generateRefreshToken(Long userId, String role) {
+        return createToken(userId, role, refreshTokenValidity);
+    }
 
     // Method to generate JWT token for the user using userId instead of username
-    public String generateToken(Long userId, String role) {
+    private String createToken(Long userId, String role, long validity) {
         return Jwts.builder()
-                .setSubject(userId.toString()) // Set the userId as the subject (user identity)
-                .claim("role", role)  // Store the role claim
-                .setIssuedAt(new Date()) // Set issue date (current time)
-                .setExpiration(new Date(System.currentTimeMillis() + EXPIRATION_MS)) // Set expiration date
-                .signWith(SignatureAlgorithm.HS512, secret) // Use HS512 algorithm and secret key for signing
-                .compact(); // Generate and return the JWT token
+                .setSubject(userId.toString())
+                .claim("role", role)
+                .setIssuedAt(new Date())
+                .setExpiration(new Date(System.currentTimeMillis() + validity))
+                .signWith(SignatureAlgorithm.HS512, secret)
+                .compact();
     }
 
     // Extract the userId from the JWT token
