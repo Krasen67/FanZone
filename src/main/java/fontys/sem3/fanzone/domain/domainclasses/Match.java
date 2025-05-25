@@ -15,4 +15,7 @@ public class Match {
     private Team homeTeam;
     private LocalDate date;
     private Stadium stadium;
+
+    @Builder.Default
+    private int capacityLimit = 100;
 }

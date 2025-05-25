@@ -11,6 +11,7 @@ import lombok.NoArgsConstructor;
 
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Builder
 @Data
@@ -29,11 +30,18 @@ public class TicketEntity {
     private double price;
 
     @NotNull
-    @Column(name = "date")
-    private LocalDate date;
+    @Column(name = "date_and_time")
+    private LocalDateTime dateAndTime;
 
     @NotNull
-    @Enumerated(EnumType.STRING)
-    @Column(name = "ticketType")
-    private TicketType ticketType;
+    @OneToOne
+    @JoinColumn(name = "seat_id")
+    private SeatEntity seat;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @NotNull
+    @JoinColumn(name = "match_id")
+    private MatchEntity match;
+
+
 }

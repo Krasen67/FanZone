@@ -1,6 +1,5 @@
 package fontys.sem3.fanzone.domain.ticketdto;
 
-import fontys.sem3.fanzone.domain.domainclasses.TicketType;
 import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -9,7 +8,8 @@ import lombok.Builder;
 import lombok.Getter;
 
 
-import java.time.LocalDate;
+
+import java.time.LocalDateTime;
 
 @AllArgsConstructor
 @Builder
@@ -20,7 +20,7 @@ public class CreateTicketRequest {
     private double price;
     @NotNull
     @Future
-    private LocalDate date;
+    private LocalDateTime dateTime;
     @NotNull
-    private TicketType ticketType;
+    private Long matchId;
 }

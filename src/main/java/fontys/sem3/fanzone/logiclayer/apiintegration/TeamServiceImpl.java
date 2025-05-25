@@ -53,14 +53,23 @@ public class TeamServiceImpl implements TeamService {
 
                 List<TeamEntity> teamsFromLeague = convertDataToTeams(dataDTOS,league);
 
-                for(TeamEntity team : teamsFromLeague){
-
+                for (TeamEntity team : teamsFromLeague) {
                     TeamEntity existingTeam = teamRepository.findByName(team.getName());
 
-                    if(existingTeam != null){
-                        team.setId(existingTeam.getId());  // Set the ID of the existing team so it's treated as an update
+                    if (existingTeam != null) {
+                        team.setId(existingTeam.getId());  // preserve ID for update
+
+                        // Set stadium capacity to 100 on the team entity you will save
+                        if (team.getStadium() != null) {
+                            team.getStadium().setCapacity(100);
+                        }
+
                         teamRepository.save(team);
-                    }else{
+                    } else {
+                        // If new team, set stadium capacity to 100 too
+                        if (team.getStadium() != null) {
+                            team.getStadium().setCapacity(100);
+                        }
                         teamRepository.save(team);
                     }
                 }

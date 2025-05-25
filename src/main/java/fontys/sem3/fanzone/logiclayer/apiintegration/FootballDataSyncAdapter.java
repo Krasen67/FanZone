@@ -1,5 +1,6 @@
 package fontys.sem3.fanzone.logiclayer.apiintegration;
 
+import jakarta.annotation.PostConstruct;
 import lombok.AllArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;

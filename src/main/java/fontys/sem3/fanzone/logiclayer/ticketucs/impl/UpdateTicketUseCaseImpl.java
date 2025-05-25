@@ -28,8 +28,8 @@ public class UpdateTicketUseCaseImpl implements UpdateTicketUseCase {
             TicketEntity ticketEntity = optionalTicket.get();
 
             ticketEntity.setPrice(request.getPrice());
-            ticketEntity.setDate(request.getDate());
-            ticketEntity.setTicketType(request.getTicketType());
+//            ticketEntity.setDate(request.getDate());
+//            ticketEntity.setTicketType(request.getTicketType());
 
             // No need to call save explicitly due to @Transactional
         } else {

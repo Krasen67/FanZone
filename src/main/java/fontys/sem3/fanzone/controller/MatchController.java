@@ -1,13 +1,12 @@
 package fontys.sem3.fanzone.controller;
 
-import fontys.sem3.fanzone.domain.matchdto.CreateMatchRequest;
-import fontys.sem3.fanzone.domain.matchdto.CreateMatchResponse;
-import fontys.sem3.fanzone.domain.matchdto.GetAllMatchesResponse;
-import fontys.sem3.fanzone.domain.matchdto.UpdateMatchRequest;
+import fontys.sem3.fanzone.domain.matchdto.*;
 import fontys.sem3.fanzone.logiclayer.matchucs.CreateMatchUseCase;
 import fontys.sem3.fanzone.logiclayer.matchucs.DeleteMatchUseCase;
 import fontys.sem3.fanzone.logiclayer.matchucs.GetMatchUseCase;
 import fontys.sem3.fanzone.logiclayer.matchucs.UpdateMatchUseCase;
+import fontys.sem3.fanzone.logiclayer.ticketucs.GetMatchByIdUseCase;
+import fontys.sem3.fanzone.repository.MatchRepository;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -25,6 +24,7 @@ public class MatchController {
     private final GetMatchUseCase getMatchUseCase;
     private final UpdateMatchUseCase updateMatchUseCase;
     private final DeleteMatchUseCase deleteMatchUseCase;
+    private final GetMatchByIdUseCase getMatchByIdUseCase;
 
     @GetMapping
     public ResponseEntity<GetAllMatchesResponse> getMatches() {
@@ -46,6 +46,10 @@ public class MatchController {
         updateMatchRequest.setId(id);
         updateMatchUseCase.updateMatch(updateMatchRequest);
         return ResponseEntity.noContent().build();
+    }
+    @GetMapping("{id}")
+    public ResponseEntity<GetMatchByIdResponse> getMatchById(@PathVariable("id") long id) {
+        return ResponseEntity.ok(getMatchByIdUseCase.getMatchById(id));
     }
 
 }
