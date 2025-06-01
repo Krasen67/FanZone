@@ -3,7 +3,7 @@ package fontys.sem3.fanzone.logiclayer.ticketucs.impl;
 
 import fontys.sem3.fanzone.domain.ticketdto.CreateTicketRequest;
 import fontys.sem3.fanzone.domain.ticketdto.CreateTicketResponse;
-import fontys.sem3.fanzone.logiclayer.seatucs.GenerateSeatUseCaseImpl;
+import fontys.sem3.fanzone.logiclayer.seatucs.impl.GenerateSeatUseCaseImpl;
 import fontys.sem3.fanzone.logiclayer.ticketucs.CreateTicketUseCase;
 import fontys.sem3.fanzone.repository.MatchRepository;
 import fontys.sem3.fanzone.repository.SeatRepository;

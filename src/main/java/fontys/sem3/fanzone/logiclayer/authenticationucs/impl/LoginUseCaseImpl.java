@@ -46,6 +46,7 @@ public class LoginUseCaseImpl implements LoginUseCase {
 
 
         return LoginResponseDTO.builder()
+                .userId(user.getId())
                 .accessToken(accessToken)
                 .refreshToken(refreshToken)
                 .role(user.getRole().toString())

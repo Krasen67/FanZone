@@ -1,8 +1,9 @@
-package fontys.sem3.fanzone.logiclayer.seatucs;
+package fontys.sem3.fanzone.logiclayer.seatucs.impl;
 
 import fontys.sem3.fanzone.domain.domainclasses.Seat;
 import fontys.sem3.fanzone.domain.domainclasses.SeatSection;
 import fontys.sem3.fanzone.domain.seatdto.GetSeatsForAMatchBySectionResponse;
+import fontys.sem3.fanzone.logiclayer.seatucs.GetSeatsBySectionUseCase;
 import fontys.sem3.fanzone.repository.SeatRepository;
 import fontys.sem3.fanzone.repository.entities.SeatEntity;
 import lombok.AllArgsConstructor;

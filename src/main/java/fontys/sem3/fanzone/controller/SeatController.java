@@ -11,14 +11,7 @@ import org.springframework.web.bind.annotation.*;
 @AllArgsConstructor
 public class SeatController {
 
-//    private GetAllSeatsByMatchIdUseCase getAllSeatsByMatchId;
     private GetSeatsBySectionUseCase getSeatsBySectionUseCase;
-
-
-//    @GetMapping("{id}")
-//    public ResponseEntity<GetAllSeatsByMatchIdResponse> getSeatByMatchId(@PathVariable("id") long id) {
-//        return ResponseEntity.ok(getAllSeatsByMatchIdUseCase.getAllSeatsByMatchId(id));
-//    }
 
     @GetMapping("/by-section")
     public ResponseEntity<GetSeatsForAMatchBySectionResponse> getSeatsBySection(

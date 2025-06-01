@@ -42,6 +42,4 @@ public class TicketEntity {
     @NotNull
     @JoinColumn(name = "match_id")
     private MatchEntity match;
-
-
 }

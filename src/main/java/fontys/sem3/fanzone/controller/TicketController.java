@@ -1,13 +1,7 @@
 package fontys.sem3.fanzone.controller;
 
-import fontys.sem3.fanzone.domain.ticketdto.CreateTicketRequest;
-import fontys.sem3.fanzone.domain.ticketdto.CreateTicketResponse;
-import fontys.sem3.fanzone.domain.ticketdto.GetAllTicketsResponse;
-import fontys.sem3.fanzone.domain.ticketdto.UpdateTicketRequest;
-import fontys.sem3.fanzone.logiclayer.ticketucs.CreateTicketUseCase;
-import fontys.sem3.fanzone.logiclayer.ticketucs.DeleteTicketUseCase;
-import fontys.sem3.fanzone.logiclayer.ticketucs.GetTicketUseCase;
-import fontys.sem3.fanzone.logiclayer.ticketucs.UpdateTicketUseCase;
+import fontys.sem3.fanzone.domain.ticketdto.*;
+import fontys.sem3.fanzone.logiclayer.ticketucs.*;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -25,11 +19,18 @@ public class TicketController {
     private final CreateTicketUseCase createTicketUseCase;
     private final DeleteTicketUseCase deleteTicketUseCase;
     private final UpdateTicketUseCase updateTicketUseCase;
+    private final GetTicketBySeatIdUseCase getTicketBySeatIdUseCase;
 
     @GetMapping
     public ResponseEntity<GetAllTicketsResponse> getTickets() {
         return ResponseEntity.ok(getTicketUseCase.getTickets());
     }
+    @GetMapping("{id}")
+    public ResponseEntity<GetTicketBySeatIdResponse> getTicketBySeatId(@PathVariable("id") long id) {
+        return ResponseEntity.ok(getTicketBySeatIdUseCase.getTicketBySeatId(id));
+    }
+
+
     @RolesAllowed("ADMIN")
     @PostMapping
     public ResponseEntity<CreateTicketResponse> createTicket(@RequestBody @Valid CreateTicketRequest createTicketRequest) {

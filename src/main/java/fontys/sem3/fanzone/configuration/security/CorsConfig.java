@@ -13,21 +13,25 @@ public class CorsConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        // Set the allowed origins (frontend URLs)
-        config.setAllowedOrigins(List.of("http://localhost:5173")); // Replace with your actual frontend URL(s)
+        // Allow both frontend and WebSocket origins
+        config.setAllowedOrigins(List.of(
+                "http://localhost:5173",    // Your frontend origin
+                "http://localhost:8080",     // Backend origin (sometimes needed)
+                "ws://localhost:5173",       // WebSocket origin
+                "ws://localhost:8080"        // WebSocket origin
+        ));
 
-        // Set the allowed HTTP methods (e.g., GET, POST, PUT, DELETE, etc.)
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-
-        // Allow all headers
         config.setAllowedHeaders(List.of("*"));
-
-        // Allow credentials (cookies, authorization headers, etc.)
         config.setAllowCredentials(true);
 
-        // Register the CORS configuration to apply it to all endpoints
+        // Important for WebSocket handshake
+        config.addExposedHeader("Access-Control-Allow-Origin");
+        config.addExposedHeader("Access-Control-Allow-Credentials");
+
+        // Apply to all endpoints
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", config);  // Apply to all endpoints
+        source.registerCorsConfiguration("/**", config);
 
         return source;
     }
