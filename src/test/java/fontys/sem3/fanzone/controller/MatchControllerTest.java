@@ -136,7 +136,7 @@ class MatchControllerTest {
                 .build();
 
 
-        String token = jwtTokenService.generateToken(1L, "ADMIN");
+        String token = jwtTokenService.generateAccessToken(1L, "ADMIN");
 
 
         when(createMatchUseCase.createMatch(match)).thenReturn(createMatchResponse);

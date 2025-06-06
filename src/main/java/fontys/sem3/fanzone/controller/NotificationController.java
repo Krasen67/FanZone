@@ -20,8 +20,13 @@ public class NotificationController {
     // Private notification endpoint
     @PostMapping("/private")
     public ResponseEntity<Void> sendPrivateNotification(@RequestBody NotificationMessage message) {
-        // Send to specific user using their username (or other unique identifier)
-        messagingTemplate.convertAndSendToUser(message.getTo(), "/queue/private", message);
+        // Ensure the destination starts with `/user/` (Spring adds this automatically)
+        messagingTemplate.convertAndSendToUser(
+                message.getTo(),  // username (e.g., "admin")
+                "/queue/private", // destination (Spring converts to `/user/{username}/queue/private`)
+                message
+        );
+        System.out.println("Sent to: /user/" + message.getTo() + "/queue/private");
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 }

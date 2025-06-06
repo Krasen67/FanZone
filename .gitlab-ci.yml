@@ -37,8 +37,18 @@ create-docker-image:
   stage: docker
   script:
     - echo "Building Docker image..."
-    - docker build -t my-app:latest .
-    - docker save -o my-app.tar my-app:latest  # Optional: Save for later use
+    - |
+      if [[ "$CI_COMMIT_REF_NAME" == "main" ]]; then
+        docker build -t fanzone:main .
+      elif [[ "$CI_COMMIT_REF_NAME" == "Development_branch" ]]; then
+        docker build -t fanzone:development .
+      else
+        echo "No Docker image build for this branch."
+      fi
   only:
-    - branches
+    changes:
+      - Dockerfile
+      - .gitlab-ci.yml
+      - build.gradle
+      - settings.gradle
 

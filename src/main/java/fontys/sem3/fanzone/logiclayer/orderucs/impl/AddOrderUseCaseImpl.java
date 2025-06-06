@@ -25,7 +25,6 @@ public class AddOrderUseCaseImpl implements AddOrderUseCase {
     private final TicketRepository ticketRepository;
     private final SeatRepository seatRepository;
     private final CartRepository cartRepository;
-    private final SimpMessagingTemplate messagingTemplate;
 
 
     @Transactional
@@ -66,18 +65,7 @@ public class AddOrderUseCaseImpl implements AddOrderUseCase {
         }
 
         orderItemRepository.saveAll(orderItemEntities);
-
-        System.out.println("Sending message to user: " + userEntity.getUsername());
-
-        NotificationMessage notification = NotificationMessage.builder()
-                .to(userEntity.getUsername().trim())
-                .text("You successfully purchased a ticket(s)!")
-                .build();
-
-        System.out.println("Sending to: /user/" + userEntity.getUsername().trim() + "/queue/private");
-
-        messagingTemplate.convertAndSendToUser(userEntity.getUsername(), "/queue/private", notification);
-
+        
         return AddOrderResponse.builder()
                 .orderId(savedOrder.getId())
                 .build();

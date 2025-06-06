@@ -55,7 +55,7 @@ class LoginUseCaseImplTest {
 
         when(userRepository.findByUsername(any(String.class))).thenReturn((userFromRepo));
         when(passwordEncoder.matches(any(CharSequence.class), any(String.class))).thenReturn(true);
-        when(jwtTokenService.generateToken(any(Long.class),any(String.class))).thenReturn("token");
+        when(jwtTokenService.generateAccessToken(any(Long.class),any(String.class))).thenReturn("token");
 
         LoginResponseDTO loginResponseDTO=loginUseCase.loginUser(user);
 

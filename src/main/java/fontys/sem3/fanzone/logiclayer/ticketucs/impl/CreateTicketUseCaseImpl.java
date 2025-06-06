@@ -44,7 +44,7 @@ public class CreateTicketUseCaseImpl implements CreateTicketUseCase {
         // Generate seats if they don't exist
         generateSeatUseCase.generateSeats(createTicketRequest.getMatchId());
 
-        List<SeatEntity> allSeats= seatRepository.findAll();
+        List<SeatEntity> allSeats= seatRepository.findByMatch_Id(createTicketRequest.getMatchId());
 
         int totalCapacity = match.getHomeTeam().getStadium().getCapacity();
 

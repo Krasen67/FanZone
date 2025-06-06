@@ -88,7 +88,9 @@ class AuthenticationControllerTest {
                 .build();
 
         LoginResponseDTO response=LoginResponseDTO.builder()
-                .token("token")
+                .accessToken("token")
+                .userId(1L)
+                .refreshToken("refresh token")
                 .role("ADMIN")
                 .build();
 
@@ -107,7 +109,9 @@ class AuthenticationControllerTest {
                 .andExpect(header().string("Content-Type", APPLICATION_JSON_VALUE))
                 .andExpect(content().json("""
                 {
-                  "token": "token",
+                  "accessToken": "token",
+                  "userId": 1,
+                  "refreshToken": "refresh token",
                   "role": "ADMIN"
                 }
             """));
