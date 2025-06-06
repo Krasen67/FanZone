@@ -17,16 +17,9 @@ import org.springframework.web.bind.annotation.RestController;
 public class NotificationController {
     private final SimpMessagingTemplate messagingTemplate;
 
-    // Private notification endpoint
-    @PostMapping("/private")
-    public ResponseEntity<Void> sendPrivateNotification(@RequestBody NotificationMessage message) {
-        // Ensure the destination starts with `/user/` (Spring adds this automatically)
-        messagingTemplate.convertAndSendToUser(
-                message.getTo(),  // username (e.g., "admin")
-                "/queue/private", // destination (Spring converts to `/user/{username}/queue/private`)
-                message
-        );
-        System.out.println("Sent to: /user/" + message.getTo() + "/queue/private");
+    @PostMapping()
+    public ResponseEntity<Void> sendNotificationToUsers(@RequestBody NotificationMessage message) {
+        messagingTemplate.convertAndSend("/topic/publicmessages", message);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 }
