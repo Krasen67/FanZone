@@ -1,7 +1,7 @@
 package fontys.sem3.fanzone.logiclayer.authenticationucs.impl;
 
 import fontys.sem3.fanzone.domain.authenticationdto.LoginRequestDTO;
-import fontys.sem3.fanzone.domain.authenticationdto.LoginResponseDTO;
+import fontys.sem3.fanzone.domain.authenticationdto.LoginResponse;
 import fontys.sem3.fanzone.exceptions.authenticationex.InvalidCredentialsException;
 import fontys.sem3.fanzone.exceptions.authenticationex.UserNotActiveException;
 import fontys.sem3.fanzone.exceptions.authenticationex.UserNotFoundException;
@@ -13,8 +13,6 @@ import lombok.AllArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
 @Service
 @AllArgsConstructor
 public class LoginUseCaseImpl implements LoginUseCase {
@@ -25,7 +23,7 @@ public class LoginUseCaseImpl implements LoginUseCase {
 
 
     @Override
-    public LoginResponseDTO loginUser(LoginRequestDTO loginRequestDTO) {
+    public LoginResponse loginUser(LoginRequestDTO loginRequestDTO) {
         UserEntity user = userRepository.findByUsername(loginRequestDTO.getUsername());
 
         if(user == null) {
@@ -45,7 +43,7 @@ public class LoginUseCaseImpl implements LoginUseCase {
         String refreshToken = jwtTokenService.generateRefreshToken(user.getId(), user.getRole().toString());
 
 
-        return LoginResponseDTO.builder()
+        return LoginResponse.builder()
                 .userId(user.getId())
                 .accessToken(accessToken)
                 .refreshToken(refreshToken)

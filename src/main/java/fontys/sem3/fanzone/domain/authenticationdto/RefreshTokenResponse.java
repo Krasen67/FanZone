@@ -5,7 +5,7 @@ import lombok.Data;
 
 @Data
 @Builder
-public class RefreshTokenResponseDTO {
+public class RefreshTokenResponse {
     private String accessToken;
     private String refreshToken;
     private String role;

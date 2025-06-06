@@ -1,9 +1,6 @@
 package fontys.sem3.fanzone.exceptions;
 
-import fontys.sem3.fanzone.exceptions.authenticationex.InvalidCredentialsException;
-import fontys.sem3.fanzone.exceptions.authenticationex.UserNotActiveException;
-import fontys.sem3.fanzone.exceptions.authenticationex.UserNotFoundException;
-import fontys.sem3.fanzone.exceptions.authenticationex.UserWithThisUsernameAlreadyExists;
+import fontys.sem3.fanzone.exceptions.authenticationex.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -36,23 +33,37 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
 
-    @ExceptionHandler(UserWithThisUsernameAlreadyExists.class)
-    public ResponseEntity<String> handleUserExists(UserWithThisUsernameAlreadyExists ex) {
-        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
-    }
+//    @ExceptionHandler(UserWithThisUsernameAlreadyExists.class)
+//    public ResponseEntity<String> handleUserExists(UserWithThisUsernameAlreadyExists ex) {
+//        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+//    }
+//
+//    @ExceptionHandler(InvalidCredentialsException.class)
+//    public ResponseEntity<String> handleUserExists(InvalidCredentialsException ex) {
+//        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+//    }
+//
+//    @ExceptionHandler(UserNotFoundException.class)
+//    public ResponseEntity<String> handleUserExists(UserNotFoundException ex) {
+//        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+//    }
+//
+//    @ExceptionHandler(UserNotActiveException.class)
+//    public ResponseEntity<String> handleUserExists(UserNotActiveException ex) {
+//        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+//    }
 
-    @ExceptionHandler(InvalidCredentialsException.class)
-    public ResponseEntity<String> handleUserExists(InvalidCredentialsException ex) {
-        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
-    }
-
-    @ExceptionHandler(UserNotFoundException.class)
-    public ResponseEntity<String> handleUserExists(UserNotFoundException ex) {
-        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
-    }
-
-    @ExceptionHandler(UserNotActiveException.class)
-    public ResponseEntity<String> handleUserExists(UserNotActiveException ex) {
-        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    @ExceptionHandler({
+            UserWithThisUsernameAlreadyExists.class,
+            InvalidCredentialsException.class,
+            UserNotFoundException.class,
+            UserNotActiveException.class,
+            PasswordsNotMatching.class,
+            WrongPassword.class
+    })
+    public ResponseEntity<Map<String, String>> handleCustomExceptions(RuntimeException ex) {
+        Map<String, String> errorResponse = new HashMap<>();
+        errorResponse.put("message", ex.getMessage());
+        return new ResponseEntity<>(errorResponse, HttpStatus.BAD_REQUEST);
     }
 }

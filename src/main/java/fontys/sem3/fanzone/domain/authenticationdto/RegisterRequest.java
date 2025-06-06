@@ -6,7 +6,7 @@ import lombok.Data;
 
 @Data
 @Builder
-public class RegisterRequestDTO {
+public class RegisterRequest {
     private String username;
     private String password;
     private UserRole role;

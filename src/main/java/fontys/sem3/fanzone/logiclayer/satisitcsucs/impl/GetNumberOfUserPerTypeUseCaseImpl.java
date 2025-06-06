@@ -1,7 +1,8 @@
-package fontys.sem3.fanzone.logiclayer.satisitcsucs;
+package fontys.sem3.fanzone.logiclayer.satisitcsucs.impl;
 
 import fontys.sem3.fanzone.domain.domainclasses.UserRole;
 import fontys.sem3.fanzone.domain.statisticsdto.NumberOfUsersPerTypeResponse;
+import fontys.sem3.fanzone.logiclayer.satisitcsucs.GetNumberOfUserPerTypeUseCase;
 import fontys.sem3.fanzone.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;

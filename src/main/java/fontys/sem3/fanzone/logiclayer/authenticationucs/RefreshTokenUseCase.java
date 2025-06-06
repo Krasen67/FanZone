@@ -1,8 +1,8 @@
 package fontys.sem3.fanzone.logiclayer.authenticationucs;
 
-import fontys.sem3.fanzone.domain.authenticationdto.RefreshTokenRequestDTO;
-import fontys.sem3.fanzone.domain.authenticationdto.RefreshTokenResponseDTO;
+import fontys.sem3.fanzone.domain.authenticationdto.RefreshTokenRequest;
+import fontys.sem3.fanzone.domain.authenticationdto.RefreshTokenResponse;
 
 public interface RefreshTokenUseCase {
-   RefreshTokenResponseDTO getRefreshToken(RefreshTokenRequestDTO refreshTokenRequestDTO);
+   RefreshTokenResponse getRefreshToken(RefreshTokenRequest refreshTokenRequest);
 }

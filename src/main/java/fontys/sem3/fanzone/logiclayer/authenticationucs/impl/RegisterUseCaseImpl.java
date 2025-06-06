@@ -1,7 +1,7 @@
 package fontys.sem3.fanzone.logiclayer.authenticationucs.impl;
 
-import fontys.sem3.fanzone.domain.authenticationdto.RegisterRequestDTO;
-import fontys.sem3.fanzone.domain.authenticationdto.RegisterResponseDTO;
+import fontys.sem3.fanzone.domain.authenticationdto.RegisterRequest;
+import fontys.sem3.fanzone.domain.authenticationdto.RegisterResponse;
 import fontys.sem3.fanzone.exceptions.authenticationex.UserWithThisUsernameAlreadyExists;
 import fontys.sem3.fanzone.logiclayer.authenticationucs.RegisterUseCase;
 import fontys.sem3.fanzone.repository.UserRepository;
@@ -21,14 +21,14 @@ public class RegisterUseCaseImpl implements RegisterUseCase {
 
 
     @Override
-    public RegisterResponseDTO registerUser(RegisterRequestDTO requestDTO) {
+    public RegisterResponse registerUser(RegisterRequest requestDTO) {
 
         if(!checkForUsernameRepetition(requestDTO.getUsername())) {
             UserEntity user=convertUser(requestDTO);
 
             UserEntity savedUser=userRepository.save(user);
 
-            return RegisterResponseDTO.builder()
+            return RegisterResponse.builder()
                     .id(savedUser.getId())
                     .build();
         }else{
@@ -48,7 +48,7 @@ public class RegisterUseCaseImpl implements RegisterUseCase {
         return false;
     }
 
-    private UserEntity convertUser(RegisterRequestDTO requestDTO) {
+    private UserEntity convertUser(RegisterRequest requestDTO) {
         return UserEntity.builder()
                 .username(requestDTO.getUsername())
                 .password(passwordEncoder.encode(requestDTO.getPassword()))

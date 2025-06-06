@@ -1,7 +1,7 @@
 package fontys.sem3.fanzone.logiclayer.authenticationucs.impl;
 
-import fontys.sem3.fanzone.domain.authenticationdto.RegisterRequestDTO;
-import fontys.sem3.fanzone.domain.authenticationdto.RegisterResponseDTO;
+import fontys.sem3.fanzone.domain.authenticationdto.RegisterRequest;
+import fontys.sem3.fanzone.domain.authenticationdto.RegisterResponse;
 import fontys.sem3.fanzone.domain.domainclasses.UserRole;
 import fontys.sem3.fanzone.exceptions.authenticationex.UserWithThisUsernameAlreadyExists;
 import fontys.sem3.fanzone.repository.UserRepository;
@@ -33,7 +33,7 @@ class RegisterUseCaseImplTest {
 
     @Test
     void registerUser() {
-        RegisterRequestDTO userDTO = RegisterRequestDTO.builder()
+        RegisterRequest userDTO = RegisterRequest.builder()
                 .username("username")
                 .password("password")
                 .role(UserRole.CUSTOMER)
@@ -49,7 +49,7 @@ class RegisterUseCaseImplTest {
 
         when(userRepository.save(any(UserEntity.class))).thenReturn(savedEntity);
 
-        RegisterResponseDTO result = registerUseCase.registerUser(userDTO);
+        RegisterResponse result = registerUseCase.registerUser(userDTO);
 
         Assertions.assertNotNull(result);
         Assertions.assertEquals(savedEntity.getId(), result.getId());
@@ -60,7 +60,7 @@ class RegisterUseCaseImplTest {
     @Test
     void registerUser_shouldThrowException_whenUsernameAlreadyExists() {
         // Arrange
-        RegisterRequestDTO userDTO = RegisterRequestDTO.builder()
+        RegisterRequest userDTO = RegisterRequest.builder()
                 .username("existingUser")
                 .password("password")
                 .role(UserRole.CUSTOMER)

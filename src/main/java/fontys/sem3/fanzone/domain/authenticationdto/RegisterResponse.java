@@ -5,6 +5,6 @@ import lombok.Data;
 
 @Data
 @Builder
-public class RegisterResponseDTO {
+public class RegisterResponse {
     private Long id;
 }

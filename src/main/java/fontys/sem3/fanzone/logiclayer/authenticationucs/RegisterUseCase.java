@@ -1,9 +1,8 @@
 package fontys.sem3.fanzone.logiclayer.authenticationucs;
 
-import fontys.sem3.fanzone.domain.authenticationdto.LoginRequestDTO;
-import fontys.sem3.fanzone.domain.authenticationdto.RegisterRequestDTO;
-import fontys.sem3.fanzone.domain.authenticationdto.RegisterResponseDTO;
+import fontys.sem3.fanzone.domain.authenticationdto.RegisterRequest;
+import fontys.sem3.fanzone.domain.authenticationdto.RegisterResponse;
 
 public interface RegisterUseCase {
-    RegisterResponseDTO registerUser(RegisterRequestDTO registerRequestDTO);
+    RegisterResponse registerUser(RegisterRequest registerRequest);
 }

@@ -2,7 +2,7 @@ package fontys.sem3.fanzone.logiclayer.authenticationucs.impl;
 
 import fontys.sem3.fanzone.configuration.security.JwtTokenService;
 import fontys.sem3.fanzone.domain.authenticationdto.LoginRequestDTO;
-import fontys.sem3.fanzone.domain.authenticationdto.LoginResponseDTO;
+import fontys.sem3.fanzone.domain.authenticationdto.LoginResponse;
 import fontys.sem3.fanzone.domain.domainclasses.UserRole;
 import fontys.sem3.fanzone.exceptions.authenticationex.InvalidCredentialsException;
 import fontys.sem3.fanzone.exceptions.authenticationex.UserNotActiveException;
@@ -57,9 +57,9 @@ class LoginUseCaseImplTest {
         when(passwordEncoder.matches(any(CharSequence.class), any(String.class))).thenReturn(true);
         when(jwtTokenService.generateAccessToken(any(Long.class),any(String.class))).thenReturn("token");
 
-        LoginResponseDTO loginResponseDTO=loginUseCase.loginUser(user);
+        LoginResponse loginResponse =loginUseCase.loginUser(user);
 
-        assertNotNull(loginResponseDTO);
+        assertNotNull(loginResponse);
         verify(userRepository).findByUsername(eq(user.getUsername()));
         verify(passwordEncoder).matches(eq("password"), eq(userFromRepo.getPassword()));
     }

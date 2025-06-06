@@ -1,9 +1,9 @@
 package fontys.sem3.fanzone.controller;
 
 import fontys.sem3.fanzone.domain.authenticationdto.LoginRequestDTO;
-import fontys.sem3.fanzone.domain.authenticationdto.LoginResponseDTO;
-import fontys.sem3.fanzone.domain.authenticationdto.RegisterRequestDTO;
-import fontys.sem3.fanzone.domain.authenticationdto.RegisterResponseDTO;
+import fontys.sem3.fanzone.domain.authenticationdto.LoginResponse;
+import fontys.sem3.fanzone.domain.authenticationdto.RegisterRequest;
+import fontys.sem3.fanzone.domain.authenticationdto.RegisterResponse;
 import fontys.sem3.fanzone.domain.domainclasses.UserRole;
 import fontys.sem3.fanzone.logiclayer.authenticationucs.LoginUseCase;
 import fontys.sem3.fanzone.logiclayer.authenticationucs.RegisterUseCase;
@@ -43,13 +43,13 @@ class AuthenticationControllerTest {
     void registerUseCase() throws Exception {
 
         // Arrange
-        RegisterRequestDTO request = RegisterRequestDTO.builder()
+        RegisterRequest request = RegisterRequest.builder()
                 .username("username")
                 .password("password")
                 .role(UserRole.CUSTOMER)
                 .build();
 
-        RegisterResponseDTO response=RegisterResponseDTO.builder()
+        RegisterResponse response= RegisterResponse.builder()
                 .id(1L)
                 .build();
 
@@ -87,7 +87,7 @@ class AuthenticationControllerTest {
                 .password("password")
                 .build();
 
-        LoginResponseDTO response=LoginResponseDTO.builder()
+        LoginResponse response= LoginResponse.builder()
                 .accessToken("token")
                 .userId(1L)
                 .refreshToken("refresh token")

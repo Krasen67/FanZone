@@ -2,6 +2,7 @@ package fontys.sem3.fanzone.controller;
 
 import fontys.sem3.fanzone.domain.authenticationdto.*;
 
+import fontys.sem3.fanzone.logiclayer.authenticationucs.ChangePasswordUseCase;
 import fontys.sem3.fanzone.logiclayer.authenticationucs.LoginUseCase;
 import fontys.sem3.fanzone.logiclayer.authenticationucs.RefreshTokenUseCase;
 import fontys.sem3.fanzone.logiclayer.authenticationucs.RegisterUseCase;
@@ -20,23 +21,30 @@ public class AuthenticationController {
     private RegisterUseCase registerUseCase;
     private LoginUseCase loginUseCase;
     private RefreshTokenUseCase refreshTokenUseCase;
+    private ChangePasswordUseCase changePasswordUseCase;
 
     @PostMapping("/register")
-    public ResponseEntity<RegisterResponseDTO> registerUser(@RequestBody @Valid RegisterRequestDTO requestDTO) {
-        RegisterResponseDTO registerResponseDTO = registerUseCase.registerUser(requestDTO);
-        return ResponseEntity.status(HttpStatus.CREATED).body(registerResponseDTO);
+    public ResponseEntity<RegisterResponse> registerUser(@RequestBody @Valid RegisterRequest requestDTO) {
+        RegisterResponse registerResponse = registerUseCase.registerUser(requestDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).body(registerResponse);
     }
 
     @PostMapping("/login")
-    public ResponseEntity<LoginResponseDTO> loginUser(@RequestBody @Valid LoginRequestDTO requestDTO) {
-        LoginResponseDTO loginResponseDTO = loginUseCase.loginUser(requestDTO);
-        return ResponseEntity.ok(loginResponseDTO);
+    public ResponseEntity<LoginResponse> loginUser(@RequestBody @Valid LoginRequestDTO requestDTO) {
+        LoginResponse loginResponse = loginUseCase.loginUser(requestDTO);
+        return ResponseEntity.ok(loginResponse);
     }
 
     @PostMapping("/refresh")
-    public ResponseEntity<RefreshTokenResponseDTO> refreshToken(@RequestBody @Valid RefreshTokenRequestDTO request) {
-        RefreshTokenResponseDTO response = refreshTokenUseCase.getRefreshToken(request);
+    public ResponseEntity<RefreshTokenResponse> refreshToken(@RequestBody @Valid RefreshTokenRequest request) {
+        RefreshTokenResponse response = refreshTokenUseCase.getRefreshToken(request);
         System.out.println("🔁 Refresh endpoint called for userId: ");
         return ResponseEntity.ok(response);
     }
+    @PutMapping("/changePassword")
+    public ResponseEntity<ChangePasswordResponse> changePassword(@RequestBody @Valid ChangePasswordRequest request) {
+        ChangePasswordResponse response = changePasswordUseCase.changePassword(request);
+        return ResponseEntity.ok(response);
+    }
+
 }
