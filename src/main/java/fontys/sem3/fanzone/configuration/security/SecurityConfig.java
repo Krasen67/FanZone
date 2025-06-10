@@ -33,10 +33,21 @@ public class SecurityConfig  {
                 .cors(Customizer.withDefaults())
                 .addFilterBefore(new JwtAuthenticationFilter(jwtTokenService), UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth
-//                        .requestMatchers("/auth/login", "/auth/register").permitAll() // ✅ Public auth endpoints
-//                        .anyRequest().authenticated() // ✅ Everything else requires authentication
-                                .requestMatchers("/**").permitAll() // Permit everything for now
-                                .anyRequest().authenticated() // Ensure other endpoints are protected
+                        .requestMatchers("/auth/login",
+                                        "/auth/register",
+                                        "/auth/changePassword",
+                                        "/matches/fiveLatestAddedMatches",
+                                        "/matches/{id}",
+                                        "/matches/getMatchByTeamName",
+                                        "/matches/byLeague/{leagueId}",
+                                        "/leagues",
+                                        "/seat/by-section",
+                                        "/tickets/{id}",
+                                        "/ws/**"
+                        ).permitAll() // ✅ Public auth endpoints
+                        .anyRequest().authenticated() // ✅ Everything else requires authentication
+//                                .requestMatchers("/**").permitAll() // Permit everything for now
+//                                .anyRequest().authenticated() // Ensure other endpoints are protected
                 )
                 .formLogin(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable);

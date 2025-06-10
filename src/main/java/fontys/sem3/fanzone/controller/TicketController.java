@@ -15,16 +15,9 @@ import org.springframework.web.bind.annotation.*;
 @AllArgsConstructor
 @RequestMapping("/tickets")
 public class TicketController {
-    private final GetTicketUseCase getTicketUseCase;
     private final CreateTicketUseCase createTicketUseCase;
-    private final DeleteTicketUseCase deleteTicketUseCase;
-    private final UpdateTicketUseCase updateTicketUseCase;
     private final GetTicketBySeatIdUseCase getTicketBySeatIdUseCase;
 
-    @GetMapping
-    public ResponseEntity<GetAllTicketsResponse> getTickets() {
-        return ResponseEntity.ok(getTicketUseCase.getTickets());
-    }
     @GetMapping("{id}")
     public ResponseEntity<GetTicketBySeatIdResponse> getTicketBySeatId(@PathVariable("id") long id) {
         return ResponseEntity.ok(getTicketBySeatIdUseCase.getTicketBySeatId(id));
@@ -38,16 +31,5 @@ public class TicketController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(createTicketResponse);
-    }
-    @DeleteMapping("{id}")
-    public ResponseEntity<Void> deleteTicket(@PathVariable("id") long id) {
-        deleteTicketUseCase.deleteTicket(id);
-        return ResponseEntity.noContent().build();
-    }
-    @PutMapping("{id}")
-    public ResponseEntity<Void> updateTicket(@PathVariable("id") long id, @RequestBody @Valid UpdateTicketRequest updateTicketRequest) {
-        updateTicketRequest.setId(id);
-        updateTicketUseCase.updateTicket(updateTicketRequest);
-        return ResponseEntity.noContent().build();
     }
 }

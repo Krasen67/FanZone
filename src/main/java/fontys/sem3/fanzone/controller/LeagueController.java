@@ -17,7 +17,7 @@ public class LeagueController {
     private GetLeagueUseCase getLeagueUseCase;
 
     @GetMapping
-    public ResponseEntity<GetAllLeaguesResponse> getMatches() {
+    public ResponseEntity<GetAllLeaguesResponse> getLeagues() {
         return ResponseEntity.ok(getLeagueUseCase.getAllLeagues());
     }
 }

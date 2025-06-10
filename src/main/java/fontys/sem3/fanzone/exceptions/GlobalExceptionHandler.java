@@ -29,7 +29,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<Map<String, String>> handleHttpMessageNotReadable(HttpMessageNotReadableException ex) {
         Map<String, String> error = new HashMap<>();
-        error.put("error", "Invalid input: Make sure all fields have the correct types");
+        String message = ex.getMostSpecificCause().getMessage();
+
+        if (message.contains("Required request body is missing")) {
+            error.put("error", "Request body is required");
+        } else {
+            error.put("error", "Invalid JSON: " + message);
+        }
         return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
 

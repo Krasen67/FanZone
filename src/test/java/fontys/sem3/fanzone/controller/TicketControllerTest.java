@@ -3,12 +3,8 @@ package fontys.sem3.fanzone.controller;
 
 import fontys.sem3.fanzone.configuration.security.JwtTokenService;
 import fontys.sem3.fanzone.domain.domainclasses.*;
-import fontys.sem3.fanzone.domain.ticketdto.GetAllTicketsResponse;
 import fontys.sem3.fanzone.domain.ticketdto.UpdateTicketRequest;
 import fontys.sem3.fanzone.logiclayer.ticketucs.CreateTicketUseCase;
-import fontys.sem3.fanzone.logiclayer.ticketucs.DeleteTicketUseCase;
-import fontys.sem3.fanzone.logiclayer.ticketucs.GetTicketUseCase;
-import fontys.sem3.fanzone.logiclayer.ticketucs.UpdateTicketUseCase;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -19,8 +15,6 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.List;
 
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;

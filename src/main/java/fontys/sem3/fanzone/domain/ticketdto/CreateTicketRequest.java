@@ -15,12 +15,12 @@ import java.time.LocalDateTime;
 @Builder
 @Getter
 public class CreateTicketRequest {
-    @NotNull
-    @Positive
+    @NotNull(message = "Price cannot be empty")
+    @Positive(message = "Price cannot be a negative number")
     private double price;
-    @NotNull
-    @Future
+    @NotNull(message = "Date and time cannot be empty")
+    @Future(message = "Date must be in the future")
     private LocalDateTime dateTime;
-    @NotNull
+    @NotNull(message = "Match cannot be empty")
     private Long matchId;
 }

@@ -3,7 +3,6 @@ package fontys.sem3.fanzone.logiclayer.ticketImpl;
 import fontys.sem3.fanzone.domain.domainclasses.Ticket;
 import fontys.sem3.fanzone.domain.ticketdto.GetAllTicketsResponse;
 import fontys.sem3.fanzone.domain.domainclasses.TicketType;
-import fontys.sem3.fanzone.logiclayer.ticketucs.impl.GetTicketUseCaseImpl;
 import fontys.sem3.fanzone.repository.TicketRepository;
 import fontys.sem3.fanzone.repository.entities.TicketEntity;
 import org.junit.jupiter.api.Test;

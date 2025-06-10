@@ -1,10 +1,10 @@
-package fontys.sem3.fanzone.logiclayer.ticketucs.impl;
+package fontys.sem3.fanzone.logiclayer.matchucs.impl;
 
 import fontys.sem3.fanzone.domain.domainclasses.Match;
 import fontys.sem3.fanzone.domain.domainclasses.Stadium;
 import fontys.sem3.fanzone.domain.domainclasses.Team;
 import fontys.sem3.fanzone.domain.matchdto.GetMatchByIdResponse;
-import fontys.sem3.fanzone.logiclayer.ticketucs.GetMatchByIdUseCase;
+import fontys.sem3.fanzone.logiclayer.matchucs.GetMatchByIdUseCase;
 import fontys.sem3.fanzone.repository.MatchRepository;
 import fontys.sem3.fanzone.repository.entities.MatchEntity;
 import lombok.AllArgsConstructor;

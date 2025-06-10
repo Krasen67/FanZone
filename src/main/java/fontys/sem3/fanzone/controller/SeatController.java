@@ -14,7 +14,7 @@ public class SeatController {
     private GetSeatsBySectionUseCase getSeatsBySectionUseCase;
 
     @GetMapping("/by-section")
-    public ResponseEntity<GetSeatsForAMatchBySectionResponse> getSeatsBySection(
+    public ResponseEntity<GetSeatsForAMatchBySectionResponse> getSeatsByMatchIdAndSection(
             @RequestParam long matchId,
             @RequestParam String section
     ) {

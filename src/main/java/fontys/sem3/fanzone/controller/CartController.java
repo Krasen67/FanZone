@@ -7,6 +7,7 @@ import fontys.sem3.fanzone.domain.cartdto.RemoveFromCartRequest;
 import fontys.sem3.fanzone.logiclayer.cartucs.AddToCartUseCase;
 import fontys.sem3.fanzone.logiclayer.cartucs.GetCartItemsByUserIdUseCase;
 import fontys.sem3.fanzone.logiclayer.cartucs.RemoveItemFromCartUseCase;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("cart")
+@RolesAllowed("CUSTOMER")
 @AllArgsConstructor
 public class CartController {
     private final AddToCartUseCase addToCartUseCase;
@@ -31,7 +33,7 @@ public class CartController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
     @DeleteMapping
-    public ResponseEntity<Void> deleteTicket(@RequestBody @Valid RemoveFromCartRequest request) {
+    public ResponseEntity<Void> removeItemFromCart(@RequestBody @Valid RemoveFromCartRequest request) {
         removeItemFromCartUseCase.removeItemFromCart(request);
         return ResponseEntity.noContent().build();
     }

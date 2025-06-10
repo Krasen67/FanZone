@@ -27,7 +27,7 @@ public class LoginUseCaseImpl implements LoginUseCase {
         UserEntity user = userRepository.findByUsername(loginRequestDTO.getUsername());
 
         if(user == null) {
-            throw new UserNotFoundException("User not found");
+            throw new UserNotFoundException("User with this username does not exist");
         }
 
 
@@ -36,7 +36,7 @@ public class LoginUseCaseImpl implements LoginUseCase {
         }
 
         if (!passwordEncoder.matches(loginRequestDTO.getPassword(), user.getPassword())) {
-            throw new InvalidCredentialsException("Invalid credentials");
+            throw new InvalidCredentialsException("Wrong password!");
         }
 
         String accessToken = jwtTokenService.generateAccessToken(user.getId(), user.getRole().toString());
