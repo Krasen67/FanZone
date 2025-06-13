@@ -4,6 +4,7 @@ import fontys.sem3.fanzone.domain.orderdto.AddOrderItemRequest;
 import fontys.sem3.fanzone.domain.orderdto.AddOrderRequest;
 import fontys.sem3.fanzone.domain.orderdto.AddOrderResponse;
 import fontys.sem3.fanzone.domain.websocketsdto.NotificationMessage;
+import fontys.sem3.fanzone.exceptions.authenticationex.UserNotFoundException;
 import fontys.sem3.fanzone.logiclayer.orderucs.AddOrderUseCase;
 import fontys.sem3.fanzone.repository.*;
 import fontys.sem3.fanzone.repository.entities.*;
@@ -32,7 +33,7 @@ public class AddOrderUseCaseImpl implements AddOrderUseCase {
     public AddOrderResponse addOrder(AddOrderRequest request) {
         // Find the user
         UserEntity userEntity = userRepository.findById(request.getUserId())
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new UserNotFoundException("User not found"));
 
         // Create empty order entity first
         OrderEntity orderEntity = OrderEntity.builder()

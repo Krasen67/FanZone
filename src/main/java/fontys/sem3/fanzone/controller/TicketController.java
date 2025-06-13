@@ -28,8 +28,6 @@ public class TicketController {
     @PostMapping
     public ResponseEntity<CreateTicketResponse> createTicket(@RequestBody @Valid CreateTicketRequest createTicketRequest) {
         CreateTicketResponse createTicketResponse= createTicketUseCase.createTicket(createTicketRequest);
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(createTicketResponse);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createTicketResponse);
     }
 }

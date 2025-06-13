@@ -11,7 +11,7 @@ public class JwtTokenService {
 
     @Value("${jwt.secret}")
     private String secret;
-    private final long accessTokenValidity = 1000 * 60 * 15; // 15 minutes
+    private final long accessTokenValidity = 1000L * 60 * 15; // 15 minutes
     private final long refreshTokenValidity = 1000L * 60 * 60 * 24 * 7; // 7 days
 
 

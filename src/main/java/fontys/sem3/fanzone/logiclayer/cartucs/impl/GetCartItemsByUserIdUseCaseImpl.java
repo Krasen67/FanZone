@@ -5,6 +5,7 @@ import fontys.sem3.fanzone.domain.domainclasses.*;
 import fontys.sem3.fanzone.logiclayer.cartucs.GetCartItemsByUserIdUseCase;
 import fontys.sem3.fanzone.repository.CartRepository;
 import fontys.sem3.fanzone.repository.entities.*;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -17,7 +18,7 @@ public class GetCartItemsByUserIdUseCaseImpl implements GetCartItemsByUserIdUseC
 
     private final CartRepository cartRepository;
 
-
+    @Transactional
     @Override
     public GetCartItemsByUserIdResponse getCartItemsByUserId(Long userId) {
         return GetCartItemsByUserIdResponse.builder()

@@ -4,6 +4,7 @@ import fontys.sem3.fanzone.domain.authenticationdto.ChangePasswordRequest;
 import fontys.sem3.fanzone.domain.authenticationdto.ChangePasswordResponse;
 import fontys.sem3.fanzone.exceptions.authenticationex.PasswordsNotMatching;
 import fontys.sem3.fanzone.exceptions.authenticationex.UserNotActiveException;
+import fontys.sem3.fanzone.exceptions.authenticationex.UserNotFoundException;
 import fontys.sem3.fanzone.exceptions.authenticationex.WrongPassword;
 import fontys.sem3.fanzone.logiclayer.authenticationucs.ChangePasswordUseCase;
 import fontys.sem3.fanzone.repository.UserRepository;
@@ -28,7 +29,7 @@ public class ChangePasswordUseCaseImpl implements ChangePasswordUseCase {
         UserEntity user = userRepository.findByUsername(request.getUsername());
 
         if(user == null) {
-            throw new UserNotActiveException("User with this username does not exist");
+            throw new UserNotFoundException("User with this username does not exist");
         }
 
 
@@ -36,7 +37,7 @@ public class ChangePasswordUseCaseImpl implements ChangePasswordUseCase {
             throw new WrongPassword("Current password is incorrect!");
         }
         if(!request.getNewPassword().equals(request.getConfirmPassword())) {
-            throw new PasswordsNotMatching("Current password is incorrect!");
+            throw new PasswordsNotMatching("New password and confirm password do not match!");
         }
 
         String newPasswordHash = passwordEncoder.encode(request.getNewPassword());

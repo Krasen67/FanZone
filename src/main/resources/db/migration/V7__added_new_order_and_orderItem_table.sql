@@ -3,7 +3,7 @@
 CREATE TABLE order_table (
                              id BIGINT AUTO_INCREMENT PRIMARY KEY,
                              user_id BIGINT NOT NULL,
-                             ordered_at TIMESTAMP NOT NULL,
+                             order_time DATE NOT NULL,
                              CONSTRAINT fk_order_user FOREIGN KEY (user_id) REFERENCES user_table(id)
 );
 

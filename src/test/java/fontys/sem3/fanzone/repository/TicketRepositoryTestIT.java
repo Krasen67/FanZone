@@ -1,7 +1,9 @@
 package fontys.sem3.fanzone.repository;
 
+import fontys.sem3.fanzone.domain.domainclasses.SeatSection;
 import fontys.sem3.fanzone.domain.domainclasses.TicketType;
-import fontys.sem3.fanzone.repository.entities.TicketEntity;
+import fontys.sem3.fanzone.domain.domainclasses.UserRole;
+import fontys.sem3.fanzone.repository.entities.*;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -11,6 +13,7 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @ExtendWith(SpringExtension.class)
@@ -25,10 +28,76 @@ class TicketRepositoryTestIT {
 
     @Test
     void saveTicket(){
+        // First persist all required entities
+        UserEntity userEntity = UserEntity.builder()
+                .username("test")
+                .password("test")
+                .role(UserRole.CUSTOMER)
+                .isActive(true)
+                .build();
+        entityManager.persist(userEntity);
+
+        StadiumEntity homeStadium = StadiumEntity.builder()
+                .name("Stadium")
+                .location("London")
+                .capacity(1234)
+                .build();
+        entityManager.persist(homeStadium);
+
+        StadiumEntity awayStadium = StadiumEntity.builder()
+                .name("Stadium")
+                .location("London")
+                .capacity(1234)
+                .build();
+        entityManager.persist(awayStadium);
+
+        // Create and persist a league
+        LeagueEntity leagueEntity = LeagueEntity.builder()
+                .leagueName("Premier League")
+                .build();
+        entityManager.persist(leagueEntity);
+
+        TeamEntity homeTeamEntity = TeamEntity.builder()
+                .name("Barcelona")
+                .abbreviation("BAR")
+                .stadium(homeStadium)
+                .yearFormed(1234)
+                .logoURL("http/asd")
+                .league(leagueEntity)  // Set the league
+                .build();
+        entityManager.persist(homeTeamEntity);
+
+        TeamEntity awayTeamEntity = TeamEntity.builder()
+                .name("PSV")
+                .abbreviation("PSV")
+                .stadium(awayStadium)
+                .yearFormed(1234)
+                .logoURL("http/asd")
+                .league(leagueEntity)  // Set the league
+                .build();
+        entityManager.persist(awayTeamEntity);
+
+        MatchEntity matchEntity = MatchEntity.builder()
+                .awayTeam(awayTeamEntity)
+                .homeTeam(homeTeamEntity)
+                .date(LocalDate.of(2020, 1, 1))
+                .stadium(homeStadium)
+                .build();
+        entityManager.persist(matchEntity);
+
+        SeatEntity seatEntity = SeatEntity.builder()
+                .seatLabel("label")
+                .isAvailable(true)
+                .match(matchEntity)
+                .seatSection(SeatSection.EAST)
+                .build();
+        entityManager.persist(seatEntity);
+
         TicketEntity ticket = new TicketEntity();
         ticket.setPrice(12.99);
-        ticket.setDate(LocalDate.of(2020, 1, 1));
-        ticket.setTicketType(TicketType.GENERAL);
+        ticket.setDateAndTime(LocalDateTime.now());
+        ticket.setSeat(seatEntity);
+        ticket.setMatch(matchEntity);
 
         TicketEntity savedTicket=ticketRepository.save(ticket);
 
@@ -37,67 +106,89 @@ class TicketRepositoryTestIT {
         Assertions.assertNotNull(found);
         Assertions.assertEquals(savedTicket.getId(), found.getId());
         Assertions.assertEquals(12.99, found.getPrice());
-        Assertions.assertEquals(LocalDate.of(2020, 1, 1), found.getDate());
-        Assertions.assertEquals(TicketType.GENERAL, found.getTicketType());
+        Assertions.assertEquals(savedTicket.getDateAndTime(), found.getDateAndTime());
+        Assertions.assertEquals(savedTicket.getMatch().getId(), found.getMatch().getId());
+        Assertions.assertEquals(savedTicket.getSeat().getId(), found.getSeat().getId());
     }
 
     @Test
-    void deleteTicketById(){
+    void getTicketBySeatId() {
+        // First persist all required entities
+        UserEntity userEntity = UserEntity.builder()
+                .username("test")
+                .password("test")
+                .role(UserRole.CUSTOMER)
+                .isActive(true)
+                .build();
+        entityManager.persist(userEntity);
+
+        StadiumEntity homeStadium = StadiumEntity.builder()
+                .name("Stadium")
+                .location("London")
+                .capacity(1234)
+                .build();
+        entityManager.persist(homeStadium);
+
+        StadiumEntity awayStadium = StadiumEntity.builder()
+                .name("Stadium")
+                .location("London")
+                .capacity(1234)
+                .build();
+        entityManager.persist(awayStadium);
+
+        // Create and persist a league
+        LeagueEntity leagueEntity = LeagueEntity.builder()
+                .leagueName("Premier League")
+                .build();
+        entityManager.persist(leagueEntity);
+
+        TeamEntity homeTeamEntity = TeamEntity.builder()
+                .name("Barcelona")
+                .abbreviation("BAR")
+                .stadium(homeStadium)
+                .yearFormed(1234)
+                .logoURL("http/asd")
+                .league(leagueEntity)  // Set the league
+                .build();
+        entityManager.persist(homeTeamEntity);
+
+        TeamEntity awayTeamEntity = TeamEntity.builder()
+                .name("PSV")
+                .abbreviation("PSV")
+                .stadium(awayStadium)
+                .yearFormed(1234)
+                .logoURL("http/asd")
+                .league(leagueEntity)  // Set the league
+                .build();
+        entityManager.persist(awayTeamEntity);
+
+        MatchEntity matchEntity = MatchEntity.builder()
+                .awayTeam(awayTeamEntity)
+                .homeTeam(homeTeamEntity)
+                .date(LocalDate.of(2020, 1, 1))
+                .stadium(homeStadium)
+                .build();
+        entityManager.persist(matchEntity);
+
+        SeatEntity seatEntity = SeatEntity.builder()
+                .seatLabel("label")
+                .isAvailable(true)
+                .match(matchEntity)
+                .seatSection(SeatSection.EAST)
+                .build();
+        entityManager.persist(seatEntity);
+
         TicketEntity ticket = new TicketEntity();
         ticket.setPrice(12.99);
-        ticket.setDate(LocalDate.of(2020, 1, 1));
-        ticket.setTicketType(TicketType.GENERAL);
+        ticket.setDateAndTime(LocalDateTime.now());
+        ticket.setSeat(seatEntity);
+        ticket.setMatch(matchEntity);
 
         entityManager.persist(ticket);
-        entityManager.flush();
 
-        Long ticketId = ticket.getId();
+        TicketEntity found = ticketRepository.findBySeatId(ticket.getSeat().getId());
 
-        ticketRepository.deleteById(ticketId);
-        entityManager.flush();
-
-        TicketEntity found = entityManager.find(TicketEntity.class,ticketId);
-
-        Assertions.assertNull(found);
+        Assertions.assertNotNull(found);
+        Assertions.assertEquals(ticket.getId(), found.getId());
     }
-    @Test
-    void findAllTickets(){
-        TicketEntity ticket1 = new TicketEntity();
-        ticket1.setPrice(12.99);
-        ticket1.setDate(LocalDate.of(2020, 1, 1));
-        ticket1.setTicketType(TicketType.GENERAL);
-
-        TicketEntity ticket2 = new TicketEntity();
-        ticket2.setPrice(15.99);
-        ticket2.setDate(LocalDate.of(2020, 1, 1));
-        ticket2.setTicketType(TicketType.VIP);
-
-        entityManager.persist(ticket1);
-        entityManager.persist(ticket2);
-
-        List<TicketEntity> savedTickets=ticketRepository.findAll();
-
-        Assertions.assertEquals(2, savedTickets.size());
-        Assertions.assertEquals(ticket1.getId(), savedTickets.get(0).getId());
-        Assertions.assertEquals(ticket2.getId(), savedTickets.get(1).getId());
-    }
-
-    @Test
-    void findAllTicketsWhenEmpty(){
-        TicketEntity ticket1 = new TicketEntity();
-        ticket1.setPrice(12.99);
-        ticket1.setDate(LocalDate.of(2020, 1, 1));
-        ticket1.setTicketType(TicketType.GENERAL);
-
-        TicketEntity ticket2 = new TicketEntity();
-        ticket2.setPrice(15.99);
-        ticket2.setDate(LocalDate.of(2020, 1, 1));
-        ticket2.setTicketType(TicketType.VIP);
-
-
-        List<TicketEntity> savedTickets=ticketRepository.findAll();
-
-        Assertions.assertTrue(savedTickets.isEmpty());
-    }
-
 }

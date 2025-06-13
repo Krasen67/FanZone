@@ -1,5 +1,6 @@
 package fontys.sem3.fanzone.controller;
 
+import fontys.sem3.fanzone.configuration.security.JwtTokenService;
 import fontys.sem3.fanzone.domain.domainclasses.League;
 import fontys.sem3.fanzone.domain.domainclasses.Team;
 import fontys.sem3.fanzone.domain.teamdto.GetTeamByIdResponse;
@@ -13,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
@@ -27,10 +29,14 @@ import static org.springframework.util.MimeTypeUtils.APPLICATION_JSON_VALUE;
 @ExtendWith(MockitoExtension.class)
 @SpringBootTest
 @AutoConfigureMockMvc
+@TestPropertySource(properties = {"JWT_SECRET=your-test-secret-key-1234567890"})
 class TeamControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @Autowired
+    private JwtTokenService jwtTokenService;
 
     @MockBean
     private GetTeamsByLeagueUseCase getTeamsByLeague;
@@ -65,10 +71,15 @@ class TeamControllerTest {
                 ))
                 .build();
 
+        String token = jwtTokenService.generateAccessToken(1L, "CUSTOMER");
+
+
         when(getTeamsByLeague.getTeamsByLeague(league.getId())).thenReturn(response);
 
         // Act & Assert
-        mockMvc.perform(get("/teams/league/" + league.getId()))
+        mockMvc.perform(get("/teams/league/" + league.getId())
+                .header("Authorization", "Bearer " + token)
+                .contentType(APPLICATION_JSON_VALUE))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andExpect(header().string("Content-Type", APPLICATION_JSON_VALUE))
@@ -103,8 +114,13 @@ class TeamControllerTest {
 
         when(getTeamById.getTeamById(team.getId())).thenReturn(response);
 
+        String token = jwtTokenService.generateAccessToken(1L, "CUSTOMER");
+
+
         // Act & Assert
-        mockMvc.perform(get("/teams/" + team.getId()))
+        mockMvc.perform(get("/teams/" + team.getId())
+                .header("Authorization", "Bearer " + token)
+                .contentType(APPLICATION_JSON_VALUE))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andExpect(header().string("Content-Type", APPLICATION_JSON_VALUE))

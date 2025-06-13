@@ -9,6 +9,7 @@ import fontys.sem3.fanzone.repository.UserRepository;
 import fontys.sem3.fanzone.repository.entities.CartItemEntity;
 import fontys.sem3.fanzone.repository.entities.TicketEntity;
 import fontys.sem3.fanzone.repository.entities.UserEntity;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -23,6 +24,7 @@ public class AddToCartUseCaseImpl implements AddToCartUseCase {
     private final UserRepository userRepository;
 
 
+    @Transactional
     @Override
     public AddToCartResponse addItemToCart(AddToCartRequest request) {
        CartItemEntity savedCartItem = cartRepository.save(convertToCartEntity(request));
