@@ -1,4 +1,4 @@
-package fontys.sem3.fanzone.logiclayer.satisitcsucs;
+package fontys.sem3.fanzone.logiclayer.statisticsucs;
 
 import fontys.sem3.fanzone.domain.statisticsdto.TeamsWithMostSalesResponse;
 

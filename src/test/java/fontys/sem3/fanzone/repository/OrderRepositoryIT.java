@@ -1,6 +1,5 @@
 package fontys.sem3.fanzone.repository;
 
-import fontys.sem3.fanzone.domain.domainclasses.OrderItem;
 import fontys.sem3.fanzone.domain.domainclasses.SeatSection;
 import fontys.sem3.fanzone.domain.domainclasses.UserRole;
 import fontys.sem3.fanzone.repository.entities.*;
@@ -15,13 +14,12 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @ExtendWith(SpringExtension.class)
 @DataJpaTest
-public class OrderRepositoryIT {
+class OrderRepositoryIT {
 
     @Autowired
     private EntityManager entityManager;
@@ -30,7 +28,7 @@ public class OrderRepositoryIT {
     private OrderRepository orderRepository;
 
     @Test
-    public void addOrder(){
+    void addOrder(){
         UserEntity userEntity = UserEntity.builder()
                 .username("test")
                 .password("test")

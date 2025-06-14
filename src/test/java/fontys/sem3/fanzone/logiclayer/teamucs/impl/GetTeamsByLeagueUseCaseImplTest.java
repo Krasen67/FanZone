@@ -1,6 +1,5 @@
 package fontys.sem3.fanzone.logiclayer.teamucs.impl;
 
-import fontys.sem3.fanzone.domain.domainclasses.League;
 import fontys.sem3.fanzone.domain.teamdto.GetTeamByLeagueResponse;
 import fontys.sem3.fanzone.repository.TeamRepository;
 import fontys.sem3.fanzone.repository.entities.LeagueEntity;
@@ -59,7 +58,7 @@ class GetTeamsByLeagueUseCaseImplTest {
         GetTeamByLeagueResponse result = getTeamsByLeagueUseCase.getTeamsByLeague(league.getId());
 
         assertNotNull(result);
-        assertEquals(result.getTeams().size(), 1);
+        assertEquals(1, result.getTeams().size());
         assertEquals(result.getTeams().get(0).getName(), teamEntity.getName());
         assertEquals(result.getTeams().get(0).getYearFormed(), teamEntity.getYearFormed());
         assertEquals(result.getTeams().get(0).getAbbreviation(), teamEntity.getAbbreviation());

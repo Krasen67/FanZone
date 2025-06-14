@@ -1,9 +1,7 @@
 package fontys.sem3.fanzone.logiclayer.ticketImpl;
 
 import fontys.sem3.fanzone.domain.domainclasses.SeatSection;
-import fontys.sem3.fanzone.domain.matchdto.CreateMatchRequest;
 import fontys.sem3.fanzone.domain.ticketdto.CreateTicketRequest;
-import fontys.sem3.fanzone.domain.domainclasses.TicketType;
 import fontys.sem3.fanzone.domain.ticketdto.CreateTicketResponse;
 import fontys.sem3.fanzone.logiclayer.seatucs.impl.GenerateSeatUseCaseImpl;
 import fontys.sem3.fanzone.logiclayer.ticketucs.impl.CreateTicketUseCaseImpl;
@@ -23,7 +21,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;

@@ -1,6 +1,5 @@
 package fontys.sem3.fanzone.repository;
 
-import fontys.sem3.fanzone.domain.domainclasses.CartItem;
 import fontys.sem3.fanzone.domain.domainclasses.SeatSection;
 import fontys.sem3.fanzone.domain.domainclasses.UserRole;
 import fontys.sem3.fanzone.repository.entities.*;
@@ -19,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @ExtendWith(SpringExtension.class)
 @DataJpaTest
-public class CartRepositoryIT {
+class CartRepositoryIT {
     @Autowired
     private EntityManager entityManager;
 
@@ -27,7 +26,7 @@ public class CartRepositoryIT {
     private CartRepository cartRepository;
 
     @Test
-    public void addItemToCart() {
+    void addItemToCart() {
         // First persist all required entities
         UserEntity userEntity = UserEntity.builder()
                 .username("test")
@@ -118,7 +117,7 @@ public class CartRepositoryIT {
     }
 
     @Test
-    public void removeItemFromCart() {
+    void removeItemFromCart() {
         // First persist all required entities
         UserEntity userEntity = UserEntity.builder()
                 .username("test")

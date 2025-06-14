@@ -1,6 +1,5 @@
-package fontys.sem3.fanzone.logiclayer.satisitcsucs;
+package fontys.sem3.fanzone.logiclayer.statisticsucs;
 
-import fontys.sem3.fanzone.domain.domainclasses.UserRole;
 import fontys.sem3.fanzone.domain.statisticsdto.NumberOfUsersPerTypeResponse;
 
 public interface GetNumberOfUserPerTypeUseCase {

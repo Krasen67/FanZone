@@ -39,7 +39,7 @@ class LoginUseCaseImplTest {
 
 
     @Test
-    public void loginUser() {
+    void loginUser() {
         LoginRequestDTO user=LoginRequestDTO.builder()
                 .username("username")
                 .password("password")
@@ -65,7 +65,7 @@ class LoginUseCaseImplTest {
     }
 
     @Test
-    public void testLoginUser_UserNotFound() {
+    void testLoginUser_UserNotFound() {
         // Create the login request DTO
         LoginRequestDTO userRequest = LoginRequestDTO.builder()
                 .username("nonexistent_user")

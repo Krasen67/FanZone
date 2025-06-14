@@ -1,7 +1,7 @@
-package fontys.sem3.fanzone.logiclayer.satisitcsucs.impl;
+package fontys.sem3.fanzone.logiclayer.statisticsucs.impl;
 
 import fontys.sem3.fanzone.domain.statisticsdto.TeamsWithMostSalesResponse;
-import fontys.sem3.fanzone.logiclayer.satisitcsucs.GetMostPopularTeamsUseCase;
+import fontys.sem3.fanzone.logiclayer.statisticsucs.GetMostPopularTeamsUseCase;
 import fontys.sem3.fanzone.repository.OrderItemRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.PageRequest;

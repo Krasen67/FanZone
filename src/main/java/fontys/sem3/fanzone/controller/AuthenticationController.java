@@ -38,7 +38,6 @@ public class AuthenticationController {
     @PostMapping("/refresh")
     public ResponseEntity<RefreshTokenResponse> refreshToken(@RequestBody @Valid RefreshTokenRequest request) {
         RefreshTokenResponse response = refreshTokenUseCase.getRefreshToken(request);
-        System.out.println("🔁 Refresh endpoint called for userId: ");
         return ResponseEntity.ok(response);
     }
     @PutMapping("/changePassword")

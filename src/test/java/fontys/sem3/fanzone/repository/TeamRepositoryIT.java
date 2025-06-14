@@ -15,7 +15,7 @@ import java.util.List;
 
 @ExtendWith(SpringExtension.class)
 @DataJpaTest
-public class TeamRepositoryIT {
+class TeamRepositoryIT {
     @Autowired
     private TeamRepository teamRepository;
 

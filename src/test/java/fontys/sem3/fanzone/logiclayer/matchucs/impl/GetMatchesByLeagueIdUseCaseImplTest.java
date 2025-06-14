@@ -1,11 +1,8 @@
 package fontys.sem3.fanzone.logiclayer.matchucs.impl;
 
-import fontys.sem3.fanzone.domain.domainclasses.League;
 import fontys.sem3.fanzone.domain.domainclasses.Match;
 import fontys.sem3.fanzone.domain.domainclasses.Stadium;
 import fontys.sem3.fanzone.domain.domainclasses.Team;
-import fontys.sem3.fanzone.domain.matchdto.GetMatchByTeamNameRequest;
-import fontys.sem3.fanzone.domain.matchdto.GetMatchByTeamNameResponse;
 import fontys.sem3.fanzone.domain.matchdto.GetMatchesByLeagueIdRequest;
 import fontys.sem3.fanzone.domain.matchdto.GetMatchesByLeagueIdResponse;
 import fontys.sem3.fanzone.logiclayer.converters.MatchConverter;

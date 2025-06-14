@@ -1,6 +1,5 @@
 package fontys.sem3.fanzone.logiclayer.orderucs.impl;
 
-import fontys.sem3.fanzone.domain.domainclasses.OrderItem;
 import fontys.sem3.fanzone.domain.domainclasses.SeatSection;
 import fontys.sem3.fanzone.domain.domainclasses.UserRole;
 import fontys.sem3.fanzone.domain.orderdto.AddOrderItemRequest;

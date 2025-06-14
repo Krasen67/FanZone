@@ -1,7 +1,7 @@
-package fontys.sem3.fanzone.logiclayer.satisitcsucs.impl;
+package fontys.sem3.fanzone.logiclayer.statisticsucs;
 
 import fontys.sem3.fanzone.domain.statisticsdto.TeamsWithMostSalesResponse;
-import fontys.sem3.fanzone.logiclayer.satisitcsucs.GetMostPopularTeamsUseCase;
+import fontys.sem3.fanzone.logiclayer.statisticsucs.impl.GetMostPopularTeamsUseCaseImpl;
 import fontys.sem3.fanzone.repository.OrderItemRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

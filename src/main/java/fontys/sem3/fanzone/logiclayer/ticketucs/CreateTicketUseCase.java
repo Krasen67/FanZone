@@ -4,5 +4,5 @@ import fontys.sem3.fanzone.domain.ticketdto.CreateTicketRequest;
 import fontys.sem3.fanzone.domain.ticketdto.CreateTicketResponse;
 
 public interface CreateTicketUseCase {
-    public CreateTicketResponse createTicket(CreateTicketRequest createTicketRequest);
+    CreateTicketResponse createTicket(CreateTicketRequest createTicketRequest);
 }

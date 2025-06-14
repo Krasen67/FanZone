@@ -4,9 +4,6 @@ import fontys.sem3.fanzone.configuration.security.JwtTokenService;
 import fontys.sem3.fanzone.domain.authenticationdto.RefreshTokenRequest;
 import fontys.sem3.fanzone.domain.authenticationdto.RefreshTokenResponse;
 import fontys.sem3.fanzone.domain.domainclasses.UserRole;
-import fontys.sem3.fanzone.exceptions.authenticationex.InvalidCredentialsException;
-import fontys.sem3.fanzone.logiclayer.authenticationucs.RefreshTokenUseCase;
-import fontys.sem3.fanzone.repository.entities.UserEntity;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -33,11 +30,6 @@ class RefreshTokenUseCaseImplTest {
     void testGetRefreshToken() {
         RefreshTokenRequest request = RefreshTokenRequest.builder()
                 .refreshToken("refreshToken")
-                .build();
-
-        UserEntity userEntity = UserEntity.builder()
-                .id(1L)
-                .role(UserRole.CUSTOMER)
                 .build();
 
         RefreshTokenResponse expectedResponse = RefreshTokenResponse.builder()
@@ -68,12 +60,6 @@ class RefreshTokenUseCaseImplTest {
     void testGetRefreshToken_InvalidException() {
         RefreshTokenRequest request = RefreshTokenRequest.builder()
                 .refreshToken("refreshToken")
-                .build();
-
-        RefreshTokenResponse expectedResponse = RefreshTokenResponse.builder()
-                .refreshToken("refreshToken")
-                .accessToken("accessToken")
-                .role("CUSTOMER")
                 .build();
 
         when(jwtTokenService.validateToken(any(String.class))).thenReturn(true);

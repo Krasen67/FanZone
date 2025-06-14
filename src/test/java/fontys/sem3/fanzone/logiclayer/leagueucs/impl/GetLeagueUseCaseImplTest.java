@@ -45,13 +45,13 @@ class GetLeagueUseCaseImplTest {
                 .name("League 1")
                 .build();
 
-        League League2 = League.builder()
+        League secondLeague  = League.builder()
                 .id(0L)
                 .name("League 2")
                 .build();
 
         GetAllLeaguesResponse expectedResult=GetAllLeaguesResponse.builder()
-                .leagues(Arrays.asList(league, League2))
+                .leagues(Arrays.asList(league, secondLeague ))
                 .build();
 
         assertEquals(expectedResult, actualResult);

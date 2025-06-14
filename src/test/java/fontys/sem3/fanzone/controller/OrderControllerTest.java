@@ -1,14 +1,9 @@
 package fontys.sem3.fanzone.controller;
 
 import fontys.sem3.fanzone.configuration.security.JwtTokenService;
-import fontys.sem3.fanzone.domain.cartdto.AddToCartRequest;
-import fontys.sem3.fanzone.domain.cartdto.AddToCartResponse;
 import fontys.sem3.fanzone.domain.orderdto.AddOrderItemRequest;
 import fontys.sem3.fanzone.domain.orderdto.AddOrderRequest;
 import fontys.sem3.fanzone.domain.orderdto.AddOrderResponse;
-import fontys.sem3.fanzone.logiclayer.cartucs.AddToCartUseCase;
-import fontys.sem3.fanzone.logiclayer.cartucs.GetCartItemsByUserIdUseCase;
-import fontys.sem3.fanzone.logiclayer.cartucs.RemoveItemFromCartUseCase;
 import fontys.sem3.fanzone.logiclayer.orderucs.AddOrderUseCase;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -22,9 +17,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
-import static org.mockito.Mockito.verifyNoInteractions;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;

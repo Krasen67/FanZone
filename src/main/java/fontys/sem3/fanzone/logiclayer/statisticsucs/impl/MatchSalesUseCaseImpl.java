@@ -1,7 +1,7 @@
-package fontys.sem3.fanzone.logiclayer.satisitcsucs.impl;
+package fontys.sem3.fanzone.logiclayer.statisticsucs.impl;
 
 import fontys.sem3.fanzone.domain.statisticsdto.MatchSalesStatisticResponse;
-import fontys.sem3.fanzone.logiclayer.satisitcsucs.MatchSalesUseCase;
+import fontys.sem3.fanzone.logiclayer.statisticsucs.MatchSalesUseCase;
 import fontys.sem3.fanzone.repository.OrderItemRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.PageRequest;

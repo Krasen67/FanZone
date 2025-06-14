@@ -1,6 +1,7 @@
-package fontys.sem3.fanzone.logiclayer.satisitcsucs.impl;
+package fontys.sem3.fanzone.logiclayer.statisticsucs;
 
 import fontys.sem3.fanzone.domain.statisticsdto.MatchSalesStatisticResponse;
+import fontys.sem3.fanzone.logiclayer.statisticsucs.impl.MatchSalesUseCaseImpl;
 import fontys.sem3.fanzone.repository.OrderItemRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

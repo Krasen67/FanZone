@@ -3,7 +3,6 @@ package fontys.sem3.fanzone.logiclayer.authenticationucs.impl;
 import fontys.sem3.fanzone.domain.authenticationdto.ChangePasswordRequest;
 import fontys.sem3.fanzone.domain.authenticationdto.ChangePasswordResponse;
 import fontys.sem3.fanzone.exceptions.authenticationex.PasswordsNotMatching;
-import fontys.sem3.fanzone.exceptions.authenticationex.UserNotActiveException;
 import fontys.sem3.fanzone.exceptions.authenticationex.UserNotFoundException;
 import fontys.sem3.fanzone.exceptions.authenticationex.WrongPassword;
 import fontys.sem3.fanzone.logiclayer.authenticationucs.ChangePasswordUseCase;
@@ -14,7 +13,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
+
 
 @Service
 @AllArgsConstructor

@@ -47,7 +47,7 @@ class TeamControllerTest {
     private GetTeamsByLeagueUseCase getTeamsByLeagueUseCase;
 
     @Test
-    public void getTeamsByLeague() throws Exception {
+    void getTeamsByLeague() throws Exception {
         League league = League.builder()
                 .id(1L)
                 .name("La Liga")
@@ -98,7 +98,7 @@ class TeamControllerTest {
     }
 
     @Test
-    public void getTeamsById() throws Exception {
+    void getTeamsById() throws Exception {
         Team team= Team.builder()
                 .id(1L)
                 .name("Barcelona")

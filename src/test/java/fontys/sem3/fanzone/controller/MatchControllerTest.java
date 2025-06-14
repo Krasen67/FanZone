@@ -98,7 +98,7 @@ class MatchControllerTest {
     }
 
     @Test
-    public void getMatchById() throws Exception {
+    void getMatchById() throws Exception {
 
         Stadium homeStadium = Stadium.builder()
                 .id(1L)
@@ -198,7 +198,7 @@ class MatchControllerTest {
     }
 
     @Test
-    public void setGetMatchesWithoutTicketsUseCase() throws Exception {
+    void setGetMatchesWithoutTicketsUseCase() throws Exception {
 
         Stadium homeStadium = Stadium.builder()
                 .id(1L)

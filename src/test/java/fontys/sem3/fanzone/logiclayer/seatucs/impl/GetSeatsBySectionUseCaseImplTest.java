@@ -1,9 +1,7 @@
 package fontys.sem3.fanzone.logiclayer.seatucs.impl;
 
 import fontys.sem3.fanzone.domain.domainclasses.SeatSection;
-import fontys.sem3.fanzone.domain.matchdto.CreateMatchRequest;
 import fontys.sem3.fanzone.domain.seatdto.GetSeatsForAMatchBySectionResponse;
-import fontys.sem3.fanzone.logiclayer.seatucs.GetSeatsBySectionUseCase;
 import fontys.sem3.fanzone.repository.SeatRepository;
 import fontys.sem3.fanzone.repository.entities.MatchEntity;
 import fontys.sem3.fanzone.repository.entities.SeatEntity;
@@ -65,13 +63,6 @@ class GetSeatsBySectionUseCaseImplTest {
                 .stadium(awayStadium)
                 .yearFormed(1234)
                 .logoURL("http/asd")
-                .build();
-
-        CreateMatchRequest createMatchRequest=CreateMatchRequest.builder()
-                .homeTeamId(1L)
-                .awayTeamId(2L)
-                .date(LocalDate.of(2020, 1, 1))
-                .stadiumId(homeStadium.getId())
                 .build();
 
         MatchEntity matchEntity = MatchEntity.builder()

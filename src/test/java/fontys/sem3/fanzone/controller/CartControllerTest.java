@@ -8,7 +8,6 @@ import fontys.sem3.fanzone.domain.domainclasses.*;
 import fontys.sem3.fanzone.logiclayer.cartucs.AddToCartUseCase;
 import fontys.sem3.fanzone.logiclayer.cartucs.GetCartItemsByUserIdUseCase;
 import fontys.sem3.fanzone.logiclayer.cartucs.RemoveItemFromCartUseCase;
-import fontys.sem3.fanzone.repository.entities.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;

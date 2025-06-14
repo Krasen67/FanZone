@@ -39,26 +39,6 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
 
-//    @ExceptionHandler(UserWithThisUsernameAlreadyExists.class)
-//    public ResponseEntity<String> handleUserExists(UserWithThisUsernameAlreadyExists ex) {
-//        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
-//    }
-//
-//    @ExceptionHandler(InvalidCredentialsException.class)
-//    public ResponseEntity<String> handleUserExists(InvalidCredentialsException ex) {
-//        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
-//    }
-//
-//    @ExceptionHandler(UserNotFoundException.class)
-//    public ResponseEntity<String> handleUserExists(UserNotFoundException ex) {
-//        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
-//    }
-//
-//    @ExceptionHandler(UserNotActiveException.class)
-//    public ResponseEntity<String> handleUserExists(UserNotActiveException ex) {
-//        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
-//    }
-
     @ExceptionHandler({
             UserWithThisUsernameAlreadyExists.class,
             InvalidCredentialsException.class,

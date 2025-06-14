@@ -3,10 +3,7 @@ package fontys.sem3.fanzone.controller;
 
 import fontys.sem3.fanzone.configuration.security.JwtTokenService;
 import fontys.sem3.fanzone.domain.domainclasses.*;
-import fontys.sem3.fanzone.domain.ticketdto.CreateTicketRequest;
-import fontys.sem3.fanzone.domain.ticketdto.CreateTicketResponse;
 import fontys.sem3.fanzone.domain.ticketdto.GetTicketBySeatIdResponse;
-import fontys.sem3.fanzone.domain.ticketdto.UpdateTicketRequest;
 import fontys.sem3.fanzone.logiclayer.ticketucs.CreateTicketUseCase;
 import fontys.sem3.fanzone.logiclayer.ticketucs.GetTicketBySeatIdUseCase;
 import org.junit.jupiter.api.Test;
@@ -21,7 +18,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.List;
+
 
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -46,59 +43,8 @@ class TicketControllerTest {
     @MockBean
     private GetTicketBySeatIdUseCase getTicketBySeatIdUseCase;
 
-
-
-//    @Test
-//    void createTicket() throws Exception {
-//        CreateTicketRequest request = CreateTicketRequest.builder()
-//                .price(12.99)
-//                .dateTime(LocalDateTime.of(2025, 6, 15, 18, 30, 0))
-//                .matchId(1L)
-//                .build();
-//
-//        CreateTicketResponse response = CreateTicketResponse.builder()
-//                .ticketIds(List.of(1,2,3))
-//                .build();
-//
-//
-//        String token = jwtTokenService.generateAccessToken(1L, "ADMIN");
-//
-//
-//        when(createTicketUseCase.createTicket(request)).thenReturn(response);
-//
-//        mockMvc.perform(post("/tickets")
-//                        .header("Authorization", "Bearer " + token)
-//                        .contentType(APPLICATION_JSON_VALUE)
-//                        .content("""
-//                            {
-//                              "price": 12.99,
-//                              "dateTime": "2025-06-15T18:30:00",
-//                              "matchId": 1
-//                            }
-//                            """))
-//                .andDo(print())
-//                .andExpect(status().isCreated())
-////                .andExpect(header().string("Content-Type", APPLICATION_JSON_VALUE))
-//                .andExpect(content().json("""
-//                    {
-//                      "ticketIds": [1, 2, 3]
-//                    }
-//            """));
-//
-//        verify(createTicketUseCase).createTicket(eq(request));
-//        verifyNoInteractions(getTicketBySeatIdUseCase);
-//    }
-
     @Test
-    public void setGetTicketBySeatIdUseCase() throws Exception {
-        User user = User.builder()
-                .id(1L)
-                .username("test")
-                .password("test")
-                .role(UserRole.CUSTOMER)
-                .isActive(true)
-                .build();
-
+    void setGetTicketBySeatIdUseCase() throws Exception {
         Stadium homeStadium = Stadium.builder()
                 .id(1L)
                 .name("Stadium")

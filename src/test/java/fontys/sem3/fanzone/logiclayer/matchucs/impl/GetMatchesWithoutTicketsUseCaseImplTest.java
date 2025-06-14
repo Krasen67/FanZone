@@ -3,7 +3,6 @@ package fontys.sem3.fanzone.logiclayer.matchucs.impl;
 import fontys.sem3.fanzone.domain.domainclasses.Match;
 import fontys.sem3.fanzone.domain.domainclasses.Stadium;
 import fontys.sem3.fanzone.domain.domainclasses.Team;
-import fontys.sem3.fanzone.domain.matchdto.GetFiveLastMatchesResponse;
 import fontys.sem3.fanzone.domain.matchdto.GetMatchesWithoutTicketsResponse;
 import fontys.sem3.fanzone.logiclayer.converters.MatchConverter;
 import fontys.sem3.fanzone.repository.MatchRepository;

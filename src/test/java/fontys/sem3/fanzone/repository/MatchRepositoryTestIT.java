@@ -3,7 +3,6 @@ package fontys.sem3.fanzone.repository;
 import fontys.sem3.fanzone.domain.domainclasses.SeatSection;
 import fontys.sem3.fanzone.repository.entities.*;
 import jakarta.persistence.EntityManager;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,7 +12,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -32,7 +30,7 @@ class MatchRepositoryTestIT {
     private MatchRepository matchRepository;
 
     @Test
-    public void testSavingMatch() {
+    void testSavingMatch() {
         StadiumEntity homeStadium = StadiumEntity.builder()
                 .name("Stadium")
                 .location("London")
@@ -92,7 +90,7 @@ class MatchRepositoryTestIT {
     }
 
     @Test
-    public void testGetMatchById() {
+    void testGetMatchById() {
         StadiumEntity homeStadium = StadiumEntity.builder()
                 .name("Stadium")
                 .location("London")
@@ -154,7 +152,7 @@ class MatchRepositoryTestIT {
     }
 
     @Test
-    public void testFindMatchesWithoutTickets_ReturnsOnlyMatchesWithNoTickets() {
+    void testFindMatchesWithoutTickets_ReturnsOnlyMatchesWithNoTickets() {
         // Setup common test data
         StadiumEntity stadium = StadiumEntity.builder()
                 .name("Stadium")
@@ -235,7 +233,7 @@ class MatchRepositoryTestIT {
     }
 
     @Test
-    public void testGetMatchByTeamName() {
+    void testGetMatchByTeamName() {
         StadiumEntity homeStadium = StadiumEntity.builder()
                 .name("Stadium")
                 .location("London")
@@ -323,7 +321,7 @@ class MatchRepositoryTestIT {
     }
 
     @Test
-    public void testGetMatchByLeagueId() {
+    void testGetMatchByLeagueId() {
         // Setup test data
         StadiumEntity homeStadium = StadiumEntity.builder()
                 .name("Stadium 1")

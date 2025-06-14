@@ -11,16 +11,16 @@ public class JwtTokenService {
 
     @Value("${jwt.secret}")
     private String secret;
-    private final long accessTokenValidity = 1000L * 60 * 15; // 15 minutes
-    private final long refreshTokenValidity = 1000L * 60 * 60 * 24 * 7; // 7 days
+    private static final long ACCESS_TOKEN_VALIDITY = 1000L * 60 * 15; // 15 minutes
+    private static final long REFRESH_TOKEN_VALIDITY = 1000L * 60 * 60 * 24 * 7; // 7 days
 
 
     public String generateAccessToken(Long userId, String role) {
-        return createToken(userId, role, accessTokenValidity);
+        return createToken(userId, role, ACCESS_TOKEN_VALIDITY);
     }
 
     public String generateRefreshToken(Long userId, String role) {
-        return createToken(userId, role, refreshTokenValidity);
+        return createToken(userId, role, REFRESH_TOKEN_VALIDITY);
     }
 
     // Method to generate JWT token for the user using userId instead of username

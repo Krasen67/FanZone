@@ -1,7 +1,8 @@
-package fontys.sem3.fanzone.logiclayer.satisitcsucs.impl;
+package fontys.sem3.fanzone.logiclayer.statisticsucs;
 
 import fontys.sem3.fanzone.domain.domainclasses.UserRole;
 import fontys.sem3.fanzone.domain.statisticsdto.NumberOfUsersPerTypeResponse;
+import fontys.sem3.fanzone.logiclayer.statisticsucs.impl.GetNumberOfUserPerTypeUseCaseImpl;
 import fontys.sem3.fanzone.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

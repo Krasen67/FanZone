@@ -3,14 +3,12 @@ package fontys.sem3.fanzone.logiclayer.orderucs.impl;
 import fontys.sem3.fanzone.domain.orderdto.AddOrderItemRequest;
 import fontys.sem3.fanzone.domain.orderdto.AddOrderRequest;
 import fontys.sem3.fanzone.domain.orderdto.AddOrderResponse;
-import fontys.sem3.fanzone.domain.websocketsdto.NotificationMessage;
 import fontys.sem3.fanzone.exceptions.authenticationex.UserNotFoundException;
 import fontys.sem3.fanzone.logiclayer.orderucs.AddOrderUseCase;
 import fontys.sem3.fanzone.repository.*;
 import fontys.sem3.fanzone.repository.entities.*;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;

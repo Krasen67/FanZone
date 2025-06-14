@@ -40,8 +40,6 @@ public class CreateTicketUseCaseImpl implements CreateTicketUseCase {
     }
 
     private CreateTicketResponse saveTicket(CreateTicketRequest createTicketRequest) {
-        System.out.println("Looking for match with ID: " + createTicketRequest.getMatchId());
-
         MatchEntity match = matchRepository.findById(createTicketRequest.getMatchId())
                 .orElseThrow(() -> new EntityNotFoundException("Match not found"));
 
@@ -49,8 +47,6 @@ public class CreateTicketUseCaseImpl implements CreateTicketUseCase {
         generateSeatUseCase.generateSeats(createTicketRequest.getMatchId());
 
         List<SeatEntity> allSeats= seatRepository.findByMatch_Id(createTicketRequest.getMatchId());
-
-        int totalCapacity = match.getHomeTeam().getStadium().getCapacity();
 
         for(SeatEntity seat : allSeats) {
             TicketEntity ticket = TicketEntity.builder()

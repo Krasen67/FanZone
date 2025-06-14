@@ -18,6 +18,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import static org.mockito.Mockito.verify;
@@ -108,10 +109,6 @@ class AddToCartUseCaseImplTest {
                 .match(matchEntity)
                 .build();
 
-        AddToCartResponse expectedResponse = AddToCartResponse.builder()
-                .cartItemId(1L)
-                .build();
-
         CartItemEntity expectedCartItemEntity = CartItemEntity.builder()
                 .user(userEntity)
                 .ticket(ticket)
@@ -122,6 +119,8 @@ class AddToCartUseCaseImplTest {
         when(ticketRepository.findById(any(Long.class))).thenReturn(Optional.ofNullable(ticket));
 
         AddToCartResponse response = addToCartUseCase.addItemToCart(request);
+
+        assertNotNull(response);
 
         verify(cartRepository).save(eq(expectedCartItemEntity));
         verify(userRepository).findById(eq(userEntity.getId()));
