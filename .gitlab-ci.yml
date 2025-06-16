@@ -46,9 +46,6 @@ create-docker-image:
         echo "No Docker image build for this branch."
       fi
   only:
-    changes:
-      - Dockerfile
-      - .gitlab-ci.yml
-      - build.gradle
-      - settings.gradle
+    - main
+    - Development_branch
 
