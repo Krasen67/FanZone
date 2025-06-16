@@ -12,7 +12,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -74,8 +73,7 @@ class MatchRepositoryTestIT {
         MatchEntity matchEntity = MatchEntity.builder()
                 .awayTeam(awayTeamEntity)
                 .homeTeam(homeTeamEntity)
-                .date(LocalDate.of(2020, 1, 1))
-                .stadium(homeStadium)
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))                .stadium(homeStadium)
                 .build();
 
 
@@ -135,8 +133,7 @@ class MatchRepositoryTestIT {
         MatchEntity matchEntity = MatchEntity.builder()
                 .awayTeam(awayTeamEntity)
                 .homeTeam(homeTeamEntity)
-                .date(LocalDate.of(2020, 1, 1))
-                .stadium(homeStadium)
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))                .stadium(homeStadium)
                 .build();
 
         entityManager.persist(matchEntity);
@@ -148,7 +145,7 @@ class MatchRepositoryTestIT {
         assertEquals(matchEntity.getId(), found.getId());
         assertEquals("Barcelona", found.getHomeTeam().getName());
         assertEquals("PSV", found.getAwayTeam().getName());
-        assertEquals(LocalDate.of(2020, 1, 1), found.getDate());
+        assertEquals(LocalDateTime.of(2025, 7, 1, 15, 30), found.getDateAndTime());
     }
 
     @Test
@@ -190,8 +187,7 @@ class MatchRepositoryTestIT {
         MatchEntity matchWithoutTickets = MatchEntity.builder()
                 .awayTeam(awayTeam)
                 .homeTeam(homeTeam)
-                .date(LocalDate.of(2020, 1, 1))
-                .stadium(stadium)
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))                .stadium(stadium)
                 .build();
         entityManager.persist(matchWithoutTickets);
 
@@ -199,8 +195,7 @@ class MatchRepositoryTestIT {
         MatchEntity matchWithTickets = MatchEntity.builder()
                 .awayTeam(awayTeam)
                 .homeTeam(homeTeam)
-                .date(LocalDate.of(2020, 1, 2))
-                .stadium(stadium)
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))                .stadium(stadium)
                 .build();
         entityManager.persist(matchWithTickets);
 
@@ -217,7 +212,6 @@ class MatchRepositoryTestIT {
                 .match(matchWithTickets)
                 .price(30)
                 .seat(seatEntity)  // Required field
-                .dateAndTime(LocalDateTime.of(2020, 1, 2, 15, 0))  // Required field
                 .build();
         entityManager.persist(ticket);
 
@@ -278,8 +272,7 @@ class MatchRepositoryTestIT {
         MatchEntity matchEntity = MatchEntity.builder()
                 .awayTeam(awayTeamEntity)
                 .homeTeam(homeTeamEntity)
-                .date(LocalDate.of(2020, 1, 1))
-                .stadium(homeStadium)
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))                .stadium(homeStadium)
                 .build();
 
         entityManager.persist(matchEntity);
@@ -298,8 +291,7 @@ class MatchRepositoryTestIT {
         MatchEntity matchWithDifferentHomeTeam = MatchEntity.builder()
                 .awayTeam(awayTeamEntity)
                 .homeTeam(homeTeamForSecondMatch)
-                .date(LocalDate.of(2020, 1, 1))
-                .stadium(homeStadium)
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))                .stadium(homeStadium)
                 .build();
         entityManager.persist(matchWithDifferentHomeTeam);
 
@@ -394,8 +386,7 @@ class MatchRepositoryTestIT {
         MatchEntity premierLeagueMatch = MatchEntity.builder()
                 .awayTeam(manCity)
                 .homeTeam(arsenal)
-                .date(LocalDate.of(2020, 1, 1))
-                .stadium(homeStadium)
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))                .stadium(homeStadium)
                 .build();
         entityManager.persist(premierLeagueMatch);
 
@@ -403,8 +394,7 @@ class MatchRepositoryTestIT {
         MatchEntity laLigaMatch = MatchEntity.builder()
                 .awayTeam(realMadrid)
                 .homeTeam(barcelona)
-                .date(LocalDate.of(2020, 1, 2))
-                .stadium(homeStadium)
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))                .stadium(homeStadium)
                 .build();
         entityManager.persist(laLigaMatch);
 

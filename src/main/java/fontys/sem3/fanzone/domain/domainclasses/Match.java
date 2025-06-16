@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Builder
 @Data
@@ -13,9 +14,6 @@ public class Match {
     private long id;
     private Team awayTeam;
     private Team homeTeam;
-    private LocalDate date;
+    private LocalDateTime dateAndTime;
     private Stadium stadium;
-
-    @Builder.Default
-    private int capacityLimit = 100;
 }

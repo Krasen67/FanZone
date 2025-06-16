@@ -14,7 +14,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
@@ -89,7 +88,7 @@ class AddToCartUseCaseImplTest {
         MatchEntity matchEntity = MatchEntity.builder()
                 .awayTeam(awayTeamEntity)
                 .homeTeam(homeTeamEntity)
-                .date(LocalDate.of(2020, 1, 1))
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .stadium(homeStadium)
                 .build();
 
@@ -104,7 +103,6 @@ class AddToCartUseCaseImplTest {
         TicketEntity ticket = TicketEntity.builder()
                 .id(1L)
                 .price(30)
-                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .seat(seatEntity)
                 .match(matchEntity)
                 .build();

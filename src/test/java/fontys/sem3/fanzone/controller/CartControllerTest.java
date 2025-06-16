@@ -18,7 +18,6 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -139,8 +138,7 @@ class CartControllerTest {
         Match match = Match.builder()
                 .awayTeam(awayTeamEntity)
                 .homeTeam(homeTeamEntity)
-                .date(LocalDate.of(2020, 1, 1))
-                .stadium(homeStadium)
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))                 .stadium(homeStadium)
                 .build();
 
         Seat seatEntity = Seat.builder()
@@ -154,7 +152,6 @@ class CartControllerTest {
         Ticket ticket = Ticket.builder()
                 .id(1L)
                 .price(30)
-                .dateTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .seat(seatEntity)
                 .match(match)
                 .build();
@@ -180,69 +177,67 @@ class CartControllerTest {
                 .andExpect(status().isOk())  // Changed from isCreated() to isOk()
                 .andExpect(header().string("Content-Type", APPLICATION_JSON_VALUE))
                 .andExpect(content().json("""
-            {
-              "cartItems": [
                 {
-                  "id": 1,
-                  "ticket": {
-                    "id": 1,
-                    "price": 30,
-                    "dateTime": "2025-07-01T15:30:00",
-                    "seat": {
+                  "cartItems": [
+                    {
                       "id": 1,
-                      "label": "label",
-                      "available": true,
-                      "matchId": 0,
-                      "seatSection": "EAST"
-                    },
-                    "match": {
-                      "awayTeam": {
-                        "id": 2,
-                        "name": "PSV",
-                        "abbreviation": "PSV",
-                        "yearFormed": 1234,
-                        "logoURL": "http/asd",
-                        "stadium": {
+                      "ticket": {
+                        "id": 1,
+                        "price": 30,
+                        "seat": {
                           "id": 1,
-                          "name": "Stadium",
-                          "location": "London",
-                          "capacity": 1234
+                          "label": "label",
+                          "available": true,
+                          "matchId": 0,
+                          "seatSection": "EAST"
+                        },
+                        "match": {
+                          "awayTeam": {
+                            "id": 2,
+                            "name": "PSV",
+                            "abbreviation": "PSV",
+                            "yearFormed": 1234,
+                            "logoURL": "http/asd",
+                            "stadium": {
+                              "id": 1,
+                              "name": "Stadium",
+                              "location": "London",
+                              "capacity": 1234
+                            }
+                          },
+                          "homeTeam": {
+                            "id": 1,
+                            "name": "Barcelona",
+                            "abbreviation": "BAR",
+                            "yearFormed": 1234,
+                            "logoURL": "http/asd",
+                            "stadium": {
+                              "id": 1,
+                              "name": "Stadium",
+                              "location": "London",
+                              "capacity": 1234
+                            }
+                          },
+                          "dateAndTime": "2025-07-01T15:30:00",
+                          "stadium": {
+                            "id": 1,
+                            "name": "Stadium",
+                            "location": "London",
+                            "capacity": 1234
+                          }
                         }
                       },
-                      "homeTeam": {
+                      "user": {
                         "id": 1,
-                        "name": "Barcelona",
-                        "abbreviation": "BAR",
-                        "yearFormed": 1234,
-                        "logoURL": "http/asd",
-                        "stadium": {
-                          "id": 1,
-                          "name": "Stadium",
-                          "location": "London",
-                          "capacity": 1234
-                        }
-                      },
-                      "date": "2020-01-01",
-                      "stadium": {
-                        "id": 1,
-                        "name": "Stadium",
-                        "location": "London",
-                        "capacity": 1234
-                      },
-                      "capacityLimit": 100
+                        "username": "test",
+                        "password": "test",
+                        "role": "CUSTOMER",
+                        "active": true
+                      }
                     }
-                  },
-                  "user": {
-                    "id": 1,
-                    "username": "test",
-                    "password": "test",
-                    "role": "CUSTOMER",
-                    "active": true
-                  }
+                  ]
                 }
-              ]
-            }
-            """));
+                """));
 
         // Verify
         verify(getCartItemsByUserIdUseCase).getCartItemsByUserId(user.getId());

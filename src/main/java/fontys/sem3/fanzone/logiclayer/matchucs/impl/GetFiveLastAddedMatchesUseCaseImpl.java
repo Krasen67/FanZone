@@ -19,7 +19,7 @@ public class GetFiveLastAddedMatchesUseCaseImpl implements GetFiveLastAddedMatch
 
     @Override
     public GetFiveLastMatchesResponse getFiveLastMatches() {
-        List<MatchEntity> matchEntities = matchRepository.findTop5ByOrderByIdDesc();
+        List<MatchEntity> matchEntities = matchRepository.findTop5UpcomingMatchesWithAvailableSeats();
 
         return GetFiveLastMatchesResponse.builder()
                 .matches(matchConverter.convertMatches(matchEntities))

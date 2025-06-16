@@ -14,7 +14,7 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.mockito.Mockito.*;
@@ -61,7 +61,7 @@ class MatchControllerTest {
                 .awayTeamId(1L)
                 .homeTeamId(2L)
                 .stadiumId(2L)
-                .date(LocalDate.parse("2026-02-24"))
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .build();
 
         CreateMatchResponse createMatchResponse = CreateMatchResponse.builder()
@@ -82,7 +82,7 @@ class MatchControllerTest {
                           "awayTeamId": 1,
                           "homeTeamId": "2",
                           "stadiumId": "2",
-                          "date": "2026-02-24"
+                          "dateAndTime": "2025-07-01T15:30:00"
                         }
                     """))
                 .andDo(print())
@@ -137,7 +137,7 @@ class MatchControllerTest {
                 .awayTeam(awayTeam)
                 .homeTeam(homeTeam)
                 .stadium(homeTeam.getStadium())
-                .date(LocalDate.parse("2026-02-24"))
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .build();
 
         GetMatchByIdResponse response = GetMatchByIdResponse.builder()
@@ -187,7 +187,7 @@ class MatchControllerTest {
                       "location": "homeStadium",
                       "capacity": 123
                     },
-                    "date": "2026-02-24"
+                    "dateAndTime": "2025-07-01T15:30:00"
                   }
                 }
                 """));
@@ -237,7 +237,7 @@ class MatchControllerTest {
                 .awayTeam(awayTeam)
                 .homeTeam(homeTeam)
                 .stadium(homeTeam.getStadium())
-                .date(LocalDate.parse("2026-02-24"))
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .build();
 
         GetMatchesWithoutTicketsResponse response = GetMatchesWithoutTicketsResponse.builder()
@@ -288,8 +288,7 @@ class MatchControllerTest {
                     "location": "homeStadium",
                     "capacity": 123
                   },
-                  "date": "2026-02-24",
-                  "capacityLimit": 100
+                  "dateAndTime": "2025-07-01T15:30:00"
                 }
               ]
             }
@@ -325,7 +324,7 @@ class MatchControllerTest {
                 .homeTeam(team)
                 .awayTeam(team)
                 .stadium(stadium)
-                .date(LocalDate.parse("2023-12-31"))
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .build();
 
         GetMatchByTeamNameResponse response = GetMatchByTeamNameResponse.builder()
@@ -382,7 +381,7 @@ class MatchControllerTest {
                                 "location": "Test Location",
                                 "capacity": 10000
                             },
-                            "date": "2023-12-31"
+                            "dateAndTime": "2025-07-01T15:30:00"
                         }]
                     }
                     """));
@@ -422,7 +421,7 @@ class MatchControllerTest {
                 .homeTeam(team1)
                 .awayTeam(team2)
                 .stadium(stadium)
-                .date(LocalDate.parse("2023-11-15"))
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .build();
 
         GetMatchesByLeagueIdResponse response = GetMatchesByLeagueIdResponse.builder()
@@ -471,7 +470,7 @@ class MatchControllerTest {
                             "location": "League Location",
                             "capacity": 50000
                         },
-                        "date": "2023-11-15"
+                        "dateAndTime": "2025-07-01T15:30:00"
                     }]
                 }
                 """));
@@ -512,7 +511,7 @@ class MatchControllerTest {
                 .homeTeam(team1)
                 .awayTeam(team2)
                 .stadium(stadium)
-                .date(LocalDate.parse("2023-10-01"))
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .build();
 
         Match match2 = Match.builder()
@@ -520,7 +519,7 @@ class MatchControllerTest {
                 .homeTeam(team2)
                 .awayTeam(team1)
                 .stadium(stadium)
-                .date(LocalDate.parse("2023-10-02"))
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .build();
 
         GetFiveLastMatchesResponse response = GetFiveLastMatchesResponse.builder()
@@ -570,7 +569,7 @@ class MatchControllerTest {
                                 "location": "Recent City",
                                 "capacity": 25000
                             },
-                            "date": "2023-10-01"
+                            "dateAndTime": "2025-07-01T15:30:00"
                         },
                         {
                             "id": 2,
@@ -606,7 +605,7 @@ class MatchControllerTest {
                                 "location": "Recent City",
                                 "capacity": 25000
                             },
-                            "date": "2023-10-02"
+                            "dateAndTime": "2025-07-01T15:30:00"
                         }
                     ]
                 }

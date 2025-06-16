@@ -16,7 +16,6 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 
@@ -80,7 +79,7 @@ class TicketControllerTest {
         Match match = Match.builder()
                 .awayTeam(awayTeamEntity)
                 .homeTeam(homeTeamEntity)
-                .date(LocalDate.of(2020, 1, 1))
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .stadium(homeStadium)
                 .build();
 
@@ -95,7 +94,6 @@ class TicketControllerTest {
         Ticket ticket = Ticket.builder()
                 .id(1L)
                 .price(30)
-                .dateTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .seat(seatEntity)
                 .match(match)
                 .build();
@@ -122,7 +120,6 @@ class TicketControllerTest {
                   "ticket": {
                     "id": 1,
                     "price": 30.0,
-                    "dateTime": "2025-07-01T15:30:00",
                     "seat": {
                       "id": 1,
                       "label": "label",

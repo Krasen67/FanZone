@@ -79,8 +79,7 @@ class OrderRepositoryIT {
         MatchEntity matchEntity = MatchEntity.builder()
                 .awayTeam(awayTeamEntity)
                 .homeTeam(homeTeamEntity)
-                .date(LocalDate.of(2020, 1, 1))
-                .stadium(homeStadium)
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))                .stadium(homeStadium)
                 .build();
         entityManager.persist(matchEntity);
 
@@ -94,7 +93,6 @@ class OrderRepositoryIT {
 
         TicketEntity ticket = TicketEntity.builder()
                 .price(30)
-                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .seat(seatEntity)
                 .match(matchEntity)
                 .build();

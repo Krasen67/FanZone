@@ -42,7 +42,7 @@ public class CreateMatchUseCaseImpl implements CreateMatchUseCase {
         MatchEntity matchEntity=MatchEntity.builder()
                 .awayTeam(awayTeam.get())
                 .homeTeam(homeTeam.get())
-                .date(request.getDate())
+                .dateAndTime(request.getDateAndTime())
                 .stadium(stadium.get())
                 .build();
 

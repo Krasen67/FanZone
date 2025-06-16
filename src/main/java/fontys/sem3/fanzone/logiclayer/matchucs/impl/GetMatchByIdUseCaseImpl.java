@@ -64,7 +64,7 @@ public class GetMatchByIdUseCaseImpl implements GetMatchByIdUseCase {
                 .homeTeam(homeTeam)
                 .awayTeam(awayTeam)
                 .stadium(homeStadium)
-                .date(matchEntity.getDate())
+                .dateAndTime(matchEntity.getDateAndTime())
                 .build();
     }
 }

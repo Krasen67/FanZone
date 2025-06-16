@@ -30,10 +30,6 @@ public class TicketEntity {
     private double price;
 
     @NotNull
-    @Column(name = "date_and_time")
-    private LocalDateTime dateAndTime;
-
-    @NotNull
     @OneToOne
     @JoinColumn(name = "seat_id")
     private SeatEntity seat;

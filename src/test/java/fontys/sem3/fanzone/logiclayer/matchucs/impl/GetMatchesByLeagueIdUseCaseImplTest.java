@@ -19,7 +19,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -84,7 +84,7 @@ class GetMatchesByLeagueIdUseCaseImplTest {
         MatchEntity matchEntity = MatchEntity.builder()
                 .awayTeam(awayTeamEntity)
                 .homeTeam(homeTeamEntity)
-                .date(LocalDate.of(2020, 1, 1))
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .stadium(homeStadiumEntity)
                 .build();
 
@@ -123,7 +123,7 @@ class GetMatchesByLeagueIdUseCaseImplTest {
         Match match= Match.builder()
                 .awayTeam(awayTeam)
                 .homeTeam(homeTeam)
-                .date(LocalDate.of(2020, 1, 1))
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .stadium(homeStadium)
                 .build();
 

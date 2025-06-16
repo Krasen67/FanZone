@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Data
 @Builder
@@ -33,8 +34,8 @@ public class MatchEntity {
     private TeamEntity homeTeam;
 
     @NotNull
-    @Column(name = "date")
-    private LocalDate date;
+    @Column(name = "date_and_time")
+    private LocalDateTime dateAndTime;
 
     @NotNull
     @ManyToOne(fetch = FetchType.EAGER)

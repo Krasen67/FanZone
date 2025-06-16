@@ -34,7 +34,6 @@ public class GetTicketBySeatIdUseCaseImpl implements GetTicketBySeatIdUseCase {
 
         return Ticket.builder()
                 .id(ticketEntity.getId())
-                .dateTime(ticketEntity.getDateAndTime())
                 .seat(seat)
                 .price(ticketEntity.getPrice())
                 .build();

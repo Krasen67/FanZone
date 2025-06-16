@@ -2,7 +2,6 @@
 CREATE TABLE ticket (
                         id BIGINT PRIMARY KEY AUTO_INCREMENT,  -- Primary key for the ticket
                         price DOUBLE NOT NULL,                  -- Ticket price
-                        date_and_time DATETIME NOT NULL,       -- Date and time of the match or event
                         seat_id BIGINT NOT NULL,
                         match_id BIGINT NOT NULL
 );

@@ -21,8 +21,11 @@ public interface MatchRepository extends JpaRepository<MatchEntity, Long> {
     Page<MatchEntity> findByLeagueId(Long leagueId,Pageable pageable);
     @Query("SELECT DISTINCT m FROM MatchEntity m " +
             "WHERE EXISTS (SELECT s FROM SeatEntity s WHERE s.match = m AND s.isAvailable = true) " +
-            "AND m.id IN (SELECT DISTINCT t.match.id FROM TicketEntity t WHERE t.dateAndTime > CURRENT_TIMESTAMP)")
+            "AND m.dateAndTime > CURRENT_TIMESTAMP")
     Page<MatchEntity> findUpcomingMatchesWithAvailableSeats(Pageable pageable);
-    List<MatchEntity> findTop5ByOrderByIdDesc();
-
+    @Query("SELECT DISTINCT m FROM MatchEntity m " +
+            "WHERE EXISTS (SELECT s FROM SeatEntity s WHERE s.match = m AND s.isAvailable = true) " +
+            "AND m.dateAndTime > CURRENT_TIMESTAMP " +
+            "ORDER BY m.id DESC")
+    List<MatchEntity> findTop5UpcomingMatchesWithAvailableSeats();
 }

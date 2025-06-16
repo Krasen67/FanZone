@@ -16,7 +16,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -50,7 +49,6 @@ class CreateTicketUseCaseImplTest {
     void createTicket() {
         CreateTicketRequest createTicketRequest = CreateTicketRequest.builder()
                 .price(12.99)
-                .dateTime(LocalDateTime.now())
                 .matchId(1L)
                 .build();
 
@@ -83,7 +81,7 @@ class CreateTicketUseCaseImplTest {
                 .id(1L)
                 .awayTeam(awayTeam)
                 .homeTeam(homeTeam)
-                .date(LocalDate.of(2020, 1, 1))
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .stadium(stadium)
                 .build();
 
@@ -97,7 +95,6 @@ class CreateTicketUseCaseImplTest {
 
         TicketEntity expectedTicketEntity = TicketEntity.builder()
                 .price(createTicketRequest.getPrice())
-                .dateAndTime(createTicketRequest.getDateTime())
                 .match(matchEntity)
                 .seat(seatEntity)
                 .build();

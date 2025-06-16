@@ -8,6 +8,8 @@ import lombok.Data;
 
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 @AllArgsConstructor
 @Data
 @Builder
@@ -18,9 +20,9 @@ public class CreateMatchRequest {
     @NotNull(message = "Home team cannot be empty")
     private Long homeTeamId;
 
+    @NotNull(message = "Date and time cannot be empty")
     @Future(message = "Date must be in the future")
-    @NotNull(message = "Date is required")
-    private LocalDate date;
+    private LocalDateTime dateAndTime;
 
     @NotNull(message = "Stadium cannot be empty")
     private Long stadiumId;

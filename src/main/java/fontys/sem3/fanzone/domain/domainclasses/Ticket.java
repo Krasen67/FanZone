@@ -15,7 +15,6 @@ import java.time.LocalDateTime;
 public class Ticket {
     private long id;
     private double price;
-    private LocalDateTime dateTime;
     private Seat seat;
     private Match match;
 }

@@ -11,7 +11,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @ExtendWith(SpringExtension.class)
@@ -78,8 +77,7 @@ class TicketRepositoryTestIT {
         MatchEntity matchEntity = MatchEntity.builder()
                 .awayTeam(awayTeamEntity)
                 .homeTeam(homeTeamEntity)
-                .date(LocalDate.of(2020, 1, 1))
-                .stadium(homeStadium)
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))                .stadium(homeStadium)
                 .build();
         entityManager.persist(matchEntity);
 
@@ -93,7 +91,6 @@ class TicketRepositoryTestIT {
 
         TicketEntity ticket = new TicketEntity();
         ticket.setPrice(12.99);
-        ticket.setDateAndTime(LocalDateTime.now());
         ticket.setSeat(seatEntity);
         ticket.setMatch(matchEntity);
 
@@ -104,7 +101,6 @@ class TicketRepositoryTestIT {
         Assertions.assertNotNull(found);
         Assertions.assertEquals(savedTicket.getId(), found.getId());
         Assertions.assertEquals(12.99, found.getPrice());
-        Assertions.assertEquals(savedTicket.getDateAndTime(), found.getDateAndTime());
         Assertions.assertEquals(savedTicket.getMatch().getId(), found.getMatch().getId());
         Assertions.assertEquals(savedTicket.getSeat().getId(), found.getSeat().getId());
     }
@@ -163,8 +159,7 @@ class TicketRepositoryTestIT {
         MatchEntity matchEntity = MatchEntity.builder()
                 .awayTeam(awayTeamEntity)
                 .homeTeam(homeTeamEntity)
-                .date(LocalDate.of(2020, 1, 1))
-                .stadium(homeStadium)
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))                .stadium(homeStadium)
                 .build();
         entityManager.persist(matchEntity);
 
@@ -178,7 +173,6 @@ class TicketRepositoryTestIT {
 
         TicketEntity ticket = new TicketEntity();
         ticket.setPrice(12.99);
-        ticket.setDateAndTime(LocalDateTime.now());
         ticket.setSeat(seatEntity);
         ticket.setMatch(matchEntity);
 

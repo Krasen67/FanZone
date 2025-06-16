@@ -15,7 +15,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -74,7 +74,7 @@ class GetFiveLastAddedMatchesUseCaseImplTest {
         MatchEntity matchEntity = MatchEntity.builder()
                 .awayTeam(awayTeamEntity)
                 .homeTeam(homeTeamEntity)
-                .date(LocalDate.of(2020, 1, 1))
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .stadium(homeStadiumEntity)
                 .build();
 
@@ -113,11 +113,11 @@ class GetFiveLastAddedMatchesUseCaseImplTest {
         Match match= Match.builder()
                 .awayTeam(awayTeam)
                 .homeTeam(homeTeam)
-                .date(LocalDate.of(2020, 1, 1))
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .stadium(homeStadium)
                 .build();
 
-        when(matchRepository.findTop5ByOrderByIdDesc()).thenReturn(List.of(matchEntity));
+        when(matchRepository.findTop5UpcomingMatchesWithAvailableSeats()).thenReturn(List.of(matchEntity));
         when(matchConverter.convertMatches(anyList())).thenReturn(List.of(match));
 
         GetFiveLastMatchesResponse response = useCase.getFiveLastMatches();
@@ -126,16 +126,16 @@ class GetFiveLastAddedMatchesUseCaseImplTest {
         assertEquals(match.getId(), response.getMatches().get(0).getId());
         assertEquals(match.getHomeTeam().getName(), response.getMatches().get(0).getHomeTeam().getName());
         assertEquals(match.getAwayTeam().getName(), response.getMatches().get(0).getAwayTeam().getName());
-        assertEquals(match.getDate(), response.getMatches().get(0).getDate());
+        assertEquals(match.getDateAndTime(), response.getMatches().get(0).getDateAndTime());
 
-        verify(matchRepository).findTop5ByOrderByIdDesc();
+        verify(matchRepository).findTop5UpcomingMatchesWithAvailableSeats();
         verify(matchConverter).convertMatches(eq(List.of(matchEntity)));
     }
 
     @Test
     void getFiveLastAddedMatches_whenEmpty() {
         // Mock repository to return empty list
-        when(matchRepository.findTop5ByOrderByIdDesc()).thenReturn(List.of());
+        when(matchRepository.findTop5UpcomingMatchesWithAvailableSeats()).thenReturn(List.of());
 
         // Mock converter to return empty list when called with empty list
         when(matchConverter.convertMatches(anyList())).thenReturn(List.of());
@@ -147,7 +147,7 @@ class GetFiveLastAddedMatchesUseCaseImplTest {
         assertEquals(0, response.getMatches().size());
 
         // Verify interactions
-        verify(matchRepository).findTop5ByOrderByIdDesc();
+        verify(matchRepository).findTop5UpcomingMatchesWithAvailableSeats();
         verify(matchConverter).convertMatches(eq(List.of()));
     }
 

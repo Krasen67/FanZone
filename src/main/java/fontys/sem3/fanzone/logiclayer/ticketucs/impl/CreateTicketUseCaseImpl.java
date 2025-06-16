@@ -51,7 +51,6 @@ public class CreateTicketUseCaseImpl implements CreateTicketUseCase {
         for(SeatEntity seat : allSeats) {
             TicketEntity ticket = TicketEntity.builder()
                     .price(createTicketRequest.getPrice())
-                    .dateAndTime(createTicketRequest.getDateTime())
                     .seat(seat)
                     .match(match)
                     .build();

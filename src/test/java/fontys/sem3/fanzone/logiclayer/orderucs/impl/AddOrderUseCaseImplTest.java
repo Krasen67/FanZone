@@ -94,7 +94,7 @@ class AddOrderUseCaseImplTest {
         MatchEntity match = MatchEntity.builder()
                 .awayTeam(awayTeam)
                 .homeTeam(homeTeam)
-                .date(LocalDate.of(2025, 7, 1))
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .stadium(stadium)
                 .build();
 
@@ -109,7 +109,6 @@ class AddOrderUseCaseImplTest {
         TicketEntity ticket = TicketEntity.builder()
                 .id(1L)
                 .price(30)
-                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .seat(seat)
                 .match(match)
                 .build();

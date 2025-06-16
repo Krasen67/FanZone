@@ -15,7 +15,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -73,7 +73,7 @@ class GetMatchesWithoutTicketsUseCaseImplTest {
         MatchEntity matchEntity = MatchEntity.builder()
                 .awayTeam(awayTeamEntity)
                 .homeTeam(homeTeamEntity)
-                .date(LocalDate.of(2020, 1, 1))
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .stadium(homeStadiumEntity)
                 .build();
 
@@ -112,7 +112,7 @@ class GetMatchesWithoutTicketsUseCaseImplTest {
         Match match= Match.builder()
                 .awayTeam(awayTeam)
                 .homeTeam(homeTeam)
-                .date(LocalDate.of(2020, 1, 1))
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .stadium(homeStadium)
                 .build();
 
@@ -125,7 +125,7 @@ class GetMatchesWithoutTicketsUseCaseImplTest {
         assertEquals(match.getId(), response.getMatches().get(0).getId());
         assertEquals(match.getHomeTeam().getName(), response.getMatches().get(0).getHomeTeam().getName());
         assertEquals(match.getAwayTeam().getName(), response.getMatches().get(0).getAwayTeam().getName());
-        assertEquals(match.getDate(), response.getMatches().get(0).getDate());
+        assertEquals(match.getDateAndTime(), response.getMatches().get(0).getDateAndTime());
 
         verify(matchRepository).findMatchesWithoutTickets();
         verify(matchConverter).convertMatches(eq(List.of(matchEntity)));

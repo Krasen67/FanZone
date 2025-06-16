@@ -57,7 +57,6 @@ public class GetCartItemsByUserIdUseCaseImpl implements GetCartItemsByUserIdUseC
                 .id(ticketEntity.getId())
                 .price(ticketEntity.getPrice())
                 .seat(convertSeat(ticketEntity.getSeat()))
-                .dateTime(ticketEntity.getDateAndTime())
                 .match(convertMatch(ticketEntity.getMatch()))
                 .build();
     }
@@ -80,7 +79,7 @@ public class GetCartItemsByUserIdUseCaseImpl implements GetCartItemsByUserIdUseC
                 .homeTeam(convertTeam(matchEntity.getHomeTeam()))
                 .awayTeam(convertTeam(matchEntity.getAwayTeam()))
                 .stadium(convertStadium(matchEntity.getStadium()))
-                .date(matchEntity.getDate())
+                .dateAndTime(matchEntity.getDateAndTime())
                 .build();
     }
 

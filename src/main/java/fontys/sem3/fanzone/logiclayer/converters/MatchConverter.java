@@ -21,7 +21,7 @@ public class MatchConverter {
                     .id(matchEntity.getId())
                     .awayTeam(convertTeam(matchEntity.getAwayTeam()))
                     .homeTeam(convertTeam(matchEntity.getHomeTeam()))
-                    .date(matchEntity.getDate())
+                    .dateAndTime(matchEntity.getDateAndTime())
                     .stadium(convertTeam(matchEntity.getHomeTeam()).getStadium())
                     .build();
 

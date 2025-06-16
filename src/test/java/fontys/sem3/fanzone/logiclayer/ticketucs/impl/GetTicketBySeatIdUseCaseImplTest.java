@@ -10,7 +10,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -66,8 +65,7 @@ class GetTicketBySeatIdUseCaseImplTest {
                 .id(1L)
                 .awayTeam(awayTeamEntity)
                 .homeTeam(homeTeamEntity)
-                .date(LocalDate.of(2020, 1, 1))
-                .stadium(homeStadium)
+                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))                .stadium(homeStadium)
                 .build();
 
         SeatEntity seatEntity = SeatEntity.builder()
@@ -81,7 +79,6 @@ class GetTicketBySeatIdUseCaseImplTest {
         TicketEntity ticket = TicketEntity.builder()
                 .id(1L)
                 .price(30)
-                .dateAndTime(LocalDateTime.of(2025, 7, 1, 15, 30))
                 .seat(seatEntity)
                 .match(matchEntity)
                 .build();
@@ -92,7 +89,6 @@ class GetTicketBySeatIdUseCaseImplTest {
 
         assertNotNull(response);
         assertEquals(ticket.getId(), response.getTicket().getId());
-        assertEquals(ticket.getDateAndTime(), response.getTicket().getDateTime());
         assertEquals(ticket.getPrice(), response.getTicket().getPrice());
 
 
