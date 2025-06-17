@@ -8,4 +8,5 @@ import java.util.List;
 public interface CartRepository extends JpaRepository<CartItemEntity,Long> {
     List<CartItemEntity> findByUser_Id(Long userId);
     void deleteByUser_IdAndTicket_Id(Long userId, Long ticketId);
+    boolean existsByUser_IdAndTicket_Id(Long userId, Long ticketId);
 }

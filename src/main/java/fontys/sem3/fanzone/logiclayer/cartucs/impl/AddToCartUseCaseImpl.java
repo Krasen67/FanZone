@@ -2,13 +2,13 @@ package fontys.sem3.fanzone.logiclayer.cartucs.impl;
 
 import fontys.sem3.fanzone.domain.cartdto.AddToCartRequest;
 import fontys.sem3.fanzone.domain.cartdto.AddToCartResponse;
+import fontys.sem3.fanzone.exceptions.ItemAlreadyInCart;
 import fontys.sem3.fanzone.logiclayer.cartucs.AddToCartUseCase;
 import fontys.sem3.fanzone.repository.CartRepository;
 import fontys.sem3.fanzone.repository.TicketRepository;
 import fontys.sem3.fanzone.repository.UserRepository;
-import fontys.sem3.fanzone.repository.entities.CartItemEntity;
-import fontys.sem3.fanzone.repository.entities.TicketEntity;
-import fontys.sem3.fanzone.repository.entities.UserEntity;
+import fontys.sem3.fanzone.repository.entities.*;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -27,6 +27,24 @@ public class AddToCartUseCaseImpl implements AddToCartUseCase {
     @Transactional
     @Override
     public AddToCartResponse addItemToCart(AddToCartRequest request) {
+
+        if(cartRepository.existsByUser_IdAndTicket_Id(request.getUserId(), request.getTicketId())) {
+
+            TicketEntity ticket = ticketRepository.findById(request.getTicketId())
+                    .orElseThrow(() -> new EntityNotFoundException("Ticket not found"));
+
+            SeatEntity seat = ticket.getSeat();
+            MatchEntity match = ticket.getMatch();
+
+            throw new ItemAlreadyInCart(
+                    String.format("Seat %s for %s vs %s is already in your cart",
+                            seat.getSeatLabel(),
+                            match.getHomeTeam().getName(),
+                            match.getAwayTeam().getName())
+            );
+        }
+
+
        CartItemEntity savedCartItem = cartRepository.save(convertToCartEntity(request));
 
        return AddToCartResponse.builder()

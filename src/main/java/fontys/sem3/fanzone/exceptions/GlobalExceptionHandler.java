@@ -45,7 +45,8 @@ public class GlobalExceptionHandler {
             UserNotFoundException.class,
             UserNotActiveException.class,
             PasswordsNotMatching.class,
-            WrongPassword.class
+            WrongPassword.class,
+            ItemAlreadyInCart.class
     })
     public ResponseEntity<Map<String, String>> handleCustomExceptions(RuntimeException ex) {
         Map<String, String> errorResponse = new HashMap<>();
