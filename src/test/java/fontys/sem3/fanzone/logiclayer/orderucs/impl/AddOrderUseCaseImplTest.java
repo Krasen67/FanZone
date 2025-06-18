@@ -53,7 +53,6 @@ class AddOrderUseCaseImplTest {
                 .build();
 
         AddOrderRequest request = AddOrderRequest.builder()
-                .userId(1L)
                 .orderedItems(List.of(orderItemRequest))
                 .date(LocalDate.now()) // Required for order creation
                 .build();
@@ -131,7 +130,7 @@ class AddOrderUseCaseImplTest {
         doNothing().when(cartRepository).deleteByUser_IdAndTicket_Id(any(Long.class), any(Long.class));
         when(orderItemRepository.saveAll(any())).thenReturn(List.of(orderItem));
 
-        AddOrderResponse response = addOrderUseCase.addOrder(request);
+        AddOrderResponse response = addOrderUseCase.addOrder(userEntity.getId(),request);
 
         assertNotNull(response);
         assertEquals(100L, response.getOrderId());

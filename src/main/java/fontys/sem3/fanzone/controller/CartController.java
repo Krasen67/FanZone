@@ -14,6 +14,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
+
 @RestController
 @RequestMapping("cart")
 @RolesAllowed("CUSTOMER")
@@ -23,18 +25,23 @@ public class CartController {
     private final RemoveItemFromCartUseCase removeItemFromCartUseCase;
     private final GetCartItemsByUserIdUseCase getCartItemsByUserIdUseCase;
 
-    @GetMapping("/{userId}")
-    public ResponseEntity<GetCartItemsByUserIdResponse> getCartItemsByUserId(@PathVariable Long userId) {
+    @GetMapping("/my-cart")
+    public ResponseEntity<GetCartItemsByUserIdResponse> getCartItemsByUserId(Principal principal) {
+        Long userId = Long.parseLong(principal.getName());
         return ResponseEntity.ok(getCartItemsByUserIdUseCase.getCartItemsByUserId(userId));
     }
     @PostMapping
-    public ResponseEntity<AddToCartResponse> addItemToCart(@RequestBody @Valid AddToCartRequest addToCartRequest) {
-        AddToCartResponse response  = addToCartUseCase.addItemToCart(addToCartRequest);
+    public ResponseEntity<AddToCartResponse> addItemToCart(@RequestBody @Valid AddToCartRequest addToCartRequest, Principal principal) {
+        Long userId = Long.parseLong(principal.getName());
+
+        AddToCartResponse response = addToCartUseCase.addItemToCart(addToCartRequest,userId);
+
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
     @DeleteMapping
-    public ResponseEntity<Void> removeItemFromCart(@RequestBody @Valid RemoveFromCartRequest request) {
-        removeItemFromCartUseCase.removeItemFromCart(request);
+    public ResponseEntity<Void> removeItemFromCart(@RequestBody @Valid RemoveFromCartRequest request, Principal principal) {
+        Long userId = Long.parseLong(principal.getName());
+        removeItemFromCartUseCase.removeItemFromCart(request, userId);
         return ResponseEntity.noContent().build();
     }
 }

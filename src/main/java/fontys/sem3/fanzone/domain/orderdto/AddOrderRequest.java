@@ -13,7 +13,6 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AddOrderRequest {
-    private Long userId;
     private LocalDate date;
     private List<AddOrderItemRequest> orderedItems;
 }

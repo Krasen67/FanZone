@@ -26,6 +26,7 @@ public interface MatchRepository extends JpaRepository<MatchEntity, Long> {
     @Query("SELECT DISTINCT m FROM MatchEntity m " +
             "WHERE EXISTS (SELECT s FROM SeatEntity s WHERE s.match = m AND s.isAvailable = true) " +
             "AND m.dateAndTime > CURRENT_TIMESTAMP " +
-            "ORDER BY m.id DESC")
+            "ORDER BY m.id DESC " +
+            "LIMIT 5")
     List<MatchEntity> findTop5UpcomingMatchesWithAvailableSeats();
 }

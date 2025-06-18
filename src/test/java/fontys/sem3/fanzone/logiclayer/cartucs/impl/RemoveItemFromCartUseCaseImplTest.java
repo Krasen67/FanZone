@@ -23,14 +23,12 @@ class RemoveItemFromCartUseCaseImplTest {
     void removeItemFromCartUseCase() {
         RemoveFromCartRequest request = RemoveFromCartRequest.builder()
                 .ticketId(1L)
-                .userId(1L)
                 .build();
 
-        removeItemFromCartUseCase.removeItemFromCart(request);
+        Long userId = 1L;
 
-        verify(cartRepository).deleteByUser_IdAndTicket_Id(
-                request.getUserId(),
-                request.getTicketId()
-        );
+        removeItemFromCartUseCase.removeItemFromCart(request,userId);
+
+        verify(cartRepository).deleteByUser_IdAndTicket_Id(request.getTicketId(),userId);
     }
 }

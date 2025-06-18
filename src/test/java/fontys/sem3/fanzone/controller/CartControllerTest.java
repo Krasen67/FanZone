@@ -55,9 +55,10 @@ class CartControllerTest {
 
         // Arrange
         AddToCartRequest request = AddToCartRequest.builder()
-                .userId(1L)
                 .ticketId(1L)
                 .build();
+
+        Long userId = 1L;
 
         AddToCartResponse response = AddToCartResponse.builder()
                 .cartItemId(1L)
@@ -65,14 +66,13 @@ class CartControllerTest {
 
         String token = jwtTokenService.generateAccessToken(1L, "CUSTOMER");
 
-        when(addToCartUseCase.addItemToCart(request)).thenReturn(response);
+        when(addToCartUseCase.addItemToCart(request,userId)).thenReturn(response);
 
         mockMvc.perform(post("/cart")
                         .header("Authorization", "Bearer " + token)
                         .contentType(APPLICATION_JSON_VALUE)
                         .content("""
                         {
-                          "userId": 1,
                           "ticketId": 1
                         }
                     """))
@@ -86,7 +86,7 @@ class CartControllerTest {
             """));
 
         // Verify
-        verify(addToCartUseCase).addItemToCart(request);
+        verify(addToCartUseCase).addItemToCart(request,userId);
         verifyNoInteractions(removeItemFromCartUseCase);
         verifyNoInteractions(getCartItemsByUserIdUseCase);
     }
@@ -170,7 +170,7 @@ class CartControllerTest {
 
         when(getCartItemsByUserIdUseCase.getCartItemsByUserId(user.getId())).thenReturn(response);
 
-        mockMvc.perform(get("/cart/" + user.getId())
+        mockMvc.perform(get("/cart/my-cart")
                         .header("Authorization", "Bearer " + token)
                         .contentType(APPLICATION_JSON_VALUE))
                 .andDo(print())

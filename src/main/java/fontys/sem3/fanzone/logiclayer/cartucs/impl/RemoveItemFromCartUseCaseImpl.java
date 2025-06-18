@@ -15,7 +15,7 @@ public class RemoveItemFromCartUseCaseImpl implements RemoveItemFromCartUseCase 
 
     @Transactional
     @Override
-    public void removeItemFromCart(RemoveFromCartRequest request) {
-        cartRepository.deleteByUser_IdAndTicket_Id(request.getUserId(), request.getTicketId());
+    public void removeItemFromCart(RemoveFromCartRequest request,Long userId) {
+        cartRepository.deleteByUser_IdAndTicket_Id(userId, request.getTicketId());
     }
 }

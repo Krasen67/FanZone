@@ -6,6 +6,5 @@ import lombok.Data;
 @Builder
 @Data
 public class RemoveFromCartRequest {
-    private Long userId;
     private Long ticketId;
 }

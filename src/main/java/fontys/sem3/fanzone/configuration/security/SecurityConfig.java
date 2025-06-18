@@ -29,6 +29,7 @@ public class SecurityConfig  {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/login",
                                         "/auth/register",
+                                        "/auth/refresh",
                                         "/auth/changePassword",
                                         "/matches/fiveLatestAddedMatches",
                                         "/matches/{id}",

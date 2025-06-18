@@ -4,5 +4,5 @@ import fontys.sem3.fanzone.domain.cartdto.AddToCartRequest;
 import fontys.sem3.fanzone.domain.cartdto.AddToCartResponse;
 
 public interface AddToCartUseCase {
-    AddToCartResponse addItemToCart(AddToCartRequest request);
+    AddToCartResponse addItemToCart(AddToCartRequest request,Long userId);
 }

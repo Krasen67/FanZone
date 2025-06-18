@@ -28,9 +28,9 @@ public class AddOrderUseCaseImpl implements AddOrderUseCase {
 
     @Transactional
     @Override
-    public AddOrderResponse addOrder(AddOrderRequest request) {
+    public AddOrderResponse addOrder(Long userId,AddOrderRequest request) {
         // Find the user
-        UserEntity userEntity = userRepository.findById(request.getUserId())
+        UserEntity userEntity = userRepository.findById(userId)
                 .orElseThrow(() -> new UserNotFoundException("User not found"));
 
         // Create empty order entity first

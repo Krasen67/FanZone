@@ -1,6 +1,5 @@
 package fontys.sem3.fanzone.domain.ticketdto;
 
-import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
@@ -9,7 +8,6 @@ import lombok.Getter;
 
 
 
-import java.time.LocalDateTime;
 
 @AllArgsConstructor
 @Builder

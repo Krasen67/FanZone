@@ -47,9 +47,10 @@ class OrderControllerTest {
 
         // Arrange
         AddOrderRequest request = AddOrderRequest.builder()
-                .userId(1L)
                 .orderedItems(List.of(orderItemRequest))
                 .build();
+
+        Long userId = 1L;
 
         AddOrderResponse response = AddOrderResponse.builder()
                 .orderId(1L)
@@ -57,14 +58,13 @@ class OrderControllerTest {
 
         String token = jwtTokenService.generateAccessToken(1L, "CUSTOMER");
 
-        when(addOrderUseCase.addOrder(request)).thenReturn(response);
+        when(addOrderUseCase.addOrder(userId,request)).thenReturn(response);
 
         mockMvc.perform(post("/order")
                         .header("Authorization", "Bearer " + token)
                         .contentType(APPLICATION_JSON_VALUE)
                         .content("""
                         {
-                          "userId": 1,
                           "orderedItems": [
                             {
                               "ticketId": 1
@@ -82,6 +82,6 @@ class OrderControllerTest {
             """));
 
         // Verify
-        verify(addOrderUseCase).addOrder(request);
+        verify(addOrderUseCase).addOrder(userId,request);
     }
 }

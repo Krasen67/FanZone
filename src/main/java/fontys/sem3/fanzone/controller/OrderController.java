@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.security.Principal;
+
 @RestController
 @AllArgsConstructor
 @RolesAllowed("CUSTOMER")
@@ -23,8 +25,10 @@ public class OrderController {
     private AddOrderUseCase addOrderUseCase;
 
     @PostMapping
-    public ResponseEntity<AddOrderResponse> addOrder(@RequestBody @Valid AddOrderRequest addOrderRequest) {
-        AddOrderResponse response= addOrderUseCase.addOrder(addOrderRequest);
+    public ResponseEntity<AddOrderResponse> addOrder(@RequestBody @Valid AddOrderRequest addOrderRequest, Principal principal // Get authenticated user from JWT
+    ) {
+        Long userId = Long.parseLong(principal.getName()); // Extract from token
+        AddOrderResponse response = addOrderUseCase.addOrder(userId, addOrderRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 }

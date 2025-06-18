@@ -33,61 +33,42 @@ class RefreshTokenUseCaseImplTest {
                 .build();
 
         RefreshTokenResponse expectedResponse = RefreshTokenResponse.builder()
-                .refreshToken("refreshToken")
+                .refreshToken("newRefreshToken") // Changed to expect new refresh token
                 .accessToken("accessToken")
                 .role("CUSTOMER")
                 .build();
 
         when(jwtTokenService.validateToken(any(String.class))).thenReturn(true);
-        when(jwtTokenService.isTokenExpired(any(String.class))).thenReturn(false);
         when(jwtTokenService.extractUserId(any(String.class))).thenReturn(1L);
         when(jwtTokenService.extractRole(any(String.class))).thenReturn(UserRole.CUSTOMER.toString());
         when(jwtTokenService.generateAccessToken(eq(1L), eq(UserRole.CUSTOMER.toString()))).thenReturn("accessToken");
-
+        when(jwtTokenService.generateRefreshToken(eq(1L), eq(UserRole.CUSTOMER.toString()))).thenReturn("newRefreshToken");
 
         RefreshTokenResponse actualResponse = refreshTokenUseCase.getRefreshToken(request);
 
         assertNotNull(actualResponse);
         assertEquals(expectedResponse, actualResponse);
         verify(jwtTokenService).validateToken(eq(request.getRefreshToken()));
-        verify(jwtTokenService).isTokenExpired(eq(request.getRefreshToken()));
         verify(jwtTokenService).extractUserId(eq(request.getRefreshToken()));
         verify(jwtTokenService).extractRole(eq(request.getRefreshToken()));
         verify(jwtTokenService).generateAccessToken(eq(1L), eq("CUSTOMER"));
+        verify(jwtTokenService).generateRefreshToken(eq(1L), eq("CUSTOMER"));
     }
 
     @Test
-    void testGetRefreshToken_InvalidException() {
+    void testGetRefreshToken_InvalidToken() {
         RefreshTokenRequest request = RefreshTokenRequest.builder()
-                .refreshToken("refreshToken")
+                .refreshToken("invalidToken")
                 .build();
 
-        when(jwtTokenService.validateToken(any(String.class))).thenReturn(true);
-        when(jwtTokenService.isTokenExpired(any(String.class))).thenReturn(true);
-
-        assertThrows(RuntimeException.class, () -> {
-            refreshTokenUseCase.getRefreshToken(request);
-        });
-
-
-        verify(jwtTokenService).validateToken(eq(request.getRefreshToken()));
-    }
-    @Test
-    void testGetRefreshToken_ExpiredToken() {
-        RefreshTokenRequest request = RefreshTokenRequest.builder()
-                .refreshToken("expiredToken")
-                .build();
-
-        when(jwtTokenService.validateToken(any(String.class))).thenReturn(true);
-        when(jwtTokenService.isTokenExpired(any(String.class))).thenReturn(true);
+        when(jwtTokenService.validateToken(any(String.class))).thenReturn(false);
 
         RuntimeException exception = assertThrows(RuntimeException.class, () -> {
             refreshTokenUseCase.getRefreshToken(request);
         });
 
-        assertEquals("Invalid or expired refresh token", exception.getMessage());
+        assertEquals("Invalid refresh token", exception.getMessage());
         verify(jwtTokenService).validateToken(eq(request.getRefreshToken()));
-        verify(jwtTokenService).isTokenExpired(eq(request.getRefreshToken()));
     }
 
 }

@@ -42,7 +42,6 @@ class AddToCartUseCaseImplTest {
     void addToCartUseCase() {
         AddToCartRequest request = AddToCartRequest.builder()
                 .ticketId(1L)
-                .userId(1L)
                 .build();
 
         UserEntity userEntity = UserEntity.builder()
@@ -116,7 +115,7 @@ class AddToCartUseCaseImplTest {
         when(userRepository.findById(any(Long.class))).thenReturn(Optional.ofNullable(userEntity));
         when(ticketRepository.findById(any(Long.class))).thenReturn(Optional.ofNullable(ticket));
 
-        AddToCartResponse response = addToCartUseCase.addItemToCart(request);
+        AddToCartResponse response = addToCartUseCase.addItemToCart(request,userEntity.getId());
 
         assertNotNull(response);
 

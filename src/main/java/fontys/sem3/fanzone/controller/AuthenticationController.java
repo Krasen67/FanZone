@@ -37,9 +37,12 @@ public class AuthenticationController {
 
     @PostMapping("/refresh")
     public ResponseEntity<RefreshTokenResponse> refreshToken(@RequestBody @Valid RefreshTokenRequest request) {
+        System.out.println("Refresh endpoint hit with token: " + request.getRefreshToken());
         RefreshTokenResponse response = refreshTokenUseCase.getRefreshToken(request);
+        System.out.println("Generated new access token: " + response.getAccessToken());
         return ResponseEntity.ok(response);
     }
+
     @PutMapping("/changePassword")
     public ResponseEntity<ChangePasswordResponse> changePassword(@RequestBody @Valid ChangePasswordRequest request) {
         ChangePasswordResponse response = changePasswordUseCase.changePassword(request);
